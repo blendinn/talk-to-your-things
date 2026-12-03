@@ -4,7 +4,7 @@ Bu klasör, **Talk to Your Things** platformunun kurulum, sürüm geçişi ve i�
 
 ## `migrate-to-43.sh` — ThingsBoard CE 4.3.1.9 Tabanına Geçiş (Görev A1)
 
-ThingsBoard `4.4.0.2` (BUSL 1.1) kurulumunu yedekleyip doğruladıktan sonra Apache 2.0 lisanslı **ThingsBoard CE `4.3.1.9`** ve **OpenJDK 17** tabanına geçiş yapar. Tekrar çalıştırılabilir (idempotent) olarak tasarlanmıştır ve servis işlemlerini `/tmp/ttyt-tb.lock` kilidi (`flock`) altında yürütür.
+ThingsBoard `4.4.0.2` kurulumunu yedekleyip doğruladıktan sonra Apache 2.0 lisanslı **ThingsBoard CE `4.3.1.9`** ve **OpenJDK 17** tabanına geçiş yapar. Tekrar çalıştırılabilir (idempotent) olarak tasarlanmıştır ve servis işlemlerini `/tmp/ttyt-tb.lock` kilidi (`flock`) altında yürütür.
 
 ### Yaptığı İşlemler
 
@@ -18,7 +18,7 @@ ThingsBoard `4.4.0.2` (BUSL 1.1) kurulumunu yedekleyip doğruladıktan sonra Apa
 3. **OpenJDK 17 ve ThingsBoard CE 4.3.1.9 Kurulumu:**
    - `openjdk-17-jdk-headless` ve `openjdk-17-jre-headless` paketlerini kurar ve varsayılan Java 17 olarak ayarlar.
    - 4.4 paketini ve 4.4'e ait `conf/public` / `extensions` katmanlarını temizler, `thingsboard-4.3.1.9.deb` paketini kurar ve 4.3 bağımlılık JAR'larını `/opt/tbsrc/tb-libs` altına çıkarır.
-   - `/etc/thingsboard/conf/thingsboard.conf` dosyasından `NON_PRODUCTION_USE` ve `TB_LICENSE_SECRET` satırlarını kaldırır; PostgreSQL bağlantısını, `JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64` ayarını ve Faz 4 Prometheus metrik ayarlarını (`METRICS_ENDPOINTS_EXPOSE=prometheus`, `TB_QUEUE_RULE_ENGINE_PROMETHEUS_STATS_ENABLED=true`) uygular.
+   - `/etc/thingsboard/conf/thingsboard.conf` dosyasından 4.4'e özgü geliştirme kipi ve lisans anahtarı değişkenlerini kaldırır; PostgreSQL bağlantısını, `JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64` ayarını, `PLUGINS_SCAN_PACKAGES` (`com.ttyt` dahil) tanımını ve Faz 4 Prometheus metrik ayarlarını (`METRICS_ENDPOINTS_EXPOSE=prometheus`, `TB_QUEUE_RULE_ENGINE_PROMETHEUS_STATS_ENABLED=true`) uygular.
    - Sıfır `thingsboard` veritabanı oluşturup `/usr/share/thingsboard/bin/install/install.sh --loadDemo` ile şemayı ve demo kiracıyı kurar.
 4. **Çalışma Zamanı Doğrulaması:**
    - `http://localhost:8080/login` ve `http://localhost:8080/actuator/prometheus` uçlarının HTTP `200` döndüğünü ve günlüklerde lisans ya da `"Development mode"` satırı bulunmadığını doğrular.
@@ -34,4 +34,15 @@ bash ops/migrate-to-43.sh
 
 # Yalnızca çalışan 4.3.1.9 servisini doğrula:
 bash ops/migrate-to-43.sh --verify-only
+```
+
+---
+
+## `reset-sysadmin-password.sh` — Sistem Yöneticisi (`SYS_ADMIN`) Parola Sıfırlama
+
+Yerel PostgreSQL veritabanındaki `SYS_ADMIN` kullanıcısının parolasını etkileşimli olarak (`bcrypt` özetiyle, kabuk geçmişine veya düz metin dosyaya yazmadan) günceller. Önceki özet `/opt/tbsrc/sysadmin-cred-yedek.txt` dosyasına (`0600` izinle) yedeklenir.
+
+```bash
+# WSL, root (varsayılan e-posta kurulumdaki SYS_ADMIN hesabıdır):
+bash ops/reset-sysadmin-password.sh [e-posta]
 ```

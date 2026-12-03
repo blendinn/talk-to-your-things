@@ -40,7 +40,7 @@ rm -rf "$WORK/main" "$WORK/test" && mkdir -p "$WORK/main" "$WORK/test"
 LOMBOK=$(ls "$LIBS"/lombok-*.jar | head -1)
 mapfile -t MAIN_SRC < <(find "$HERE/src/main/java" -name '*.java')
 javac --release 17 -Xlint:all,-processing -processorpath "$LOMBOK" -cp "$LIBS/*" -d "$WORK/main" "${MAIN_SRC[@]}" 2>&1 | grep -v -E 'sun.misc.Unsafe|lombok.permit|WARNING: Please consider|screen size is bogus' || true
-ls "$WORK/main/org/thingsboard/rule/engine/node/analytics/"
+ls "$WORK/main/com/ttyt/rule/analytics/"
 
 step "3/6 testleri derle ve çalıştır (JUnit)"
 mapfile -t TEST_SRC < <(find "$HERE/src/test/java" -name '*.java')
@@ -51,7 +51,7 @@ step "4/6 parite testi: Java dedektörü ↔ Python referansı"
 PCP="$WORK/main:$WORK/test"
 for spec in "A:data:1" "B:data_b:1" "C1:data_c:1" "C2:data_c:2"; do
   IFS=: read -r name dir h <<< "$spec"
-  java -cp "$PCP" org.thingsboard.rule.engine.node.analytics.ParityRunner "$FAZ1/$dir/dataset.csv" "$WORK/java_$name.csv" "$h"
+  java -cp "$PCP" com.ttyt.rule.analytics.ParityRunner "$FAZ1/$dir/dataset.csv" "$WORK/java_$name.csv" "$h"
   echo -n "$name (harmonics=$h): "
   python3 -I "$FAZ2/parity_check.py" "$FAZ1/$dir" "$WORK/java_$name.csv" --harmonics "$h"
 done

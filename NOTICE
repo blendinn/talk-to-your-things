@@ -1,0 +1,32 @@
+Talk to Your Things
+Copyright 2026 Talk to Your Things geliştiricileri
+
+Bu ürün Apache License, Version 2.0 altında lisanslanmıştır (bkz. LICENSE).
+
+--------------------------------------------------------------------------
+Üçüncü taraf atfı: ThingsBoard CE
+--------------------------------------------------------------------------
+
+Bu ürün, ThingsBoard Community Edition (CE) 4.3.1.9 tabanı üzerine kuruludur:
+
+    ThingsBoard CE 4.3.x
+    Copyright The Thingsboard Authors
+    https://github.com/thingsboard/thingsboard  (etiket: v4.3.1.9)
+    Lisans: Apache License, Version 2.0
+
+ThingsBoard çekirdek paketi (resmi 4.3.1.9 .deb sürümü) değiştirilmeden kurulur.
+Bu projede ThingsBoard'dan türetilen ya da onu değiştiren dosyalar (arayüz yama
+seti, çeviri ve marka katmanı gibi) kendi telif başlıklarını korur ve
+"Talk to Your Things için değiştirildi" notunu taşır.
+
+ThingsBoard 4.3.1.9 kaynak ağacında ayrı bir NOTICE dosyası bulunmamaktadır;
+bu nedenle buraya taşınacak bir upstream NOTICE metni yoktur. Upstream sürümde
+bir NOTICE dosyası yayımlanırsa içeriği bu bölüme eklenecektir.
+
+"ThingsBoard" adı ve logosu bu ürünü tanıtmak ya da onaylatmak için
+kullanılmaz (Apache License 2.0, madde 6). Ürün adı "Talk to Your Things"tir.
+
+Çekirdek jar ile birlikte gelen Spring, Netty, Jackson, PostgreSQL JDBC sürücüsü
+ve diğer üçüncü taraf kütüphaneler kendi lisans koşullarıyla (çoğunlukla
+Apache License 2.0) dağıtılır; ayrıntılar ilgili kütüphanelerin jar
+dosyalarında yer alır.

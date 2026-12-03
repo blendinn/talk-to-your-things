@@ -1,4 +1,4 @@
-package org.thingsboard.rule.engine.node.analytics;
+package com.ttyt.rule.analytics;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
@@ -29,22 +29,22 @@ import java.util.concurrent.ConcurrentHashMap;
 @RuleNode(
         type = ComponentType.TRANSFORMATION,
         name = "anomaly detection",
-        configClazz = TbAnomalyDetectionNodeConfiguration.class,
+        configClazz = AnomalyDetectionNodeConfiguration.class,
         nodeDescription = "Telemetri anahtarında mevsimsellik farkındalıklı anomali tespiti (RLS taban çizgisi + nokta/seri/CUSUM/donma kuralları).",
         nodeDetails = "Her cihaz için günlük mevsimselliği çevrimiçi öğrenir ve artığı (ölçüm - taban çizgisi) izler. "
                 + "Çıktı mesajı <code>{prefix}zscore</code>, <code>{prefix}anomaly</code> (0/1), <code>{prefix}rule</code> "
                 + "(bit maskesi: 1 nokta, 2 seri, 4 cusum, 8 donma), <code>{prefix}baseline</code> ve <code>{prefix}sigma</code> "
                 + "anahtarlarını içerir. Çıkışlar: <b>Success</b>, <b>Failure</b> (anahtar yok ya da sayısal değil)."
 )
-public class TbAnomalyDetectionNode implements TbNode {
+public class AnomalyDetectionNode implements TbNode {
 
-    private TbAnomalyDetectionNodeConfiguration config;
+    private AnomalyDetectionNodeConfiguration config;
     private AnomalyDetector.Params params;
     private final Map<UUID, AnomalyDetector> detectors = new ConcurrentHashMap<>();
 
     @Override
     public void init(TbContext ctx, TbNodeConfiguration configuration) throws TbNodeException {
-        config = TbNodeUtils.convert(configuration, TbAnomalyDetectionNodeConfiguration.class);
+        config = TbNodeUtils.convert(configuration, AnomalyDetectionNodeConfiguration.class);
         if (config.getValueKey() == null || config.getValueKey().isBlank()) {
             throw new TbNodeException("valueKey boş olamaz", true);
         }

@@ -22,7 +22,7 @@ rm -rf "$WORK/main" "$WORK/test" && mkdir -p "$WORK/main" "$WORK/test"
 LOMBOK=$(ls "$LIBS"/lombok-*.jar | head -1)
 mapfile -t MAIN_SRC < <(find "$HERE/src/main/java" -name '*.java')
 javac --release 17 -Xlint:all,-processing -processorpath "$LOMBOK" -cp "$LIBS/*" -d "$WORK/main" "${MAIN_SRC[@]}" 2>&1 | grep -v -E 'sun.misc.Unsafe|lombok.permit|WARNING: Please consider|screen size is bogus' || true
-ls "$WORK/main/org/thingsboard/rule/engine/node/notification/"
+ls "$WORK/main/com/ttyt/rule/notification/"
 
 step "3/4 testleri derle ve çalıştır (JUnit; sahte Telegram sunucusu süreç içinde)"
 JACK=$(ls "$LIBS"/jackson-databind-*.jar "$LIBS"/jackson-core-*.jar "$LIBS"/jackson-annotations-*.jar | tr '\n' ':')

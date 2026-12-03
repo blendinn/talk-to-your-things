@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Tekil çevrimdışı derleme ve birim test betiği (GÖREV B).
+# Talk to Your Things — Tekil çevrimdışı derleme ve birim test betiği (Java 17, paket öneki: com.ttyt).
 #
 # Neden mevcut build-offline.sh betikleri doğrudan alt-süreç olarak çağrılmadı?
 # 1) Her iki build-offline.sh betiği LIBS=/opt/tbsrc/tb-libs/BOOT-INF/lib yolunu sabit kodlar;
@@ -67,7 +67,7 @@ if ! JUNIT_JAR=$(find_junit_jar); then
 fi
 
 # 3. Geçici çalışma klasörü oluştur ve çıkışta temizle
-TMP_DIR=$(mktemp -d -t capstone-tb-build.XXXXXX)
+TMP_DIR=$(mktemp -d -t ttyt-build.XXXXXX)
 trap 'rm -rf "$TMP_DIR"' EXIT
 
 DEPS_DIR="$TMP_DIR/deps"

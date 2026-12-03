@@ -279,6 +279,9 @@ extra_block = [
     "export TB_ANONYMOUS_USAGE_REPORTING=false",
     "export COMMUNITY_GRANT_ENABLED=false",
     "",
+    "# --- Talk to Your Things: kendi kural düğümlerimiz (com.ttyt) eklenti taramasına dahil ---",
+    "export PLUGINS_SCAN_PACKAGES=org.thingsboard.server.extensions,org.thingsboard.rule.engine,com.ttyt",
+    "",
     *prom_lines,
     "",
 ]

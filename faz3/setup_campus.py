@@ -24,7 +24,7 @@ from tb_client import TB, load_env  # noqa: E402
 import campus_common as cc  # noqa: E402
 
 CHAIN_NAME = "Campus K1 chain"
-NODE_CLASS = "org.thingsboard.rule.engine.node.analytics.TbAnomalyDetectionNode"
+NODE_CLASS = "com.ttyt.rule.analytics.AnomalyDetectionNode"
 DEBUG = {"failuresEnabled": True, "allEnabled": False, "allEnabledUntil": 0}
 
 

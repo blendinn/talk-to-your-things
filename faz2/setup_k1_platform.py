@@ -23,9 +23,9 @@ CHAIN_NAME = "K1 anomaly chain"
 PROFILE_NAME = "capstone-anomaly-k1"
 DEVICES = [("anomaly-sensor-k1-a", os.path.join(FAZ1, "data", "device_token_k1_a.local")),
            ("anomaly-sensor-k1-b", os.path.join(FAZ1, "data_b", "device_token_k1_b.local"))]
-NODE_CLASS = "org.thingsboard.rule.engine.node.analytics.TbAnomalyDetectionNode"
+NODE_CLASS = "com.ttyt.rule.analytics.AnomalyDetectionNode"
 
-NODE_CONFIG = {  # varsayılanlar (TbAnomalyDetectionNodeConfiguration ile aynı)
+NODE_CONFIG = {  # varsayılanlar (AnomalyDetectionNodeConfiguration ile aynı)
     "valueKey": "temperature", "outputPrefix": "k1_", "periodSeconds": 86400.0, "harmonics": 1,
     "forgettingFactor": 0.999, "warmupSamples": 360, "residualAlpha": 0.02, "pointThreshold": 4.0,
     "runThreshold": 3.0, "runLength": 3, "cusumSlack": 0.5, "cusumThreshold": 8.0, "cusumCap": 12.0,
