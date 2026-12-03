@@ -1,0 +1,271 @@
+"""Faz 3 & G1 -- Özel widget'ları, widget paketini ve kampüs panolarını REST ile kurar (tekrar çalıştırılabilir).
+
+  * Özel widget 1: "Anomali zaman çizgisi" (widgets/anomaly_timeline.js) -> FQN: tenant.capstone_anomaly_timeline
+  * Özel widget 2: "Sor — Doğal Dil Sorgu Paneli" (widgets/sor_widget.js) -> FQN: tenant.ttyt_sor_widget
+  * Paket        : "Capstone Akıllı Kampüs"
+  * Pano         : "Akıllı Kampüs" (+ varsa D1 "Kampüs Özeti" panosundaki ayrılmış "Sor" alanı)
+
+Kullanım (WSL):  bash ../faz1/wsl-run.sh setup_dashboard.py
+"""
+import copy
+import csv
+import json
+import os
+import sys
+import urllib.parse
+import uuid
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+FAZ1 = os.path.abspath(os.path.join(HERE, "..", "faz1"))
+sys.path.insert(0, FAZ1)
+sys.path.insert(0, HERE)
+from tb_client import TB, load_env  # noqa: E402
+import campus_common as cc  # noqa: E402
+
+WIDGET_FQN = "capstone_anomaly_timeline"
+SOR_WIDGET_FQN = "ttyt_sor_widget"
+BUNDLE_TITLE = "Capstone Akıllı Kampüs"
+DASHBOARD_TITLE = "Akıllı Kampüs"
+D1_DASHBOARD_TITLE = "Kampüs Özeti"
+COLORS = ["#1976d2", "#2e7d32", "#e53935", "#f9a825", "#6a1b9a", "#00838f"]
+
+
+def uid():
+    return str(uuid.uuid4())
+
+
+def data_key(name, label, color):
+    return {"name": name, "type": "timeseries", "label": label, "color": color, "settings": {}, "_hash": 0.5}
+
+
+def entity_ds(alias_id, keys):
+    return {"type": "entity", "name": None, "entityAliasId": alias_id, "dataKeys": keys}
+
+
+def get_type(tb, full_fqn):
+    t = tb.req("GET", f"/api/widgetType?fqn={full_fqn}")
+    return t, json.loads(t["descriptor"]["defaultConfig"])
+
+
+def upsert_widget_type(tb, fqn, name, description, tags, descriptor):
+    body = {
+        "fqn": fqn,
+        "name": name,
+        "deprecated": False,
+        "description": description,
+        "tags": tags,
+        "descriptor": descriptor,
+    }
+    existing = None
+    try:
+        existing = tb.req("GET", f"/api/widgetType?fqn=tenant.{fqn}")
+    except RuntimeError:
+        pass
+    if existing:
+        body["id"] = existing["id"]
+        body["createdTime"] = existing.get("createdTime")
+        body["tenantId"] = existing.get("tenantId")
+    created = tb.req("POST", "/api/widgetType", body)
+    full = f"tenant.{created['fqn']}" if not created["fqn"].startswith(("tenant.", "system.")) else created["fqn"]
+    print("özel widget kaydedildi:", created["fqn"], "-> tam FQN:", full)
+    return full
+
+
+def upgrade_d1_sor_slot(tb, sor_full_fqn):
+    """D1 'Kampüs Özeti' panosu mevcutsa ayrılmış 'Sor / yakında' kartını gerçek Sor widget'ına yükseltir."""
+    dashes = tb.req("GET", "/api/tenant/dashboards?pageSize=100&page=0&textSearch=" + urllib.parse.quote(D1_DASHBOARD_TITLE)).get("data", [])
+    target = next((d for d in dashes if d.get("title") == D1_DASHBOARD_TITLE), None)
+    if not target:
+        return
+    full = tb.req("GET", f"/api/dashboard/{target['id']['id']}")
+    cfg = full.get("configuration") or {}
+    wmap = cfg.get("widgets") or {}
+    changed = False
+    has_sor = any(w.get("typeFullFqn") == sor_full_fqn for w in wmap.values())
+    if not has_sor:
+        for wid, w in wmap.items():
+            wcfg = w.get("config") or {}
+            title_l = str(wcfg.get("title") or "").lower()
+            html_l = json.dumps(wcfg, ensure_ascii=False).lower()
+            if "sor" in title_l or "yakında" in title_l or "yakında" in html_l or "doğal dil" in html_l:
+                w["typeFullFqn"] = sor_full_fqn
+                w["type"] = "static"
+                w["config"] = {
+                    "datasources": [],
+                    "timewindow": {},
+                    "showTitle": True,
+                    "backgroundColor": "rgb(255, 255, 255)",
+                    "color": "rgba(0, 0, 0, 0.87)",
+                    "padding": "4px",
+                    "settings": {},
+                    "title": "Sor — Doğal Dil Sorgu Paneli",
+                }
+                changed = True
+                break
+    if changed:
+        tb.req("POST", "/api/dashboard", full)
+        print("D1 'Kampüs Özeti' panosundaki ayrılmış Sor alanı güncellendi:", target["id"]["id"])
+
+
+def main():
+    env = load_env(os.path.join(FAZ1, "config.local.env"))
+    tb = TB(env["TB_URL"], env["TB_USERNAME"], env["TB_PASSWORD"])
+    with open(os.path.join(HERE, "data", "ids_campus.json"), encoding="utf-8") as fh:
+        ids = json.load(fh)
+    with open(os.path.join(HERE, "data", "samples.csv"), encoding="utf-8") as fh:
+        ts = [int(r["ts_ms"]) for r in csv.DictReader(fh)]
+    t0, t1 = min(ts), max(ts) + 600000
+
+    # 1a) özel widget: Anomali zaman çizgisi
+    with open(os.path.join(HERE, "widgets", "anomaly_timeline.js"), encoding="utf-8") as fh:
+        script = fh.read()
+    default_cfg = {"timewindow": {"realtime": {"timewindowMs": 86400000}}, "showTitle": True, "backgroundColor": "rgb(255, 255, 255)",
+                   "color": "rgba(0, 0, 0, 0.87)", "padding": "8px", "settings": {}, "title": "Anomali zaman çizgisi",
+                   "datasources": [{"type": "function", "name": "function", "dataKeys": [
+                       {"name": "f(x)", "type": "function", "label": "Değer", "color": "#1976d2", "settings": {}, "_hash": 0.1,
+                        "funcBody": "return 20 + 3 * Math.sin(time / 3600000);"},
+                       {"name": "f(x)", "type": "function", "label": "Taban çizgisi", "color": "#2e7d32", "settings": {}, "_hash": 0.2,
+                        "funcBody": "return 20 + 3 * Math.sin(time / 3600000);"},
+                       {"name": "f(x)", "type": "function", "label": "Anomali", "color": "#e53935", "settings": {}, "_hash": 0.3,
+                        "funcBody": "return Math.sin(time / 600000) > 0.97 ? 1 : 0;"}]}]}
+    full_fqn = upsert_widget_type(
+        tb,
+        WIDGET_FQN,
+        "Anomali zaman çizgisi",
+        "Ölçüm, taban çizgisi ve anomali bayrağını (K1 çıktıları) birlikte gösterir.",
+        ["capstone", "anomaly"],
+        {"type": "timeseries", "sizeX": 8, "sizeY": 5, "resources": [], "templateHtml": "", "templateCss": "",
+         "controllerScript": script, "defaultConfig": json.dumps(default_cfg)},
+    )
+
+    # 1b) özel widget: Sor (G1 doğal dil sorgu paneli)
+    with open(os.path.join(HERE, "widgets", "sor_widget.js"), encoding="utf-8") as fh:
+        sor_script = fh.read()
+    sor_default_cfg = {
+        "datasources": [],
+        "timewindow": {},
+        "showTitle": True,
+        "backgroundColor": "rgb(255, 255, 255)",
+        "color": "rgba(0, 0, 0, 0.87)",
+        "padding": "4px",
+        "settings": {},
+        "title": "Sor — Doğal Dil Sorgu Paneli",
+    }
+    sor_full_fqn = upsert_widget_type(
+        tb,
+        SOR_WIDGET_FQN,
+        "Sor — Doğal Dil Sorgu Paneli",
+        "Yerel AI ile kampüs varlıklarını, K1 anomalilerini ve zaman serilerini salt okunur sorgular.",
+        ["ttyt", "ai", "sor"],
+        {"type": "static", "sizeX": 12, "sizeY": 6, "resources": [], "templateHtml": "", "templateCss": "",
+         "controllerScript": sor_script, "defaultConfig": json.dumps(sor_default_cfg)},
+    )
+
+    # paket (başarısız olursa pano yine de çalışır)
+    try:
+        bundles = tb.req("GET", "/api/widgetsBundles?pageSize=100&page=0&tenantOnly=true")["data"]
+        bundle = next((b for b in bundles if b["title"] == BUNDLE_TITLE), None)
+        if bundle is None:
+            bundle = tb.req("POST", "/api/widgetsBundle", {"title": BUNDLE_TITLE, "description": "Talk to Your Things özel widget paketi"})
+        tb.req("POST", f"/api/widgetsBundle/{bundle['id']['id']}/widgetTypeFqns", [full_fqn, sor_full_fqn])
+        print("widget paketi hazır:", BUNDLE_TITLE)
+    except RuntimeError as err:
+        print("  (paket oluşturulamadı, pano etkilenmez):", str(err)[:200])
+
+    # 2) varlık takma adları
+    def alias(name, flt):
+        return {"id": uid(), "alias": name, "filter": flt}
+
+    def single(entity_type, entity_id):
+        return {"type": "singleEntity", "resolveMultiple": False, "singleEntity": {"entityType": entity_type, "id": entity_id}}
+
+    aliases = {
+        "campus": alias("Kampüs", single("ASSET", ids["campus_id"])),
+        "buildings": alias("Binalar", {"type": "assetType", "resolveMultiple": True, "assetTypes": ["Building"], "assetNameFilter": ""}),
+        "devices": alias("Kampüs cihazları", {"type": "deviceType", "resolveMultiple": True,
+                                              "deviceTypes": list(cc.DEVICE_PROFILES), "deviceNameFilter": ""}),
+        "env": alias("A-101 ortam sensörü", single("DEVICE", ids["devices"]["campus-a-101-env"])),
+        "energy": alias("A Blok enerji sayacı", single("DEVICE", ids["devices"]["campus-a-energy"])),
+        "water": alias("A Blok su sayacı", single("DEVICE", ids["devices"]["campus-a-water"])),
+    }
+
+    widgets, layout = {}, {}
+
+    def add(widget_type, full, title, row, col, sx, sy, cfg):
+        wid = uid()
+        cfg = copy.deepcopy(cfg)
+        cfg.update({"title": title, "showTitle": True})
+        widgets[wid] = {"typeFullFqn": full, "type": widget_type, "sizeX": sx, "sizeY": sy, "config": cfg, "row": row, "col": col, "id": wid}
+        layout[wid] = {"sizeX": sx, "sizeY": sy, "row": row, "col": col}
+
+    # standart widget'lar
+    t_card, cfg_card = get_type(tb, "system.cards.value_card")
+    card_key = data_key("campus_power_kw", "Kampüs gücü", COLORS[0])
+    card_key.update({"units": "kW", "decimals": 1})
+    cfg_card["datasources"] = [entity_ds(aliases["campus"]["id"], [card_key])]
+    cfg_card["units"], cfg_card["decimals"] = "kW", 1
+    cfg_card.setdefault("settings", {}).update({"icon": "bolt", "showDate": True})
+    add("latest", "system.cards.value_card", "Kampüs toplam güç (kW)", 0, 0, 6, 3, cfg_card)
+
+    t_ts, cfg_ts = get_type(tb, "system.charts.basic_timeseries")
+    cfg_b = copy.deepcopy(cfg_ts)
+    cfg_b["datasources"] = [entity_ds(aliases["buildings"]["id"], [data_key("building_power_kw", "${entityName}", COLORS[0])])]
+    add("timeseries", "system.charts.basic_timeseries", "Bina bazında güç (kW): toplam calculated field", 0, 6, 18, 6, cfg_b)
+
+    # özel widget'lar
+    cust = {"timewindow": {}, "settings": {}, "backgroundColor": "rgb(255, 255, 255)", "color": "rgba(0, 0, 0, 0.87)", "padding": "8px"}
+    for key, al, title, row, col, keys in [
+        ("env", "env", "A-101: sıcaklık ve anomali (K1)", 6, 0,
+         [("temperature", "Sıcaklık (°C)", COLORS[0]), ("k1_temp_baseline", "taban çizgisi", COLORS[1]), ("k1_temp_anomaly", "anomali", COLORS[2])]),
+        ("energy", "energy", "A Blok: güç ve anomali (K1)", 6, 12,
+         [("power_kw", "Güç (kW)", COLORS[0]), ("k1_pwr_baseline", "taban çizgisi", COLORS[1]), ("k1_pwr_anomaly", "anomali", COLORS[2])]),
+        ("water", "water", "A Blok: su akışı ve anomali (K1)", 12, 0,
+         [("flow_lpm", "Akış (L/dk)", COLORS[0]), ("k1_flow_baseline", "taban çizgisi", COLORS[1]), ("k1_flow_anomaly", "anomali", COLORS[2])]),
+    ]:
+        cfg = copy.deepcopy(cust)
+        cfg["datasources"] = [entity_ds(aliases[al]["id"], [data_key(n, lbl, c) for n, lbl, c in keys])]
+        add("timeseries", full_fqn, title, row, col, 12, 6, cfg)
+
+    t_al, cfg_al = get_type(tb, "system.alarm_widgets.alarms_table")
+    if "alarmSource" in cfg_al:
+        cfg_al["alarmSource"] = {"type": "entity", "name": None, "entityAliasId": aliases["devices"]["id"],
+                                 "dataKeys": cfg_al["alarmSource"].get("dataKeys", [])}
+    add("alarm", "system.alarm_widgets.alarms_table", "Kampüs alarmları", 12, 12, 12, 6, cfg_al)
+
+    # Sor doğal dil sorgu paneli (G1)
+    sor_cfg = copy.deepcopy(sor_default_cfg)
+    add("static", sor_full_fqn, "Sor — Doğal Dil Sorgu Paneli", 18, 0, 24, 7, sor_cfg)
+
+    configuration = {
+        "description": "Capstone Faz 3: akıllı kampüs panosu",
+        "widgets": widgets,
+        "states": {"default": {"name": DASHBOARD_TITLE, "root": True, "layouts": {"main": {
+            "widgets": layout,
+            "gridSettings": {"backgroundColor": "#eeeeee", "columns": 24, "margin": 10, "outerMargin": True, "backgroundSizeMode": "100%"}}}}},
+        "entityAliases": {a["id"]: a for a in aliases.values()},
+        "filters": {},
+        "timewindow": {"displayValue": "", "selectedTab": 1, "realtime": {"realtimeType": 1, "timewindowMs": 86400000, "interval": 600000},
+                       "history": {"historyType": 1, "fixedTimewindow": {"startTimeMs": t0, "endTimeMs": t1}, "interval": 600000},
+                       "aggregation": {"type": "NONE", "limit": 50000}},
+        "settings": {"stateControllerId": "entity", "showTitle": True, "showDashboardsSelect": True, "showEntitiesSelect": True,
+                     "showDashboardTimewindow": True, "showDashboardExport": True, "toolbarAlwaysOpen": True},
+    }
+    dashes = tb.req("GET", "/api/tenant/dashboards?pageSize=100&page=0&textSearch=" + urllib.parse.quote(DASHBOARD_TITLE))["data"]
+    old = next((d for d in dashes if d["title"] == DASHBOARD_TITLE), None)
+    body = {"title": DASHBOARD_TITLE, "configuration": configuration}
+    if old:
+        full = tb.req("GET", f"/api/dashboard/{old['id']['id']}")
+        full["configuration"] = configuration
+        dash = tb.req("POST", "/api/dashboard", full)
+    else:
+        dash = tb.req("POST", "/api/dashboard", body)
+    ids["dashboard_id"], ids["widget_fqn"], ids["sor_widget_fqn"] = dash["id"]["id"], full_fqn, sor_full_fqn
+    with open(os.path.join(HERE, "data", "ids_campus.json"), "w", encoding="utf-8") as fh:
+        json.dump(ids, fh, indent=2)
+    upgrade_d1_sor_slot(tb, sor_full_fqn)
+    print("pano hazır:", dash["id"]["id"], f"({len(widgets)} widget)")
+    print("adres: /dashboards/" + dash["id"]["id"])
+
+
+if __name__ == "__main__":
+    main()

@@ -5,11 +5,12 @@ Servis yalnızca 127.0.0.1:8000 adresini dinler (bkz. ops/ttyt-api.service).
 """
 from __future__ import annotations
 
-from typing import Annotated
+from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, Depends, FastAPI, Header, HTTPException
 from pydantic import BaseModel, Field
 
+from . import ask as ask_service
 from . import llm
 from .tb_client import TbClient, TbError
 
@@ -42,7 +43,20 @@ class HealthResponse(BaseModel):
 
 class AskRequest(BaseModel):
     question: str = Field(min_length=1, max_length=2000)
-    toolset: str = Field(default="semantic", pattern="^(semantic|thin)$")
+    toolset: Literal["semantic", "thin"] = "semantic"
+
+
+class ToolCallItem(BaseModel):
+    name: str
+    arguments: dict[str, Any]
+    ok: bool = True
+    error: str | None = None
+
+
+class AskResponse(BaseModel):
+    answer: str
+    tool_calls: list[ToolCallItem]
+    chart: dict[str, Any] | None = None
 
 
 @router.get("/health")
@@ -58,20 +72,36 @@ def health() -> HealthResponse:
 
 
 @router.post("/ask")
-def ask(jwt: JwtDep, body: AskRequest) -> dict[str, object]:
-    """Doğal dil sorusu. F2'de kimlik doğrulama ve ThingsBoard JWT geçerliliği denetlenir; asıl akış G1'dedir.
+def ask(jwt: JwtDep, body: AskRequest) -> AskResponse:
+    """Doğal dil sorusu (`POST /ai/ask {question, toolset}`).
 
-    JWT eksikse 401. JWT ThingsBoard tarafından reddedilirse yine 401.
-    JWT hiçbir zaman modele verilmez.
+    JWT eksikse veya ThingsBoard tarafından reddedilirse 401 döner.
+    JWT hiçbir zaman modele veya hata yanıtına verilmez.
     """
     with get_tb(jwt) as tb:
         try:
             tb.current_user()
+            outcome = ask_service.run_ask(
+                tb,
+                body.question,
+                body.toolset,
+                redact_secret=jwt,
+            )
         except TbError as exc:
             if exc.status in (401, 403):
                 raise HTTPException(status_code=401, detail="JWT geçersiz ya da süresi dolmuş") from None
-            raise HTTPException(status_code=502, detail="ThingsBoard erişilemedi") from None
-    raise HTTPException(status_code=501, detail="ask akışı henüz uygulanmadı (Görev G1)")
+            raise HTTPException(status_code=502, detail="Talk to Your Things veri servisine erişilemedi") from None
+        except llm.LlmError as exc:
+            detail = ask_service._scrub_secret(f"Dil modeli yanıt veremedi: {exc}", jwt)
+            raise HTTPException(status_code=502, detail=detail) from None
+    return AskResponse(
+        answer=outcome.answer,
+        tool_calls=[
+            ToolCallItem(name=c.name, arguments=c.arguments, ok=c.ok, error=c.error)
+            for c in outcome.tool_calls
+        ],
+        chart=outcome.chart,
+    )
 
 
 app = FastAPI(title="Talk to Your Things ttyt-api", docs_url=None, redoc_url=None, openapi_url=None)

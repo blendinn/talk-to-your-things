@@ -93,11 +93,16 @@ def test_ask_gecerli_jwt_tb_ya_oldugu_gibi_iletilir_ve_yanitta_sizmaz(monkeypatc
         return tb_ok(request)
 
     monkeypatch.setattr(main, "get_tb", fake_tb(handler))
+    # Asıl soru-cevap akışı G1'dedir (tests/test_ask.py); burada gerçek LLM çağrılmaz.
+    monkeypatch.setattr(
+        main.ask_service, "run_ask", lambda tb, question, toolset, **kw: main.ask_service.AskOutcome(answer="tamam")
+    )
     r = TestClient(main.app).post(
         "/ai/ask", json={"question": "merhaba"}, headers={"X-Authorization": f"Bearer {SECRET_JWT}"}
     )
     assert seen["header"] == f"Bearer {SECRET_JWT}"  # olduğu gibi iletildi
-    assert r.status_code == 501  # akış G1'de
+    assert r.status_code == 200
+    assert r.json()["answer"] == "tamam"
     assert SECRET_JWT not in r.text
 
 
