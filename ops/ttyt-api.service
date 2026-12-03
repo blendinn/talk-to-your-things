@@ -1,0 +1,28 @@
+[Unit]
+Description=Talk to Your Things - ttyt-api (yapay zeka ve rapor servisi)
+After=network-online.target thingsboard.service ollama.service
+Wants=ollama.service
+
+[Service]
+Type=simple
+User=ttyt
+Group=ttyt
+# Kod depodan okunur; sanal ortam /opt/ttyt-api/venv altındadır (bkz. ops/README.md).
+WorkingDirectory=/mnt/c/Users/abdul/Desktop/capstone-thingsboard/capstone/ttyt-api
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=LLM_PROVIDER=ollama
+Environment=TB_URL=http://127.0.0.1:8080
+# Gizli değerler (ör. ANTHROPIC_API_KEY, TTYT_TELEGRAM_BOT_TOKEN) bu dosyaya konur (kip 0640, repoya girmez).
+# Şablon: ops/ttyt-api.env.example
+EnvironmentFile=-/etc/ttyt-api.env
+# YALNIZCA yerel adres: dış ağa açılmaz.
+ExecStart=/opt/ttyt-api/venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000 --no-access-log
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+
+[Install]
+WantedBy=multi-user.target

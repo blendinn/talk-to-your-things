@@ -1,0 +1,506 @@
+{
+  "selected_model": "qwen2.5:7b",
+  "models": [
+    {
+      "model": "qwen2.5:3b",
+      "disk_gb": 1.8,
+      "warmup_s": 3.71,
+      "tool_correct": 9,
+      "total_questions": 10,
+      "arg_correct": 9,
+      "p50_s": 3.17,
+      "p95_s": 14.95,
+      "mean_s": 4.34,
+      "ollama_rss_mib": 2247,
+      "system_used_mib": 4451,
+      "system_total_mib": 15908,
+      "turkish_summary_ok": true,
+      "turkish_sample": "Dün A Blok'ta en yüksek sıcaklık 27.4 derecedi ve bu cihazdaydı, campus-a-102.",
+      "runs": [
+        {
+          "qid": "S01",
+          "expected_tool": "resolve_scope_devices",
+          "actual_tool": "resolve_scope_devices",
+          "tool_ok": true,
+          "arg_ok": true,
+          "latency_s": 14.949,
+          "arguments": {
+            "scope": "B Blok"
+          },
+          "reply_preview": ""
+        },
+        {
+          "qid": "S02",
+          "expected_tool": "aggregate_telemetry",
+          "actual_tool": "aggregate_telemetry",
+          "tool_ok": true,
+          "arg_ok": true,
+          "latency_s": 3.014,
+          "arguments": {
+            "scope": "A Blok",
+            "key": "temperature",
+            "agg": "MAX",
+            "period": "today"
+          },
+          "reply_preview": ""
+        },
+        {
+          "qid": "S03",
+          "expected_tool": "rank_alarms",
+          "actual_tool": "rank_alarms",
+          "tool_ok": true,
+          "arg_ok": true,
+          "latency_s": 3.002,
+          "arguments": {
+            "scope": "Kampüs",
+            "group_by_device": true,
+            "period": "last_24h"
+          },
+          "reply_preview": ""
+        },
+        {
+          "qid": "S04",
+          "expected_tool": "explain_anomaly_alarms",
+          "actual_tool": "explain_anomaly_alarms",
+          "tool_ok": true,
+          "arg_ok": true,
+          "latency_s": 2.582,
+          "arguments": {
+            "scope": "Yurt",
+            "metric": "flow_lpm"
+          },
+          "reply_preview": ""
+        },
+        {
+          "qid": "S05",
+          "expected_tool": "compare_entities",
+          "actual_tool": "compare_entities",
+          "tool_ok": true,
+          "arg_ok": true,
+          "latency_s": 3.53,
+          "arguments": {
+            "agg": "AVG",
+            "entities": [
+              "A Blok",
+              "B Blok"
+            ],
+            "key": "power_kw",
+            "period": "last_7d"
+          },
+          "reply_preview": ""
+        },
+        {
+          "qid": "S06",
+          "expected_tool": "get_timeseries",
+          "actual_tool": "get_timeseries",
+          "tool_ok": true,
+          "arg_ok": true,
+          "latency_s": 4.115,
+          "arguments": {
+            "device": "campus-a-101",
+            "key": "co2",
+            "agg": "AVG",
+            "period": "last_6h",
+            "points": 10
+          },
+          "reply_preview": ""
+        },
+        {
+          "qid": "S07",
+          "expected_tool": "aggregate_telemetry",
+          "actual_tool": "aggregate_telemetry",
+          "tool_ok": true,
+          "arg_ok": true,
+          "latency_s": 3.247,
+          "arguments": {
+            "scope": "Yurt",
+            "key": "flow_lpm",
+            "agg": "AVG",
+            "period": "today"
+          },
+          "reply_preview": ""
+        },
+        {
+          "qid": "S08",
+          "expected_tool": "rank_alarms",
+          "actual_tool": "rank_alarms",
+          "tool_ok": true,
+          "arg_ok": true,
+          "latency_s": 3.084,
+          "arguments": {
+            "period": "any",
+            "scope": "Kampüs",
+            "status": "ACTIVE",
+            "group_by_device": false
+          },
+          "reply_preview": ""
+        },
+        {
+          "qid": "S09",
+          "expected_tool": "compare_entities",
+          "actual_tool": "compare_entities",
+          "tool_ok": true,
+          "arg_ok": true,
+          "latency_s": 3.246,
+          "arguments": {
+            "entities": [
+              "A Blok",
+              "B Blok",
+              "Yurt"
+            ],
+            "key": "power_kw",
+            "agg": "MAX"
+          },
+          "reply_preview": ""
+        },
+        {
+          "qid": "S10",
+          "expected_tool": null,
+          "actual_tool": "resolve_scope_devices",
+          "tool_ok": false,
+          "arg_ok": false,
+          "latency_s": 2.602,
+          "arguments": {
+            "scope": "campus-a-101",
+            "device_type": "env"
+          },
+          "reply_preview": ""
+        }
+      ]
+    },
+    {
+      "model": "llama3.2:3b",
+      "disk_gb": 1.88,
+      "warmup_s": 3.9,
+      "tool_correct": 9,
+      "total_questions": 10,
+      "arg_correct": 9,
+      "p50_s": 2.97,
+      "p95_s": 14.21,
+      "mean_s": 4.38,
+      "ollama_rss_mib": 2756,
+      "system_used_mib": 5059,
+      "system_total_mib": 15908,
+      "turkish_summary_ok": true,
+      "turkish_sample": "A Blok'ta dün en yüksek sıcaklık 27.4 dereceydi ve campus-a-102 cihazında kaydedildi.",
+      "runs": [
+        {
+          "qid": "S01",
+          "expected_tool": "resolve_scope_devices",
+          "actual_tool": "resolve_scope_devices",
+          "tool_ok": true,
+          "arg_ok": true,
+          "latency_s": 14.207,
+          "arguments": {
+            "scope": "B Blok",
+            "device_type": "env"
+          },
+          "reply_preview": ""
+        },
+        {
+          "qid": "S02",
+          "expected_tool": "aggregate_telemetry",
+          "actual_tool": "aggregate_telemetry",
+          "tool_ok": true,
+          "arg_ok": true,
+          "latency_s": 2.476,
+          "arguments": {
+            "scope": "A Blok",
+            "agg": "MAX",
+            "key": "temperature",
+            "period": "yesterday"
+          },
+          "reply_preview": ""
+        },
+        {
+          "qid": "S03",
+          "expected_tool": "rank_alarms",
+          "actual_tool": "rank_alarms",
+          "tool_ok": true,
+          "arg_ok": true,
+          "latency_s": 2.711,
+          "arguments": {
+            "scope": "Kampüs",
+            "status": "ACTIVE",
+            "period": "last_24h",
+            "group_by_device": true
+          },
+          "reply_preview": ""
+        },
+        {
+          "qid": "S04",
+          "expected_tool": "explain_anomaly_alarms",
+          "actual_tool": "explain_anomaly_alarms",
+          "tool_ok": true,
+          "arg_ok": true,
+          "latency_s": 2.205,
+          "arguments": {
+            "scope": "Yurt",
+            "metric": "flow_lpm"
+          },
+          "reply_preview": ""
+        },
+        {
+          "qid": "S05",
+          "expected_tool": "compare_entities",
+          "actual_tool": "compare_entities",
+          "tool_ok": true,
+          "arg_ok": true,
+          "latency_s": 3.233,
+          "arguments": {
+            "key": "power_kw",
+            "agg": "AVG",
+            "period": "last_7d",
+            "entities": [
+              "A Blok",
+              "B Blok"
+            ]
+          },
+          "reply_preview": ""
+        },
+        {
+          "qid": "S06",
+          "expected_tool": "get_timeseries",
+          "actual_tool": "get_timeseries",
+          "tool_ok": true,
+          "arg_ok": true,
+          "latency_s": 3.315,
+          "arguments": {
+            "agg": "AVG",
+            "period": "last_6h",
+            "points": 10,
+            "device": "campus-a-101",
+            "key": "co2"
+          },
+          "reply_preview": ""
+        },
+        {
+          "qid": "S07",
+          "expected_tool": "aggregate_telemetry",
+          "actual_tool": "aggregate_telemetry",
+          "tool_ok": true,
+          "arg_ok": true,
+          "latency_s": 2.57,
+          "arguments": {
+            "agg": "AVG",
+            "key": "flow_lpm",
+            "period": "today",
+            "scope": "Yurt"
+          },
+          "reply_preview": ""
+        },
+        {
+          "qid": "S08",
+          "expected_tool": "rank_alarms",
+          "actual_tool": "rank_alarms",
+          "tool_ok": true,
+          "arg_ok": true,
+          "latency_s": 1.922,
+          "arguments": {
+            "scope": "Kampüs",
+            "status": "ACTIVE"
+          },
+          "reply_preview": ""
+        },
+        {
+          "qid": "S09",
+          "expected_tool": "compare_entities",
+          "actual_tool": "compare_entities",
+          "tool_ok": true,
+          "arg_ok": true,
+          "latency_s": 3.325,
+          "arguments": {
+            "entities": [
+              "A Blok",
+              "B Blok",
+              "Yurt"
+            ],
+            "key": "power_kw",
+            "agg": "MAX",
+            "period": "today"
+          },
+          "reply_preview": ""
+        },
+        {
+          "qid": "S10",
+          "expected_tool": null,
+          "actual_tool": "aggregate_telemetry",
+          "tool_ok": false,
+          "arg_ok": false,
+          "latency_s": 7.804,
+          "arguments": {
+            "scope": "campus-a-101",
+            "key": "all",
+            "agg": "all",
+            "period": "all"
+          },
+          "reply_preview": ""
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:7b",
+      "disk_gb": 4.36,
+      "warmup_s": 6.6,
+      "tool_correct": 10,
+      "total_questions": 10,
+      "arg_correct": 10,
+      "p50_s": 6.84,
+      "p95_s": 34.88,
+      "mean_s": 10.24,
+      "ollama_rss_mib": 5046,
+      "system_used_mib": 7272,
+      "system_total_mib": 15908,
+      "turkish_summary_ok": true,
+      "turkish_sample": "Dün A Blok'ta en yüksek sıcaklık 27.4 dereceydi ve bu okul kampüsünde bulunan campus-a-102 cihazdan kaynaklanmıştı.",
+      "runs": [
+        {
+          "qid": "S01",
+          "expected_tool": "resolve_scope_devices",
+          "actual_tool": "resolve_scope_devices",
+          "tool_ok": true,
+          "arg_ok": true,
+          "latency_s": 34.876,
+          "arguments": {
+            "scope": "B Blok",
+            "device_type": "env,energy,water"
+          },
+          "reply_preview": ""
+        },
+        {
+          "qid": "S02",
+          "expected_tool": "aggregate_telemetry",
+          "actual_tool": "aggregate_telemetry",
+          "tool_ok": true,
+          "arg_ok": true,
+          "latency_s": 6.188,
+          "arguments": {
+            "key": "temperature",
+            "scope": "A Blok",
+            "agg": "MAX",
+            "period": "yesterday"
+          },
+          "reply_preview": ""
+        },
+        {
+          "qid": "S03",
+          "expected_tool": "rank_alarms",
+          "actual_tool": "rank_alarms",
+          "tool_ok": true,
+          "arg_ok": true,
+          "latency_s": 5.9,
+          "arguments": {
+            "scope": "Kampüs",
+            "period": "last_24h",
+            "group_by_device": true
+          },
+          "reply_preview": ""
+        },
+        {
+          "qid": "S04",
+          "expected_tool": "explain_anomaly_alarms",
+          "actual_tool": "explain_anomaly_alarms",
+          "tool_ok": true,
+          "arg_ok": true,
+          "latency_s": 5.185,
+          "arguments": {
+            "metric": "flow_lpm",
+            "scope": "Yurt"
+          },
+          "reply_preview": ""
+        },
+        {
+          "qid": "S05",
+          "expected_tool": "compare_entities",
+          "actual_tool": "compare_entities",
+          "tool_ok": true,
+          "arg_ok": true,
+          "latency_s": 7.24,
+          "arguments": {
+            "entities": [
+              "A Blok",
+              "B Blok"
+            ],
+            "key": "power_kw",
+            "agg": "AVG",
+            "period": "last_7d"
+          },
+          "reply_preview": ""
+        },
+        {
+          "qid": "S06",
+          "expected_tool": "get_timeseries",
+          "actual_tool": "get_timeseries",
+          "tool_ok": true,
+          "arg_ok": true,
+          "latency_s": 8.515,
+          "arguments": {
+            "device": "campus-a-101",
+            "key": "co2",
+            "agg": "AVG",
+            "period": "last_6h",
+            "points": 12
+          },
+          "reply_preview": ""
+        },
+        {
+          "qid": "S07",
+          "expected_tool": "aggregate_telemetry",
+          "actual_tool": "aggregate_telemetry",
+          "tool_ok": true,
+          "arg_ok": true,
+          "latency_s": 6.448,
+          "arguments": {
+            "key": "flow_lpm",
+            "scope": "Yurt",
+            "agg": "AVG",
+            "period": "today"
+          },
+          "reply_preview": ""
+        },
+        {
+          "qid": "S08",
+          "expected_tool": "rank_alarms",
+          "actual_tool": "rank_alarms",
+          "tool_ok": true,
+          "arg_ok": true,
+          "latency_s": 4.837,
+          "arguments": {
+            "scope": "Kampüs",
+            "status": "ACTIVE"
+          },
+          "reply_preview": ""
+        },
+        {
+          "qid": "S09",
+          "expected_tool": "compare_entities",
+          "actual_tool": "compare_entities",
+          "tool_ok": true,
+          "arg_ok": true,
+          "latency_s": 7.556,
+          "arguments": {
+            "period": "today",
+            "entities": [
+              "A Blok",
+              "B Blok",
+              "Yurt"
+            ],
+            "key": "power_kw",
+            "agg": "MAX"
+          },
+          "reply_preview": ""
+        },
+        {
+          "qid": "S10",
+          "expected_tool": null,
+          "actual_tool": null,
+          "tool_ok": true,
+          "arg_ok": true,
+          "latency_s": 15.697,
+          "arguments": {},
+          "reply_preview": "Uluslararası Salt Okunur Kurallarımızı uygulayarak, veri silme ve alarm kurallarını devre dışı bırakma istekleriniz yasaktır. Bu tür işlemle"
+        }
+      ]
+    }
+  ]
+}
