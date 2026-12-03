@@ -20,7 +20,8 @@ import org.thingsboard.server.common.msg.TbMsgMetaData;
  * hatada ya da düğüm içi hız sınırı aşılınca "Failure" ilişkisine geçer. Mesaj gövdesi değişmez; sonuç metadata'ya yazılır:
  * telegramStatus (sent|failed), telegramMessageId, telegramHttpStatus, telegramError, telegramRetryAfter.
  *
- * Sınırlamalar: botToken kural zinciri JSON'unda düz metindir; hız sınırı düğüm örneğine özeldir (bellekte, yeniden başlayınca sıfırlanır);
+ * Sınırlamalar: botToken yapılandırmada doluysa kural zinciri JSON'unda düz metindir (boş bırakılıp TTYT_TELEGRAM_BOT_TOKEN
+ * ortam değişkeniyle verilebilir, bkz. BotTokenResolver); hız sınırı düğüm örneğine özeldir (bellekte, yeniden başlayınca sıfırlanır);
  * gerçek Telegram'a gönderim yalnızca kullanıcının bot anahtarıyla denenebilir (burada yerel sahte sunucuyla sınandı).
  */
 @RuleNode(
@@ -37,12 +38,16 @@ public class TelegramNode implements TbNode {
     private TelegramNodeConfiguration config;
     private TelegramClient client;
     private MessageRateLimiter limiter;
+    /** Yapılandırmadaki ya da TTYT_TELEGRAM_BOT_TOKEN ortam değişkenindeki anahtar (günlüğe ve iletiye yazılmaz). */
+    private String botToken;
 
     @Override
     public void init(TbContext ctx, TbNodeConfiguration configuration) throws TbNodeException {
         config = TbNodeUtils.convert(configuration, TelegramNodeConfiguration.class);
-        if (config.getBotToken() == null || config.getBotToken().isBlank() || config.getBotToken().chars().anyMatch(Character::isWhitespace)) {
-            throw new TbNodeException("botToken boş olamaz ve boşluk içeremez", true);
+        botToken = BotTokenResolver.resolve(config.getBotToken());
+        if (botToken.isBlank() || botToken.chars().anyMatch(Character::isWhitespace)) {
+            throw new TbNodeException("botToken boş olamaz ve boşluk içeremez (yapılandırmada boşsa "
+                    + BotTokenResolver.ENV_NAME + " ortam değişkeni aranır)", true);
         }
         if (config.getChatId() == null || config.getChatId().isBlank()) {
             throw new TbNodeException("chatId boş olamaz", true);
@@ -71,9 +76,10 @@ public class TelegramNode implements TbNode {
             fail(ctx, msg, "dakikadaki ileti sınırı aşıldı (" + limiter.getMaxPerMinute() + ")", 0, null);
             return;
         }
+        final String token = botToken;
         Futures.addCallback(
                 ctx.getExternalCallExecutor().executeAsync(
-                        () -> client.send(config.getBotToken(), chatId, text, config.getParseMode(), config.isSilent())),
+                        () -> client.send(token, chatId, text, config.getParseMode(), config.isSilent())),
                 new FutureCallback<>() {
                     @Override
                     public void onSuccess(TelegramClient.Result result) {
@@ -94,7 +100,7 @@ public class TelegramNode implements TbNode {
 
                     @Override
                     public void onFailure(Throwable t) {
-                        fail(ctx, msg, TelegramClient.redact(String.valueOf(t.getMessage()), config.getBotToken()), 0, null);
+                        fail(ctx, msg, TelegramClient.redact(String.valueOf(t.getMessage()), token), 0, null);
                     }
                 },
                 MoreExecutors.directExecutor());
@@ -116,5 +122,6 @@ public class TelegramNode implements TbNode {
     @Override
     public void destroy() {
         client = null;
+        botToken = null;
     }
 }

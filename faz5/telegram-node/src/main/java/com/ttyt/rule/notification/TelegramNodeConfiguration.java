@@ -5,12 +5,13 @@ import org.thingsboard.rule.engine.api.NodeConfiguration;
 
 /**
  * "telegram" düğümünün yapılandırması. Arayüzde özel form olmadığı için JSON editöründe düzenlenir.
- * Not: botToken kural zincirinin JSON'unda düz metin olarak durur (tenant yöneticileri görür, dışa aktarımda da çıkar).
+ * Not: botToken doluysa kural zincirinin JSON'unda düz metin olarak durur (tenant yöneticileri görür, dışa aktarımda da çıkar).
+ * Boş bırakılırsa TTYT_TELEGRAM_BOT_TOKEN ortam değişkeni kullanılır (önerilen yol).
  */
 @Data
 public class TelegramNodeConfiguration implements NodeConfiguration<TelegramNodeConfiguration> {
 
-    /** @BotFather'dan alınan bot anahtarı ("123456:ABC..."). */
+    /** @BotFather'dan alınan bot anahtarı ("123456:ABC..."). Boşsa TTYT_TELEGRAM_BOT_TOKEN ortam değişkenine bakılır. */
     private String botToken = "";
     /** Hedef sohbet: sayısal kimlik, "@kanal_adi" ya da şablon (${metaVeri} / $[veriAnahtarı]). */
     private String chatId = "";

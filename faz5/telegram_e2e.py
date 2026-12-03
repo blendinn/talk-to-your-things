@@ -8,7 +8,11 @@ Sınamalar: (A) eşik altı ileti yok, (B) eşik üstü ileti doğru metinle gid
 (D) API hatası (400) fallback'e düşer ve hata metni taşınır, (E) zaman aşımı fallback'e düşer.
 
 Kullanım (WSL):  bash ../faz1/wsl-run.sh telegram_e2e.py
-Çıktı: results/telegram-e2e<ek>.json ve .md   (ek: --suffix, ör. -43; eski sonuç dosyalarının üzerine yazılmaz)
+Çıktı: results/telegram-e2e<ek>.json ve .md   (ek: --suffix, ör. -43; eski sonuç dosyalarının üzerine yazılmaz; --results-dir ile başka klasör seçilebilir)
+
+İsteğe bağlı F sınaması (--env-token, Görev E2): düğümlerin botToken alanı BOŞ bırakılır; anahtar ThingsBoard sürecinin
+TTYT_TELEGRAM_BOT_TOKEN ortam değişkeninden okunur. Bu değişken bu betikteki SAHTE sınama anahtarına (TOKEN) eşit olmalıdır;
+süreç ortamına verilmesi için bkz. faz5/telegram-node/README.md "Gizli bilgiler". Bayrak yoksa F atlanır (A-E değişmez).
 """
 import argparse
 import copy
@@ -52,19 +56,22 @@ def default_config(tb, clazz):
     raise SystemExit(f"bileşen bulunamadı: {clazz}")
 
 
-def apply_chain(tb, chain_id, alert_chat="ALERT", max_per_min=3, timeout_ms=1000):
-    """Zinciri (yeniden) yazar; düğümler yeniden başlatılır (hız sınırı sayacı sıfırlanır)."""
+def apply_chain(tb, chain_id, alert_chat="ALERT", max_per_min=3, timeout_ms=1000, token_in_config=True):
+    """Zinciri (yeniden) yazar; düğümler yeniden başlatılır (hız sınırı sayacı sıfırlanır).
+
+    token_in_config=False: botToken alanı boş bırakılır, anahtar TTYT_TELEGRAM_BOT_TOKEN ortam değişkeninden okunur."""
+    cfg_token = TOKEN if token_in_config else ""
     flt, flt_ver = default_config(tb, FILTER_CLASS)
     flt = copy.deepcopy(flt)
     flt.update({"scriptLang": "TBEL", "tbelScript": "return msg.temperature > 30;"})
     tg, tg_ver = default_config(tb, TELEGRAM_CLASS)
 
     alert = copy.deepcopy(tg)
-    alert.update({"botToken": TOKEN, "chatId": alert_chat, "apiBaseUrl": MOCK_URL, "timeoutMs": timeout_ms,
+    alert.update({"botToken": cfg_token, "chatId": alert_chat, "apiBaseUrl": MOCK_URL, "timeoutMs": timeout_ms,
                   "maxMessagesPerMinute": max_per_min,
                   "messageTemplate": "🔥 ${deviceName}: sıcaklık $[temperature] °C"})
     fallback = copy.deepcopy(tg)
-    fallback.update({"botToken": TOKEN, "chatId": "FALLBACK", "apiBaseUrl": MOCK_URL, "timeoutMs": 5000, "maxMessagesPerMinute": 0,
+    fallback.update({"botToken": cfg_token, "chatId": "FALLBACK", "apiBaseUrl": MOCK_URL, "timeoutMs": 5000, "maxMessagesPerMinute": 0,
                      "messageTemplate": "⚠ Telegram gönderimi başarısız (${telegramError}): ${deviceName} $[temperature] °C"})
     nodes = [
         node(SWITCH_CLASS, "Message Type Switch", {"version": 0}, 300, 150),
@@ -124,6 +131,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--suffix", default="", help="çıktı dosya adı eki (ör. -43)")
     ap.add_argument("--platform-label", default="", help="başlığa yazılacak platform sürümü")
+    ap.add_argument("--env-token", action="store_true",
+                    help="F sınaması: botToken boş, anahtar TTYT_TELEGRAM_BOT_TOKEN ortam değişkeninden (süreçte ayarlı olmalı)")
+    ap.add_argument("--results-dir", default=os.path.join(HERE, "results"), help="sonuç klasörü (varsayılan faz5/results)")
     args = ap.parse_args()
     env = load_env(os.path.join(FAZ1, "config.local.env"))
     base = env["TB_URL"].rstrip("/")
@@ -184,18 +194,31 @@ def main():
         f = mock.messages("FALLBACK")
         check("E zaman aşımı fallback'e düşer", len(f) == 1 and "zaman aşımı" in f[0]["body"]["text"],
               f"fallback={f[0]['body']['text'] if f else None!r}")
+
+        # F) (isteğe bağlı, --env-token) botToken boş: anahtar ortam değişkeninden gelir
+        if args.env_token:
+            mock.log.clear()
+            apply_chain(tb, chain_id, alert_chat="ALERT", max_per_min=0, timeout_ms=3000, token_in_config=False)
+            time.sleep(3)
+            post_temperature(base, token, 43)
+            ok = wait_for(lambda: len(mock.messages("ALERT")) >= 1)
+            msg = mock.messages("ALERT")[0] if ok else None
+            path_ok = bool(ok) and msg["path"] == f"/bot{TOKEN}/sendMessage"
+            check("F botToken boşken istek ortam değişkenindeki anahtarla gider",
+                  path_ok and len(mock.messages("FALLBACK")) == 0,
+                  f"ortam anahtarıyla gelen={path_ok} ALERT={len(mock.messages('ALERT'))} fallback={len(mock.messages('FALLBACK'))}")
     finally:
         mock.stop()
         apply_chain(tb, chain_id)    # zinciri varsayılan sınama ayarına geri al
 
-    os.makedirs(os.path.join(HERE, "results"), exist_ok=True)
-    with open(os.path.join(HERE, "results", f"telegram-e2e{args.suffix}.json"), "w", encoding="utf-8") as fh:
+    os.makedirs(args.results_dir, exist_ok=True)
+    with open(os.path.join(args.results_dir, f"telegram-e2e{args.suffix}.json"), "w", encoding="utf-8") as fh:
         json.dump(results, fh, ensure_ascii=False, indent=2)
     lines = ["# Telegram düğümü: platformda uçtan uca (sahte Telegram sunucusuyla)" + (f" ({args.platform_label})" if args.platform_label else ""), "",
              "| Sınama | Sonuç | Ayrıntı |", "|---|:--:|---|"]
     for r in results:
         lines.append(f"| {r['test']} | {'✓' if r['ok'] else '✗'} | `{r['detail']}` |")
-    with open(os.path.join(HERE, "results", f"telegram-e2e{args.suffix}.md"), "w", encoding="utf-8") as fh:
+    with open(os.path.join(args.results_dir, f"telegram-e2e{args.suffix}.md"), "w", encoding="utf-8") as fh:
         fh.write("\n".join(lines) + "\n")
     passed = sum(1 for r in results if r["ok"])
     print(f"\n{passed}/{len(results)} sınama geçti")
