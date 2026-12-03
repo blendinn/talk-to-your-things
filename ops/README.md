@@ -66,3 +66,10 @@ systemctl daemon-reload
 nginx -t && systemctl enable --now ollama ttyt-api nginx
 curl -sS http://127.0.0.1/ai/health
 ```
+
+## Haftalık kampüs raporu (E1)
+
+`ttyt-api/app/reports.py`, bina başına sıcaklık özeti, alarm sayıları, K1 anomali olayları ve en çok alarm üreten 5 cihazı Telegram'a gönderir.
+Kurulum (WSL, root): `/etc/ttyt-api.env` dosyasına `TTYT_TB_USER`, `TTYT_TB_PASSWORD`, `TTYT_TELEGRAM_BOT_TOKEN`, `TTYT_TELEGRAM_CHAT_ID` ekleyin, sonra
+`cp ops/ttyt-report.{service,timer} /etc/systemd/system/ && systemctl daemon-reload && systemctl enable --now ttyt-report.timer`.
+Elle deneme (göndermeden): `cd ttyt-api && python -m app.reports`.

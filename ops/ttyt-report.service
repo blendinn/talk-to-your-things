@@ -1,0 +1,18 @@
+[Unit]
+Description=Talk to Your Things - haftalik kampus raporu (E1)
+After=network-online.target thingsboard.service
+
+[Service]
+Type=oneshot
+User=ttyt
+Group=ttyt
+WorkingDirectory=/mnt/c/Users/abdul/Desktop/capstone-thingsboard/capstone/ttyt-api
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=TB_URL=http://127.0.0.1:8080
+# TTYT_TB_USER, TTYT_TB_PASSWORD, TTYT_TELEGRAM_BOT_TOKEN, TTYT_TELEGRAM_CHAT_ID burada (kip 0640, repoya girmez).
+EnvironmentFile=/etc/ttyt-api.env
+ExecStart=/opt/ttyt-api/venv/bin/python -m app.reports --send
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
