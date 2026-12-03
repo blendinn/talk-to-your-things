@@ -146,11 +146,15 @@ def main():
         "configurationVersion": 0,
         "configuration": {
             "type": "SCRIPT",
+            # 4.3'te TsRollingArgumentEntry.cleanupExpiredRecords() son örnek zamanı yerine
+            # System.currentTimeMillis() - timeWindow kesimi kullandığından, geçmiş tarihli
+            # (backfill) veri setlerinin düşmemesi için timeWindow geniş tutulur; pencere
+            # boyutu doğrudan limit (61 ve 10 örnek) ile sınırlandırılır.
             "arguments": {
                 "win": {"refEntityKey": {"key": "temperature", "type": "TS_ROLLING"},
-                        "limit": WINDOW, "timeWindow": 86400000},
+                        "limit": WINDOW, "timeWindow": 3650 * 86400000},
                 "last10": {"refEntityKey": {"key": "temperature", "type": "TS_ROLLING"},
-                           "limit": SHORT, "timeWindow": 86400000},
+                           "limit": SHORT, "timeWindow": 3650 * 86400000},
             },
             "expression": EXPRESSION,
             "output": {
