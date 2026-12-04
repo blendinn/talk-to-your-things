@@ -1,0 +1,544 @@
+--- a/src/app/app-routing.module.ts
++++ b/src/app/app-routing.module.ts
+@@ -1,9 +1,21 @@
+ // SPDX-FileCopyrightText: Copyright The Thingsboard Authors
+ // SPDX-License-Identifier: Apache-2.0
++// Talk to Your Things için değiştirildi.
+ import { NgModule } from '@angular/core';
+ import { RouterModule, Routes } from '@angular/router';
+ 
++@NgModule({})
++class TtytDocsRedirectStub {}
++
+ const routes: Routes = [
++  {
++    path: 'ttyt-docs',
++    children: [],
++    canActivate: [() => {
++      window.location.replace('/static/ttyt-docs/index.html');
++      return false;
++    }]
++  },
+   { path: '',
+     redirectTo: 'home',
+     pathMatch: 'full',
+--- a/src/app/modules/home/components/widget/lib/home-page/doc-links-widget.component.html
++++ b/src/app/modules/home/components/widget/lib/home-page/doc-links-widget.component.html
+@@ -2,11 +2,12 @@
+ 
+     SPDX-FileCopyrightText: Copyright The Thingsboard Authors
+     SPDX-License-Identifier: Apache-2.0
++    Talk to Your Things için değiştirildi.
+ 
+ -->
+ <div class="tb-card-content flex flex-col gap-2">
+   <div class="tb-card-header">
+-    <a class="tb-title-link" href="https://thingsboard.io/docs/" target="_blank">{{ 'widgets.documentation.title' | translate }}</a>
++    <a class="tb-title-link" href="/static/ttyt-docs/index.html" target="_blank">{{ 'widgets.documentation.title' | translate }}</a>
+     <button class="tb-title-icon"
+             matTooltip="{{ 'action.edit' | translate }}"
+             matTooltipPosition="above"
+--- a/src/app/modules/home/components/widget/lib/home-page/doc-links-widget.component.ts
++++ b/src/app/modules/home/components/widget/lib/home-page/doc-links-widget.component.ts
+@@ -1,5 +1,6 @@
+ // SPDX-FileCopyrightText: Copyright The Thingsboard Authors
+ // SPDX-License-Identifier: Apache-2.0
++// Talk to Your Things için değiştirildi.
+ import { ChangeDetectorRef, Component, Input, OnDestroy, OnInit } from '@angular/core';
+ import { PageComponent } from '@shared/components/page.component';
+ import { Store } from '@ngrx/store';
+@@ -23,64 +24,38 @@
+   [
+     [Authority.SYS_ADMIN, {
+       links: [
+-        {
+-          icon: 'rocket',
+-          name: 'Getting started',
+-          link: 'https://thingsboard.io/docs/getting-started-guides/helloworld/'
+-        },
+-        {
+-          icon: 'title',
+-          name: 'Tenant profiles',
+-          link: 'https://thingsboard.io/docs/user-guide/tenant-profiles/'
+-        },
+-        {
+-          icon: 'insert_chart',
+-          name: 'API',
+-          link: 'https://thingsboard.io/docs/api/'
+-        },
+-        {
+-          icon: 'now_widgets',
+-          name: 'Widgets Library',
+-          link: 'https://thingsboard.io/docs/user-guide/ui/widget-library/'
+-        }
++        { icon: 'rocket_launch', name: 'Başlangıç Rehberi', link: '/static/ttyt-docs/index.html#baslangic' },
++        { icon: 'dns', name: 'Cihazlar ve Profiller', link: '/static/ttyt-docs/index.html#cihazlar' },
++        { icon: 'psychology', name: 'REST API ve Yerel YZ', link: '/static/ttyt-docs/index.html#api-ve-yz' },
++        { icon: 'widgets', name: 'Panolar ve Widget', link: '/static/ttyt-docs/index.html#panolar' }
+       ]
+     }],
+     [Authority.TENANT_ADMIN, {
+       links: [
+-        {
+-          icon: 'rocket',
+-          name: 'Getting started',
+-          link: 'https://thingsboard.io/docs/getting-started-guides/helloworld/'
+-        },
+-        {
+-          icon: 'settings_ethernet',
+-          name: 'Rule engine',
+-          link: 'https://thingsboard.io/docs/user-guide/rule-engine-2-0/re-getting-started/'
+-        },
+-        {
+-          icon: 'insert_chart',
+-          name: 'API',
+-          link: 'https://thingsboard.io/docs/api/'
+-        },
+-        {
+-          icon: 'devices',
+-          name: 'Device profiles',
+-          link: 'https://thingsboard.io/docs/user-guide/device-profiles/'
+-        }
++        { icon: 'rocket_launch', name: 'Başlangıç Rehberi', link: '/static/ttyt-docs/index.html#baslangic' },
++        { icon: 'account_tree', name: 'Kural Motoru ve K1', link: '/static/ttyt-docs/index.html#kural-motoru' },
++        { icon: 'psychology', name: 'REST API ve Yerel YZ', link: '/static/ttyt-docs/index.html#api-ve-yz' },
++        { icon: 'sensors', name: 'Kampüs Cihaz Profilleri', link: '/static/ttyt-docs/index.html#cihazlar' }
+       ]
+     }],
+     [Authority.CUSTOMER_USER, {
+       links: [
+-        {
+-          icon: 'rocket',
+-          name: 'Getting started',
+-          link: 'https://thingsboard.io/docs/getting-started-guides/helloworld/'
+-        }
++        { icon: 'rocket_launch', name: 'Başlangıç Rehberi', link: '/static/ttyt-docs/index.html#baslangic' },
++        { icon: 'dashboard', name: 'Kampüs Panoları', link: '/static/ttyt-docs/index.html#panolar' }
+       ]
+     }]
+   ]
+ );
+ 
++const legacyDocNameMap: Record<string, { name: string; link: string; icon?: string }> = {
++  'Getting started': { name: 'Başlangıç Rehberi', link: '/static/ttyt-docs/index.html#baslangic', icon: 'rocket_launch' },
++  'Rule engine': { name: 'Kural Motoru ve K1', link: '/static/ttyt-docs/index.html#kural-motoru', icon: 'account_tree' },
++  'API': { name: 'REST API ve Yerel YZ', link: '/static/ttyt-docs/index.html#api-ve-yz', icon: 'psychology' },
++  'Device profiles': { name: 'Kampüs Cihaz Profilleri', link: '/static/ttyt-docs/index.html#cihazlar', icon: 'sensors' },
++  'Tenant profiles': { name: 'Kiracı ve Profiller', link: '/static/ttyt-docs/index.html#cihazlar', icon: 'dns' },
++  'Widgets Library': { name: 'Panolar ve Widget', link: '/static/ttyt-docs/index.html#panolar', icon: 'widgets' }
++};
++
+ interface DocLinksWidgetSettings {
+   columns: number;
+ }
+@@ -149,7 +124,19 @@
+         if (!documentationLinks || !documentationLinks.links) {
+           return defaultDocLinksMap.get(this.authUser.authority);
+         } else {
+-          return documentationLinks;
++          return {
++            ...documentationLinks,
++            links: documentationLinks.links.map((item) => {
++              const mapped = legacyDocNameMap[item.name];
++              if (mapped) {
++                return { ...item, name: mapped.name, link: mapped.link, icon: mapped.icon || item.icon };
++              }
++              if (item.link && item.link.includes('thingsboard.io')) {
++                return { ...item, link: '/static/ttyt-docs/index.html#' + encodeURIComponent(item.name || 'baslangic') };
++              }
++              return item;
++            })
++          };
+         }
+       })
+     ).subscribe(
+--- a/src/app/modules/home/components/widget/lib/home-page/getting-started-widget.component.html
++++ b/src/app/modules/home/components/widget/lib/home-page/getting-started-widget.component.html
+@@ -2,6 +2,7 @@
+ 
+     SPDX-FileCopyrightText: Copyright The Thingsboard Authors
+     SPDX-License-Identifier: Apache-2.0
++    Talk to Your Things için değiştirildi.
+ 
+ -->
+ <div class="tb-title" translate>widgets.getting-started.get-started</div>
+@@ -21,7 +22,7 @@
+             </div>
+           </ng-template>
+           <div [innerHTML]="'widgets.getting-started.sys-admin.step1.content' | translate | safe: 'html'"></div>
+-          <a mat-stroked-button color="primary" href="https://thingsboard.io/docs/user-guide/ui/tenants/" target="_blank">
++          <a mat-stroked-button color="primary" href="/static/ttyt-docs/index.html" target="_blank">
+             <mat-icon>description</mat-icon>{{ 'widgets.getting-started.sys-admin.step1.how-to-create-tenant' | translate }}</a>
+         </mat-step>
+         <mat-step [completed]="gettingStarted.maxSelectedIndex > 0">
+@@ -32,7 +33,7 @@
+             </div>
+           </ng-template>
+           <div [innerHTML]="'widgets.getting-started.sys-admin.step2.content' | translate | safe: 'html'"></div>
+-          <a mat-stroked-button color="primary" href="https://thingsboard.io/docs/user-guide/ui/mail-settings/" target="_blank">
++          <a mat-stroked-button color="primary" href="/static/ttyt-docs/index.html" target="_blank">
+             <mat-icon>description</mat-icon>{{ 'widgets.getting-started.sys-admin.step2.how-to-configure-mail-server' | translate }}</a>
+         </mat-step>
+         <mat-step [completed]="gettingStarted.maxSelectedIndex > 1">
+@@ -43,7 +44,7 @@
+             </div>
+           </ng-template>
+           <div [innerHTML]="'widgets.getting-started.sys-admin.step3.content' | translate | safe: 'html'"></div>
+-          <a mat-stroked-button color="primary" href="https://thingsboard.io/docs/user-guide/ui/sms-provider-settings/" target="_blank">
++          <a mat-stroked-button color="primary" href="/static/ttyt-docs/index.html" target="_blank">
+             <mat-icon>description</mat-icon>{{ 'widgets.getting-started.sys-admin.step3.how-to-configure-sms-provider' | translate }}</a>
+         </mat-step>
+         <mat-step [completed]="gettingStarted.maxSelectedIndex > 2">
+@@ -54,7 +55,7 @@
+             </div>
+           </ng-template>
+           <div [innerHTML]="'widgets.getting-started.sys-admin.step4.content' | translate | safe: 'html'"></div>
+-          <a mat-stroked-button color="primary" href="https://thingsboard.io/docs/user-guide/two-factor-authentication/" target="_blank">
++          <a mat-stroked-button color="primary" href="/static/ttyt-docs/index.html" target="_blank">
+             <mat-icon>description</mat-icon>{{ 'widgets.getting-started.sys-admin.step4.how-to-configure-2fa' | translate }}</a>
+         </mat-step>
+         <mat-step [completed]="gettingStarted.maxSelectedIndex > 3">
+@@ -65,7 +66,7 @@
+             </div>
+           </ng-template>
+           <div [innerHTML]="'widgets.getting-started.sys-admin.step5.content' | translate | safe: 'html'"></div>
+-          <a mat-stroked-button color="primary" href="https://thingsboard.io/docs/user-guide/oauth-2-support/" target="_blank">
++          <a mat-stroked-button color="primary" href="/static/ttyt-docs/index.html" target="_blank">
+             <mat-icon>description</mat-icon>{{ 'widgets.getting-started.sys-admin.step5.how-to-configure-oauth2' | translate }}</a>
+         </mat-step>
+         <mat-step [completed]="gettingStarted.maxSelectedIndex > 4">
+@@ -76,7 +77,7 @@
+             </div>
+           </ng-template>
+           <div [innerHTML]="'widgets.getting-started.sys-admin.step6.content' | translate | safe: 'html'"></div>
+-          <a mat-stroked-button color="primary" href="https://thingsboard.io/docs/user-guide/ui/slack-settings/" target="_blank">
++          <a mat-stroked-button color="primary" href="/static/ttyt-docs/index.html" target="_blank">
+             <mat-icon>description</mat-icon>{{ 'widgets.getting-started.sys-admin.step6.how-to-configure-notifications' | translate }}</a>
+         </mat-step>
+       </ng-template>
+@@ -89,7 +90,7 @@
+             </div>
+           </ng-template>
+           <div [innerHTML]="'widgets.getting-started.tenant-admin.step1.content' | translate | safe: 'html'"></div>
+-          <a mat-stroked-button color="primary" href="https://thingsboard.io/docs/getting-started-guides/helloworld/#step-1-provision-device" target="_blank">
++          <a mat-stroked-button color="primary" href="/static/ttyt-docs/index.html" target="_blank">
+             <mat-icon>description</mat-icon>{{ 'widgets.getting-started.tenant-admin.step1.how-to-create-device' | translate }}</a>
+         </mat-step>
+         <mat-step [completed]="gettingStarted.maxSelectedIndex > 0">
+@@ -137,7 +138,7 @@
+                 "></tb-markdown>
+           </div>
+           <div [innerHTML]="'widgets.getting-started.tenant-admin.step2.content-after' | translate | safe: 'html'"></div>
+-          <a mat-stroked-button color="primary" href="https://thingsboard.io/docs/getting-started-guides/helloworld/#step-2-connect-device" target="_blank">
++          <a mat-stroked-button color="primary" href="/static/ttyt-docs/index.html" target="_blank">
+             <mat-icon>description</mat-icon>{{ 'widgets.getting-started.tenant-admin.step2.how-to-connect-device' | translate }}</a>
+         </mat-step>
+         <mat-step [completed]="gettingStarted.maxSelectedIndex > 1">
+@@ -148,7 +149,7 @@
+             </div>
+           </ng-template>
+           <div [innerHTML]="'widgets.getting-started.tenant-admin.step3.content' | translate | safe: 'html'"></div>
+-          <a mat-stroked-button color="primary" href="https://thingsboard.io/docs/getting-started-guides/helloworld/#step-3-create-dashboard" target="_blank">
++          <a mat-stroked-button color="primary" href="/static/ttyt-docs/index.html" target="_blank">
+             <mat-icon>description</mat-icon>{{ 'widgets.getting-started.tenant-admin.step3.how-to-create-dashboard' | translate }}</a>
+         </mat-step>
+         <mat-step [completed]="gettingStarted.maxSelectedIndex > 2">
+@@ -159,7 +160,7 @@
+             </div>
+           </ng-template>
+           <div [innerHTML]="'widgets.getting-started.tenant-admin.step4.content' | translate | safe: 'html'"></div>
+-          <a mat-stroked-button color="primary" href="https://thingsboard.io/docs/user-guide/alarm-rules/" target="_blank">
++          <a mat-stroked-button color="primary" href="/static/ttyt-docs/index.html" target="_blank">
+             <mat-icon>description</mat-icon>{{ 'widgets.getting-started.tenant-admin.step4.how-to-configure-alarm-rules' | translate }}</a>
+         </mat-step>
+         <mat-step [completed]="gettingStarted.maxSelectedIndex > 3">
+@@ -177,7 +178,7 @@
+                     ```
+                 "></tb-markdown>
+           <div [innerHTML]="'widgets.getting-started.tenant-admin.step5.content-after' | translate | safe: 'html'"></div>
+-          <a mat-stroked-button color="primary" href="https://thingsboard.io/docs/getting-started-guides/helloworld/#step-5-create-alarm" target="_blank">
++          <a mat-stroked-button color="primary" href="/static/ttyt-docs/index.html" target="_blank">
+             <mat-icon>description</mat-icon>{{ 'widgets.getting-started.tenant-admin.step5.how-to-create-alarm' | translate }}</a>
+         </mat-step>
+         <mat-step [completed]="gettingStarted.maxSelectedIndex > 4">
+@@ -188,7 +189,7 @@
+             </div>
+           </ng-template>
+           <div [innerHTML]="'widgets.getting-started.tenant-admin.step6.content' | translate | safe: 'html'"></div>
+-          <a mat-stroked-button color="primary" href="https://thingsboard.io/docs/getting-started-guides/helloworld/#step-7-assign-device-and-dashboard-to-customer" target="_blank">
++          <a mat-stroked-button color="primary" href="/static/ttyt-docs/index.html" target="_blank">
+             <mat-icon>description</mat-icon>{{ 'widgets.getting-started.tenant-admin.step6.how-to-create-customer-and-assign-dashboard' | translate }}</a>
+         </mat-step>
+       </ng-template>
+--- a/src/app/modules/home/pages/device/device-check-connectivity-dialog.component.html
++++ b/src/app/modules/home/pages/device/device-check-connectivity-dialog.component.html
+@@ -2,6 +2,7 @@
+ 
+     SPDX-FileCopyrightText: Copyright The Thingsboard Authors
+     SPDX-License-Identifier: Apache-2.0
++    Talk to Your Things için değiştirildi.
+ 
+ -->
+ <mat-toolbar color="primary">
+@@ -120,7 +121,7 @@
+           <div *ngIf="commands.mqtt.sparkplug; else mqttCommands" class="tb-form-panel stroked">
+             <ng-container
+               *ngTemplateOutlet="seeDocumentation; context:
+-              {doc: {text: 'device.connectivity.sparkplug-command', href: 'https://thingsboard.io/docs/reference/mqtt-sparkplug-api/'}}">
++              {doc: {text: 'device.connectivity.sparkplug-command', href: '/static/ttyt-docs/index.html'}}">
+             </ng-container>
+           </div>
+           <ng-template #mqttCommands>
+@@ -138,7 +139,7 @@
+                       <div class="tb-install-instruction-text">
+                         <ng-container *ngTemplateOutlet="seeDocumentation; context:
+                         {doc: {text: 'device.connectivity.install-mqtt-windows',
+-                        href: 'https://thingsboard.io/docs/reference/mqtt-api/?connectdevice=mqtt-windows#mqtt-connect'}}">
++                        href: '/static/ttyt-docs/index.html'}}">
+                         </ng-container>
+                       </div>
+                     </div>
+@@ -146,7 +147,7 @@
+                       *ngTemplateOutlet="executeCommand; context: {cmd: {
+                               noSecLabel: 'MQTT', noSec: commands.mqtt.mqtt,
+                               secLabel: 'MQTTs', sec: commands.mqtt.mqtts,
+-                              doc: {text: 'device.connectivity.mqtts-x509-command', href: 'https://thingsboard.io/docs/user-guide/mqtt-over-ssl/'}}}">
++                              doc: {text: 'device.connectivity.mqtts-x509-command', href: '/static/ttyt-docs/index.html'}}}">
+                     </ng-container>
+                   </div>
+                 </ng-template>
+@@ -167,7 +168,7 @@
+                       *ngTemplateOutlet="executeCommand; context: {cmd: {
+                               noSecLabel: 'MQTT', noSec: commands.mqtt.mqtt,
+                               secLabel: 'MQTTs', sec: commands.mqtt.mqtts,
+-                              doc: {text: 'device.connectivity.mqtts-x509-command', href: 'https://thingsboard.io/docs/user-guide/mqtt-over-ssl/'}}}">
++                              doc: {text: 'device.connectivity.mqtts-x509-command', href: '/static/ttyt-docs/index.html'}}}">
+                     </ng-container>
+                   </div>
+                 </ng-template>
+@@ -188,7 +189,7 @@
+                       *ngTemplateOutlet="executeCommand; context: {cmd: {
+                               noSecLabel: 'MQTT', noSec: commands.mqtt.mqtt,
+                               secLabel: 'MQTTs', sec: commands.mqtt.mqtts,
+-                              doc: {text: 'device.connectivity.mqtts-x509-command', href: 'https://thingsboard.io/docs/user-guide/mqtt-over-ssl/'}}}">
++                              doc: {text: 'device.connectivity.mqtts-x509-command', href: '/static/ttyt-docs/index.html'}}}">
+                     </ng-container>
+                   </div>
+                 </ng-template>
+@@ -204,7 +205,7 @@
+                       *ngTemplateOutlet="executeCommand; context: {cmd: {
+                               noSecLabel: 'MQTT', noSec: commands.mqtt.docker.mqtt,
+                               secLabel: 'MQTTs', sec: commands.mqtt.docker.mqtts,
+-                              doc: {text: 'device.connectivity.mqtts-x509-command', href: 'https://thingsboard.io/docs/user-guide/mqtt-over-ssl/'}}}">
++                              doc: {text: 'device.connectivity.mqtts-x509-command', href: '/static/ttyt-docs/index.html'}}}">
+                     </ng-container>
+                   </div>
+                 </ng-template>
+@@ -227,7 +228,7 @@
+                     <div class="tb-install-instruction-text">
+                       <ng-container *ngTemplateOutlet="seeDocumentation; context:
+                         {doc: {text: 'device.connectivity.install-coap-client',
+-                        href: 'https://thingsboard.io/docs/user-guide/ssl/coap-access-token/'}}">
++                        href: '/static/ttyt-docs/index.html'}}">
+                       </ng-container>
+                     </div>
+                   </div>
+@@ -235,7 +236,7 @@
+                     *ngTemplateOutlet="executeCommand; context: {cmd: {
+                               noSecLabel: 'CoAP', noSec: commands.coap.coap,
+                               secLabel: 'CoAPs', sec: commands.coap.coaps,
+-                              doc: {text: 'device.connectivity.coaps-x509-command', href: 'https://thingsboard.io/docs/user-guide/ssl/coap-x509-certificates/'}}}">
++                              doc: {text: 'device.connectivity.coaps-x509-command', href: '/static/ttyt-docs/index.html'}}}">
+                   </ng-container>
+                 </div>
+               </ng-template>
+@@ -251,7 +252,7 @@
+                     *ngTemplateOutlet="executeCommand; context: {cmd: {
+                               noSecLabel: 'CoAP', noSec: commands.coap.docker.coap,
+                               secLabel: 'CoAPs', sec: commands.coap.docker.coaps,
+-                              doc: {text: 'device.connectivity.coaps-x509-command', href: 'https://thingsboard.io/docs/user-guide/ssl/coap-x509-certificates/'}}}">
++                              doc: {text: 'device.connectivity.coaps-x509-command', href: '/static/ttyt-docs/index.html'}}}">
+                   </ng-container>
+                 </div>
+               </ng-template>
+@@ -262,7 +263,7 @@
+           <div class="tb-form-panel stroked">
+             <ng-container
+               *ngTemplateOutlet="seeDocumentation; context:
+-                {doc: {text: 'device.connectivity.snmp-command', href: 'https://thingsboard.io/docs/reference/snmp-api/'}}">
++                {doc: {text: 'device.connectivity.snmp-command', href: '/static/ttyt-docs/index.html'}}">
+             </ng-container>
+           </div>
+         </ng-template>
+@@ -270,7 +271,7 @@
+           <div class="tb-form-panel stroked">
+             <ng-container
+               *ngTemplateOutlet="seeDocumentation; context:
+-                {doc: {text: 'device.connectivity.lwm2m-command', href: 'https://thingsboard.io/docs/reference/lwm2m-api/'}}">
++                {doc: {text: 'device.connectivity.lwm2m-command', href: '/static/ttyt-docs/index.html'}}">
+             </ng-container>
+           </div>
+         </ng-template>
+--- a/src/app/shared/components/help.component.ts
++++ b/src/app/shared/components/help.component.ts
+@@ -1,5 +1,6 @@
+ // SPDX-FileCopyrightText: Copyright The Thingsboard Authors
+ // SPDX-License-Identifier: Apache-2.0
++// Talk to Your Things için değiştirildi.
+ import { Component, Input } from '@angular/core';
+ import { HelpLinks } from '@shared/models/constants';
+ 
+@@ -15,7 +16,7 @@
+   gotoHelpPage(): void {
+     let helpUrl = HelpLinks.linksMap[this.helpLinkId];
+     if (!helpUrl && this.helpLinkId &&
+-      (this.helpLinkId.startsWith('http://') || this.helpLinkId.startsWith('https://'))) {
++      (this.helpLinkId.startsWith('http://') || this.helpLinkId.startsWith('https://') || this.helpLinkId.startsWith('/'))) {
+       helpUrl = this.helpLinkId;
+     }
+     if (helpUrl) {
+--- a/src/app/shared/models/constants.ts
++++ b/src/app/shared/models/constants.ts
+@@ -1,5 +1,6 @@
+ // SPDX-FileCopyrightText: Copyright The Thingsboard Authors
+ // SPDX-License-Identifier: Apache-2.0
++// Talk to Your Things için değiştirildi.
+ import { InjectionToken } from '@angular/core';
+ import { IModulesMap } from '@modules/common/modules-map.models';
+ import { EntityType } from '@shared/models/entity-type.models';
+@@ -76,7 +77,7 @@
+   return breakpoint;
+ };
+ 
+-export const helpBaseUrl = 'https://thingsboard.io';
++export const helpBaseUrl = '/static/ttyt-docs/index.html#';
+ 
+ export const docPlatformPrefix = '';
+ 
+--- a/src/assets/dashboard/customer_user_home_page.json
++++ b/src/assets/dashboard/customer_user_home_page.json
+@@ -161,7 +161,7 @@
+           "padding": "16px",
+           "settings": {
+             "useMarkdownTextFunction": false,
+-            "markdownTextPattern": "<div class=\"tb-card-content\">\n    <div class=\"tb-content-container\">\n        <div class=\"tb-card-header\">\n            <div class=\"tb-card-title\">\n                <a class=\"tb-home-widget-title tb-home-widget-link\" routerLink=\"/entities/devices\">{{ 'device.devices' | translate }}</a>\n            </div>\n            <div class=\"flex flex-row gap-3\">\n                <a mat-stroked-button color=\"primary\" href=\"https://thingsboard.io/docs\" target=\"_blank\">{{ 'widgets.devices.view-docs' | translate }}</a>\n            </div>\n        </div>\n        <div class=\"tb-item-cards\">\n            <a class=\"tb-item-card tb-inactive\" routerLink=\"/entities/devices\" [queryParams]=\"{active: false}\">\n                <div class=\"tb-item-title-container\">\n                    <div class=\"tb-item-title tb-home-widget-link\" translate>widgets.devices.inactive</div>\n                </div>\n                <div class=\"tb-count-container\">\n                    <div class=\"tb-count\">${inactiveDevices:0}</div>\n                </div>\n            </a>\n            <a class=\"tb-item-card tb-active\" routerLink=\"/entities/devices\" [queryParams]=\"{active: true}\">\n                <div class=\"tb-item-title-container\">\n                    <div class=\"tb-item-title tb-home-widget-link\" translate>widgets.devices.active</div>\n                </div>    \n                <div class=\"tb-count-container\">\n                    <div class=\"tb-count\">${activeDevices:0}</div>\n                </div>\n            </a>\n            <a class=\"tb-item-card tb-total md:!hidden\" routerLink=\"/entities/devices\">\n                <div class=\"tb-item-title-container\">\n                    <div class=\"tb-item-title tb-home-widget-link\" translate>widgets.devices.total</div>\n                </div>    \n                <div class=\"tb-count-container\">\n                    <div class=\"tb-count\">${totalDevices:0}</div>\n                </div>\n            </a>\n        </div>\n    </div>\n</div>",
++            "markdownTextPattern": "<div class=\"tb-card-content\">\n    <div class=\"tb-content-container\">\n        <div class=\"tb-card-header\">\n            <div class=\"tb-card-title\">\n                <a class=\"tb-home-widget-title tb-home-widget-link\" routerLink=\"/entities/devices\">{{ 'device.devices' | translate }}</a>\n            </div>\n            <div class=\"flex flex-row gap-3\">\n                <a mat-stroked-button color=\"primary\" href=\"/static/ttyt-docs/index.html\" target=\"_blank\">{{ 'widgets.devices.view-docs' | translate }}</a>\n            </div>\n        </div>\n        <div class=\"tb-item-cards\">\n            <a class=\"tb-item-card tb-inactive\" routerLink=\"/entities/devices\" [queryParams]=\"{active: false}\">\n                <div class=\"tb-item-title-container\">\n                    <div class=\"tb-item-title tb-home-widget-link\" translate>widgets.devices.inactive</div>\n                </div>\n                <div class=\"tb-count-container\">\n                    <div class=\"tb-count\">${inactiveDevices:0}</div>\n                </div>\n            </a>\n            <a class=\"tb-item-card tb-active\" routerLink=\"/entities/devices\" [queryParams]=\"{active: true}\">\n                <div class=\"tb-item-title-container\">\n                    <div class=\"tb-item-title tb-home-widget-link\" translate>widgets.devices.active</div>\n                </div>    \n                <div class=\"tb-count-container\">\n                    <div class=\"tb-count\">${activeDevices:0}</div>\n                </div>\n            </a>\n            <a class=\"tb-item-card tb-total md:!hidden\" routerLink=\"/entities/devices\">\n                <div class=\"tb-item-title-container\">\n                    <div class=\"tb-item-title tb-home-widget-link\" translate>widgets.devices.total</div>\n                </div>    \n                <div class=\"tb-count-container\">\n                    <div class=\"tb-count\">${totalDevices:0}</div>\n                </div>\n            </a>\n        </div>\n    </div>\n</div>",
+             "applyDefaultMarkdownStyle": false,
+             "markdownCss": ".tb-card-content {\n    width: 100%;\n    height: 100%;\n    display: flex;\n    flex-direction: row;\n}\n\n.tb-content-container {\n    flex: 1;\n    display: flex;\n    flex-direction: column;\n    justify-content: flex-start;\n    gap: 12px;\n}\n\n.tb-card-header {\n    height: 36px;\n    display: flex;\n    flex-direction: row;\n    justify-content: space-between;\n}\n\n.tb-item-cards {\n    flex: 1;\n    display: flex;\n    flex-direction: row;\n    gap: 12px;\n}\n\na.tb-item-card {\n    flex: 1;\n    display: flex;\n    flex-direction: column;\n    padding: 8px 12px;\n    border: 1px solid;\n    border-radius: 10px;\n    margin-bottom: 12px;\n}\n\na.tb-item-card.tb-inactive {\n    background: rgba(209, 39, 48, 0.04);\n    border-color: rgba(209, 39, 48, 0.06);\n}\n\na.tb-item-card.tb-active {\n    background: rgba(48, 86, 128, 0.04);\n    border-color: rgba(48, 86, 128, 0.12);\n}\n\na.tb-item-card.tb-total {\n    background: rgba(0, 0, 0, 0.01);\n    border-color: rgba(0, 0, 0, 0.05);\n}\n\n.tb-item-title-container {\n    display: grid;\n}\n\n.tb-item-title {\n    font-weight: 400;\n    font-size: 14px;\n    line-height: 20px;\n    letter-spacing: 0.2px;\n    white-space: nowrap;\n    overflow: hidden;\n    text-overflow: ellipsis;    \n    color: rgba(0, 0, 0, 0.76);\n}\n\n.tb-item-title.tb-home-widget-link:after {\n    position: absolute;\n    right: 0;\n}\n\na.tb-item-card:hover .tb-item-title.tb-home-widget-link:after { \n    color: rgba(0, 0, 0, 0.38);\n}\n\na.tb-item-card:hover {\n    box-shadow: 0px 4px 10px rgba(23, 33, 90, 0.08);\n}\n\n.tb-count-container {\n    flex: 1;\n    display: flex;\n    flex-direction: column;\n    align-items: flex-start;\n    justify-content: center;\n}\n\n.tb-count {\n    font-style: normal;\n    font-weight: 500;\n    font-size: 24px;\n    line-height: 36px;\n    white-space: nowrap;\n    color: rgba(0, 0, 0, 0.87);\n}\n\n@media screen and (max-width: 959px) {\n    .tb-item-cards {\n        flex-direction: column;\n    }\n    a.tb-item-card {\n        margin-bottom: 0;\n    }\n}\n\n@media screen and (max-width: 1279px) {\n    a.tb-item-card {\n        flex-direction: row;\n        align-items: center;\n    }\n    .tb-item-title.tb-home-widget-link:after {\n        position: relative;\n    }\n    .tb-count-container {\n        align-items: flex-end;\n    }\n}\n\n@media screen and (min-width: 960px) and (max-width: 1819px) {\n    .tb-item-title {\n        font-size: 11px;\n        line-height: 16px;\n    }\n    .tb-count {\n        font-size: 16px;\n        line-height: 24px;\n    }\n    a.tb-item-card {\n        padding: 4px 8px;\n        margin-bottom: 6px;\n    }\n    a.tb-item-card:hover {\n        box-shadow: 0px 2px 5px rgba(23, 33, 90, 0.08);\n    }\n}\n"
+           },
+--- a/src/assets/dashboard/sys_admin_home_page.json
++++ b/src/assets/dashboard/sys_admin_home_page.json
+@@ -119,7 +119,7 @@
+           "padding": "16px",
+           "settings": {
+             "useMarkdownTextFunction": false,
+-            "markdownTextPattern": "<div style=\"height: 100%;\" class=\"flex flex-col\">\n    <div class=\"tb-card-header\">\n        <div class=\"tb-card-title\">\n            <div class=\"tb-home-widget-title\" translate>widgets.functions.title</div>\n        </div>\n        <a mat-stroked-button color=\"primary\" class=\"tb-switch-to-pe\"\n        href=\"https://thingsboard.io/pricing/?product=thingsboard-pe&solution=pe-pay-as-you-go\" target=\"_blank\">{{ 'widgets.functions.switch-to-pe' | translate }}</a>\n    </div>\n    <div class=\"tb-card-content flex-1\">\n        <div class=\"tb-card-column\">\n            <div class=\"feature\" translate>widgets.functions.alarms</div>\n            <div class=\"feature\" translate>widgets.functions.dashboards</div>\n            <div class=\"feature\" translate>widgets.functions.entities-and-relations</div>\n            <div class=\"feature\" translate>widgets.functions.profiles</div>\n            <div class=\"feature\" translate>widgets.functions.advanced-features</div>\n        </div>\n        <div class=\"tb-card-column\">\n            <div class=\"feature\" translate>widgets.functions.notification-center</div>\n            <div class=\"feature\" translate>widgets.functions.api-usage</div>\n            <div class=\"feature\" translate>widgets.functions.customers</div>\n            <div class=\"feature\" translate>widgets.functions.solution-templates</div>\n            <div matTooltip=\"{{ 'widgets.functions.pe-feature-tooltip' | translate }}\" matTooltipPosition=\"above\" class=\"feature pe\" translate>widgets.functions.customers-hierarchy</div>\n        </div>\n        <div class=\"tb-card-column\">\n            <div matTooltip=\"{{ 'widgets.functions.pe-feature-tooltip' | translate }}\" matTooltipPosition=\"above\" class=\"feature pe\" translate>widgets.functions.roles-and-permissions</div>\n            <div matTooltip=\"{{ 'widgets.functions.pe-feature-tooltip' | translate }}\" matTooltipPosition=\"above\" class=\"feature pe\" translate>widgets.functions.groups</div>\n            <div matTooltip=\"{{ 'widgets.functions.pe-feature-tooltip' | translate }}\" matTooltipPosition=\"above\" class=\"feature pe\" translate>widgets.functions.integrations</div>\n            <div matTooltip=\"{{ 'widgets.functions.pe-feature-tooltip' | translate }}\" matTooltipPosition=\"above\" class=\"feature pe\" translate>widgets.functions.scheduler</div>\n            <div matTooltip=\"{{ 'widgets.functions.pe-feature-tooltip' | translate }}\" matTooltipPosition=\"above\" class=\"feature pe\" translate>widgets.functions.white-labeling</div>\n        </div>\n    </div>\n</div>",
++            "markdownTextPattern": "<div style=\"height: 100%;\" class=\"flex flex-col\">\n    <div class=\"tb-card-header\">\n        <div class=\"tb-card-title\">\n            <div class=\"tb-home-widget-title\" translate>widgets.functions.title</div>\n        </div>\n        \n    </div>\n    <div class=\"tb-card-content flex-1\">\n        <div class=\"tb-card-column\">\n            <div class=\"feature\" translate>widgets.functions.alarms</div>\n            <div class=\"feature\" translate>widgets.functions.dashboards</div>\n            <div class=\"feature\" translate>widgets.functions.entities-and-relations</div>\n            <div class=\"feature\" translate>widgets.functions.profiles</div>\n            <div class=\"feature\" translate>widgets.functions.advanced-features</div>\n        </div>\n        <div class=\"tb-card-column\">\n            <div class=\"feature\" translate>widgets.functions.notification-center</div>\n            <div class=\"feature\" translate>widgets.functions.api-usage</div>\n            <div class=\"feature\" translate>widgets.functions.customers</div>\n            <div class=\"feature\" translate>widgets.functions.solution-templates</div>\n            <div matTooltip=\"{{ 'widgets.functions.pe-feature-tooltip' | translate }}\" matTooltipPosition=\"above\" class=\"feature pe\" translate>widgets.functions.customers-hierarchy</div>\n        </div>\n        <div class=\"tb-card-column\">\n            <div matTooltip=\"{{ 'widgets.functions.pe-feature-tooltip' | translate }}\" matTooltipPosition=\"above\" class=\"feature pe\" translate>widgets.functions.roles-and-permissions</div>\n            <div matTooltip=\"{{ 'widgets.functions.pe-feature-tooltip' | translate }}\" matTooltipPosition=\"above\" class=\"feature pe\" translate>widgets.functions.groups</div>\n            <div matTooltip=\"{{ 'widgets.functions.pe-feature-tooltip' | translate }}\" matTooltipPosition=\"above\" class=\"feature pe\" translate>widgets.functions.integrations</div>\n            <div matTooltip=\"{{ 'widgets.functions.pe-feature-tooltip' | translate }}\" matTooltipPosition=\"above\" class=\"feature pe\" translate>widgets.functions.scheduler</div>\n            <div matTooltip=\"{{ 'widgets.functions.pe-feature-tooltip' | translate }}\" matTooltipPosition=\"above\" class=\"feature pe\" translate>widgets.functions.white-labeling</div>\n        </div>\n    </div>\n</div>",
+             "markdownTextFunction": "return '# Some title\\\\n - Entity name: ' + data[0]['entityName'];",
+             "applyDefaultMarkdownStyle": false,
+             "markdownCss": ".tb-card-header {\n    display: flex;\n    flex-direction: row;\n    justify-content: space-between;\n    align-items: center;\n}\n\n.tb-card-content {\n    width: 100%;\n    height: 100%;\n    display: flex;\n    flex-direction: row;\n    margin-top: 4px;\n    overflow: auto;\n}\n\n.tb-card-column {\n    min-width: 0px;\n    flex: 1;\n    display: flex;\n    flex-direction: column;\n}\n\n.feature {\n    position: relative;\n    cursor: default;\n    font-weight: 400;\n    font-size: 14px;\n    line-height: 28px;\n    letter-spacing: 0.2px;\n    color: rgba(0, 0, 0, 0.76);\n    white-space: nowrap;\n    overflow: hidden;\n    text-overflow: ellipsis;\n}\n\n.feature:before {\n    content: \"check\";\n    font-family: 'Material Icons Round';\n    display: inline-block;\n    font-size: 20px;\n    line-height: 20px;\n    color: #198038;\n    font-weight: 600;\n    position: relative;\n    background: #F3F6FA;\n    border-radius: 4px;\n    width: 20px;\n    height: 20px;\n    padding: 2px;\n    vertical-align: sub;\n    margin-right: 8px;\n}\n\n.feature.pe:before {\n    content: \"close\";\n    background: #F4F4F4;\n    color: rgba(0, 0, 0, 0.12);\n}\n\n.feature.pe:after {\n    position: relative;\n    display: inline-block;\n    margin-left: 4px;\n    vertical-align: baseline;\n    top: -0.5em;\n    content: \"PE\";\n    color: #305680;\n    font-weight: 700;\n    font-size: 12px;\n    line-height: 12px;\n    letter-spacing: 0.0015em;\n}\n\n.feature+.feature {\n    margin-top: 4px;\n}\n\n@media screen and (min-width: 960px) and (max-width: 1819px) {\n    .tb-switch-to-pe {\n        height: 24px;\n        font-size: 12px;\n        padding: 0 4px;\n    }\n    \n    .feature+.feature {\n        margin-top: 2px;\n    }\n    \n    .feature {\n        font-size: 11px;\n        line-height: 18px;\n    }\n\n    .feature:before {\n      font-size: 14px;\n      line-height: 14px;\n      width: 14px;\n      height: 14px;\n      margin-right: 4px;\n    }\n    .feature.pe:after {\n        margin-left: 2px;\n        top: -0.5em;\n        content: \"PE\";\n        font-size: 8px;\n        line-height: 8px;\n    }\n    \n}\n\n"
+@@ -2195,7 +2195,7 @@
+           "settings": {
+             "useMarkdownTextFunction": true,
+             "markdownTextPattern": "### Markdown/HTML card\n - **Current entity**: ${entityName}.\n - **Current value**: ${Random}.",
+-            "markdownTextFunction": "let html = '<div style=\"width: 100%; height: 100%;\">';\nlet supportMobile = '${mobileQrEnabled:valuePlaceholder}';\nlet supportMobileValue = supportMobile.match(/\\${mobileQrEnabled:([^}]+)}/)[1];\nif (supportMobileValue === 'true') {\n    ctx.dashboardWidget.widgetLayout.mobileHide = false;\n    html += '<tb-dashboard-state stateId=\"mobile_app_qr_code\" [ctx]=\"ctx\"></tb-dashboard-state>';\n} else {\n    ctx.dashboardWidget.widgetLayout.mobileHide = true;\n    html += '<tb-getting-started-widget style=\"padding: 16px;\"></tb-getting-started-widget>';\n}\nhtml += '</div>';\nreturn html;",
++            "markdownTextFunction": "ctx.dashboardWidget.widgetLayout.mobileHide = true;\nreturn '<div style=\"width: 100%; height: 100%;\"><tb-getting-started-widget style=\"padding: 16px;\"></tb-getting-started-widget></div>';",
+             "applyDefaultMarkdownStyle": false,
+             "markdownCss": ""
+           },
+@@ -2657,4 +2657,4 @@
+     }
+   },
+   "name": "System Administrator Home Page"
+-}
+\ No newline at end of file
++}
+--- a/src/assets/dashboard/tenant_admin_home_page.json
++++ b/src/assets/dashboard/tenant_admin_home_page.json
+@@ -7,29 +7,38 @@
+     "description": "",
+     "widgets": {
+       "fe678c4f-ea86-4cae-8d81-6fca493fe311": {
+-          "type": "static",
+-          "sizeX": 7.5,
+-          "sizeY": 6.5,
+-          "config": {
+-              "showTitle": false,
+-              "backgroundColor": "rgb(255, 255, 255)",
+-              "color": "rgba(0, 0, 0, 0.87)",
+-              "padding": "16px",
+-              "settings": {},
+-              "title": "IoT Hub",
+-              "dropShadow": true,
+-              "enableFullscreen": false,
+-              "widgetStyle": {},
+-              "widgetCss": "",
+-              "pageSize": 1024,
+-              "noDataDisplayMessage": "",
+-              "showLegend": false,
+-              "datasources": []
+-          },
+-          "row": 0,
+-          "col": 0,
+-          "id": "fe678c4f-ea86-4cae-8d81-6fca493fe311",
+-          "typeFullFqn": "system.home_page_widgets.iot_hub"
++        "typeFullFqn": "system.cards.markdown_card",
++        "type": "latest",
++        "sizeX": 8.5,
++        "sizeY": 3,
++        "row": 0,
++        "col": 0,
++        "id": "fe678c4f-ea86-4cae-8d81-6fca493fe311",
++        "config": {
++          "datasources": [],
++          "timewindow": {
++            "realtime": {
++              "timewindowMs": 60000
++            }
++          },
++          "showTitle": false,
++          "backgroundColor": "#ffffff",
++          "color": "#0f172a",
++          "padding": "16px",
++          "title": "Talk to Your Things Özeti",
++          "dropShadow": true,
++          "enableFullscreen": false,
++          "widgetStyle": {
++            "borderRadius": "12px",
++            "border": "1px solid #e2e8f0"
++          },
++          "settings": {
++            "useMarkdownTextFunction": false,
++            "applyDefaultMarkdownStyle": false,
++            "markdownTextPattern": "<div class=\"ttyt-home-banner\"><div class=\"ttyt-banner-head\"><div><div class=\"ttyt-banner-eyebrow\">AKILLI KAMPÜS · ANOMALİ &amp; YEREL YZ</div><div class=\"ttyt-banner-title\">Talk to Your Things Çalışma Alanı</div></div><a class=\"ttyt-banner-docs\" href=\"/static/ttyt-docs/index.html\" target=\"_blank\" rel=\"noopener\">Kullanım Rehberi</a></div><div class=\"ttyt-banner-grid\"><a class=\"ttyt-quick-card\" routerLink=\"/dashboards\"><span class=\"material-icons\" aria-hidden=\"true\">dashboard</span><div><strong>Kampüs Panoları</strong><span>Akıllı Kampüs ve Platform İzleme</span></div></a><a class=\"ttyt-quick-card\" routerLink=\"/ruleChains\"><span class=\"material-icons\" aria-hidden=\"true\">account_tree</span><div><strong>Kural Zincirleri</strong><span>K1 anomali ve Telegram akışları</span></div></a><a class=\"ttyt-quick-card\" routerLink=\"/entities/devices\"><span class=\"material-icons\" aria-hidden=\"true\">sensors</span><div><strong>Cihaz Envanteri</strong><span>Ortam, enerji ve su sayaçları</span></div></a><a class=\"ttyt-quick-card\" routerLink=\"/alarms\"><span class=\"material-icons\" aria-hidden=\"true\">notification_important</span><div><strong>Alarm Merkezi</strong><span>K1 anomali ve eşik uyarıları</span></div></a></div></div>",
++            "markdownCss": ".ttyt-home-banner { height: 100%; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }\n.ttyt-banner-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }\n.ttyt-banner-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: #0f766e; }\n.ttyt-banner-title { font-family: 'Manrope', 'Inter', sans-serif; font-size: 18px; font-weight: 800; color: #0f172a; letter-spacing: -0.015em; }\n.ttyt-banner-docs { display: inline-flex; align-items: center; padding: 6px 12px; border-radius: 8px; background: #0f766e; color: #ffffff !important; font-size: 12.5px; font-weight: 600; text-decoration: none; border: none !important; }\n.ttyt-banner-docs:hover { background: #115e59; }\n.ttyt-banner-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; flex: 1; align-items: stretch; }\n@media (max-width: 1279px) { .ttyt-banner-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }\na.ttyt-quick-card { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; background: #f8fafc; border: 1px solid #e2e8f0 !important; color: #0f172a !important; text-decoration: none; transition: border-color 150ms ease, background-color 150ms ease; }\na.ttyt-quick-card:hover { background: #f0fdfa; border-color: #2dd4bf !important; }\na.ttyt-quick-card .material-icons { font-size: 22px; color: #0f766e; flex-shrink: 0; }\na.ttyt-quick-card strong { display: block; font-size: 13px; font-weight: 700; color: #0f172a; line-height: 1.25; }\na.ttyt-quick-card span:not(.material-icons) { display: block; font-size: 11.5px; color: #475569; line-height: 1.3; margin-top: 2px; }\n"
++          }
++        }
+       },
+       "d70cc256-4c7b-ee06-9905-b8c5e546605f": {
+         "type": "latest",
+@@ -249,7 +258,7 @@
+           "padding": "16px",
+           "settings": {
+             "useMarkdownTextFunction": false,
+-            "markdownTextPattern": "<div class=\"tb-card-content\">\n    <div class=\"tb-content-container\">\n        <div class=\"tb-card-header\">\n            <div class=\"tb-card-title\">\n                <a class=\"tb-home-widget-title tb-home-widget-link\" routerLink=\"/entities/devices\">{{ 'device.devices' | translate }}</a>\n            </div>\n            <div class=\"flex flex-row gap-3\">\n                <a class=\"md:!hidden\" mat-button color=\"primary\" href=\"https://thingsboard.io/docs\" target=\"_blank\">{{ 'widgets.devices.view-docs' | translate }}</a>\n                <a *ngIf=\"${totalDevices:0} === 0\" mat-flat-button color=\"primary\" routerLink=\"/entities/devices\" [queryParams]=\"{action: 'add'}\">{{ 'device.add' | translate }}</a>\n                <a *ngIf=\"${totalDevices:0} !== 0\" mat-stroked-button color=\"primary\" routerLink=\"/entities/devices\" [queryParams]=\"{action: 'add'}\">{{ 'device.add' | translate }}</a>\n            </div>\n        </div>\n        <div class=\"tb-item-cards\">\n            <a class=\"tb-item-card tb-inactive\" routerLink=\"/entities/devices\" [queryParams]=\"{active: false}\">\n                <div class=\"tb-item-title-container\">\n                    <div class=\"tb-item-title tb-home-widget-link\" translate>widgets.devices.inactive</div>\n                </div>\n                <div class=\"tb-count-container\">\n                    <div class=\"tb-count\">${inactiveDevices:0}</div>\n                </div>\n            </a>\n            <a class=\"tb-item-card tb-active\" routerLink=\"/entities/devices\" [queryParams]=\"{active: true}\">\n                <div class=\"tb-item-title-container\">\n                    <div class=\"tb-item-title tb-home-widget-link\" translate>widgets.devices.active</div>\n                </div>    \n                <div class=\"tb-count-container\">\n                    <div class=\"tb-count\">${activeDevices:0}</div>\n                </div>\n            </a>\n            <a class=\"tb-item-card tb-total md:!hidden\" routerLink=\"/entities/devices\">\n                <div class=\"tb-item-title-container\">\n                    <div class=\"tb-item-title tb-home-widget-link\" translate>widgets.devices.total</div>\n                </div>    \n                <div class=\"tb-count-container\">\n                    <div class=\"tb-count\">${totalDevices:0}</div>\n                </div>\n            </a>\n        </div>\n    </div>\n</div>",
++            "markdownTextPattern": "<div class=\"tb-card-content\">\n    <div class=\"tb-content-container\">\n        <div class=\"tb-card-header\">\n            <div class=\"tb-card-title\">\n                <a class=\"tb-home-widget-title tb-home-widget-link\" routerLink=\"/entities/devices\">{{ 'device.devices' | translate }}</a>\n            </div>\n            <div class=\"flex flex-row gap-3\">\n                <a class=\"md:!hidden\" mat-button color=\"primary\" href=\"/static/ttyt-docs/index.html\" target=\"_blank\">{{ 'widgets.devices.view-docs' | translate }}</a>\n                <a *ngIf=\"${totalDevices:0} === 0\" mat-flat-button color=\"primary\" routerLink=\"/entities/devices\" [queryParams]=\"{action: 'add'}\">{{ 'device.add' | translate }}</a>\n                <a *ngIf=\"${totalDevices:0} !== 0\" mat-stroked-button color=\"primary\" routerLink=\"/entities/devices\" [queryParams]=\"{action: 'add'}\">{{ 'device.add' | translate }}</a>\n            </div>\n        </div>\n        <div class=\"tb-item-cards\">\n            <a class=\"tb-item-card tb-inactive\" routerLink=\"/entities/devices\" [queryParams]=\"{active: false}\">\n                <div class=\"tb-item-title-container\">\n                    <div class=\"tb-item-title tb-home-widget-link\" translate>widgets.devices.inactive</div>\n                </div>\n                <div class=\"tb-count-container\">\n                    <div class=\"tb-count\">${inactiveDevices:0}</div>\n                </div>\n            </a>\n            <a class=\"tb-item-card tb-active\" routerLink=\"/entities/devices\" [queryParams]=\"{active: true}\">\n                <div class=\"tb-item-title-container\">\n                    <div class=\"tb-item-title tb-home-widget-link\" translate>widgets.devices.active</div>\n                </div>    \n                <div class=\"tb-count-container\">\n                    <div class=\"tb-count\">${activeDevices:0}</div>\n                </div>\n            </a>\n            <a class=\"tb-item-card tb-total md:!hidden\" routerLink=\"/entities/devices\">\n                <div class=\"tb-item-title-container\">\n                    <div class=\"tb-item-title tb-home-widget-link\" translate>widgets.devices.total</div>\n                </div>    \n                <div class=\"tb-count-container\">\n                    <div class=\"tb-count\">${totalDevices:0}</div>\n                </div>\n            </a>\n        </div>\n    </div>\n</div>",
+             "applyDefaultMarkdownStyle": false,
+             "markdownCss": ".tb-card-content {\n    width: 100%;\n    height: 100%;\n    display: flex;\n    flex-direction: row;\n}\n\n.tb-content-container {\n    flex: 1;\n    display: flex;\n    flex-direction: column;\n    justify-content: flex-start;\n    gap: 12px;\n}\n\n.tb-card-header {\n    height: 36px;\n    display: flex;\n    flex-direction: row;\n    justify-content: space-between;\n}\n\n.tb-item-cards {\n    flex: 1;\n    display: flex;\n    flex-direction: row;\n    gap: 12px;\n    overflow: hidden;\n}\n\na.tb-item-card {\n    flex: 1;\n    display: flex;\n    flex-direction: column;\n    padding: 8px 12px;\n    border: 1px solid;\n    border-radius: 10px;\n    margin-bottom: 12px;\n    overflow: hidden;\n    justify-content: space-evenly;\n}\n\na.tb-item-card.tb-inactive {\n    background: rgba(209, 39, 48, 0.04);\n    border-color: rgba(209, 39, 48, 0.06);\n}\n\na.tb-item-card.tb-active {\n    background: rgba(48, 86, 128, 0.04);\n    border-color: rgba(48, 86, 128, 0.12);\n}\n\na.tb-item-card.tb-total {\n    background: rgba(0, 0, 0, 0.01);\n    border-color: rgba(0, 0, 0, 0.05);\n}\n\n.tb-item-title-container {\n    display: grid;\n}\n\n.tb-item-title {\n    font-weight: 400;\n    font-size: 14px;\n    line-height: 20px;\n    letter-spacing: 0.2px;\n    white-space: nowrap;\n    overflow: hidden;\n    text-overflow: ellipsis;    \n    color: rgba(0, 0, 0, 0.76);\n}\n\n.tb-item-title.tb-home-widget-link:after {\n    position: absolute;\n    right: 0;\n}\n\na.tb-item-card:hover .tb-item-title.tb-home-widget-link:after { \n    color: rgba(0, 0, 0, 0.38);\n}\n\na.tb-item-card:hover {\n    box-shadow: 0px 4px 10px rgba(23, 33, 90, 0.08);\n}\n\n.tb-count-container {\n    flex: 1;\n    display: flex;\n    flex-direction: column;\n    align-items: flex-start;\n    justify-content: center;\n}\n\n.tb-count {\n    font-style: normal;\n    font-weight: 500;\n    font-size: 24px;\n    line-height: 36px;\n    white-space: nowrap;\n    color: rgba(0, 0, 0, 0.87);\n}\n\n@media screen and (max-width: 959px) {\n    .tb-item-cards {\n        flex-direction: column;\n    }\n    a.tb-item-card {\n        margin-bottom: 0;\n    }\n}\n\n@media screen and (max-width: 1279px) {\n    a.tb-item-card {\n        flex-direction: row;\n        align-items: center;\n    }\n    .tb-item-title.tb-home-widget-link:after {\n        position: relative;\n    }\n    .tb-count-container {\n        align-items: flex-end;\n    }\n}\n\n@media screen and (min-width: 960px) and (max-width: 1819px) {\n    .tb-item-title {\n        font-size: 11px;\n        line-height: 16px;\n    }\n    .tb-count {\n        font-size: 16px;\n        line-height: 24px;\n    }\n    a.tb-item-card {\n        padding: 4px 8px;\n        margin-bottom: 6px;\n    }\n    a.tb-item-card:hover {\n        box-shadow: 0px 2px 5px rgba(23, 33, 90, 0.08);\n    }\n}\n"
+           },
+@@ -1062,7 +1071,7 @@
+           "settings": {
+             "useMarkdownTextFunction": true,
+             "markdownTextPattern": "### Markdown/HTML card\n - **Current entity**: ${entityName}.\n - **Current value**: ${Random}.",
+-            "markdownTextFunction": "let html = '<div style=\"width: 100%; height: 100%;\">';\nlet supportMobile = '${mobileQrEnabled:valuePlaceholder}';\nlet supportMobileValue = supportMobile.match(/\\${mobileQrEnabled:([^}]+)}/)[1];\nif (supportMobileValue === 'true') {\n    ctx.dashboardWidget.widgetLayout.mobileHide = false;\n    html += '<tb-dashboard-state stateId=\"mobile_app_qr_code\" [ctx]=\"ctx\"></tb-dashboard-state>';\n} else {\n    ctx.dashboardWidget.widgetLayout.mobileHide = true;\n    html += '<tb-getting-started-widget style=\"padding: 16px;\"></tb-getting-started-widget>';\n}\nhtml += '</div>';\nreturn html;",
++            "markdownTextFunction": "ctx.dashboardWidget.widgetLayout.mobileHide = true;\nreturn '<div style=\"width: 100%; height: 100%;\"><tb-getting-started-widget style=\"padding: 16px;\"></tb-getting-started-widget></div>';",
+             "applyDefaultMarkdownStyle": false,
+             "markdownCss": ""
+           },
+@@ -1458,4 +1467,4 @@
+     }
+   },
+   "name": "Tenant Administrator Home Page"
+-}
+\ No newline at end of file
++}

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="320" viewBox="0 0 1560 320" fill="none" role="img" aria-label="Talk to Your Things">
+  <!-- Talk to Your Things — Koyu zemin için yatay marka logosu (konuşma balonu + telemetri dalgası) -->
+  <defs>
+    <linearGradient id="ttytMarkW" x1="20" y1="24" x2="276" y2="264" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2DD4BF"/>
+      <stop offset="100%" stop-color="#0D9488"/>
+    </linearGradient>
+  </defs>
+  <rect x="24" y="28" width="244" height="212" rx="54" fill="url(#ttytMarkW)"/>
+  <path d="M98 236L72 288L142 240H98Z" fill="#0D9488"/>
+  <!-- Telemetri ses/sinyal çubukları -->
+  <rect x="82" y="114" width="22" height="40" rx="11" fill="#0F172A"/>
+  <rect x="118" y="84" width="22" height="100" rx="11" fill="#FFFFFF"/>
+  <rect x="154" y="100" width="22" height="68" rx="11" fill="#FFFFFF"/>
+  <rect x="190" y="118" width="22" height="32" rx="11" fill="#0F172A"/>
+  <!-- Başlık ve alt vurgu -->
+  <text x="312" y="178" font-family="Manrope, Inter, 'Segoe UI', system-ui, sans-serif" font-size="118" font-weight="800" letter-spacing="-1.5" fill="#F8FAFC">Talk to Your <tspan fill="#5EEAD4">Things</tspan></text>
+  <text x="316" y="238" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="38" font-weight="600" letter-spacing="4.5" fill="#94A3B8">AKILLI KAMPÜS · ANOMALİ &amp; YEREL YZ</text>
+</svg>

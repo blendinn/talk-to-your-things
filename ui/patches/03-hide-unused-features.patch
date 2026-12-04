@@ -1,0 +1,237 @@
+--- a/src/app/core/services/menu.models.ts
++++ b/src/app/core/services/menu.models.ts
+@@ -1,5 +1,6 @@
+ // SPDX-FileCopyrightText: Copyright The Thingsboard Authors
+ // SPDX-License-Identifier: Apache-2.0
++// Talk to Your Things için değiştirildi.
+ import { AuthState } from '@core/auth/auth.models';
+ import { Authority } from '@shared/models/authority.enum';
+ import { deepClone } from '@core/utils';
+@@ -110,7 +111,7 @@
+       name: 'home.home',
+       type: 'link',
+       path: '/home',
+-      icon: 'home'
++      icon: 'space_dashboard'
+     }
+   ],
+   [
+@@ -130,7 +131,7 @@
+       name: 'tenant-profile.tenant-profiles',
+       type: 'link',
+       path: '/tenantProfiles',
+-      icon: 'mdi:alpha-t-box'
++      icon: 'corporate_fare'
+     }
+   ],
+   [
+@@ -180,7 +181,7 @@
+       name: 'image.gallery',
+       type: 'link',
+       path: '/resources/images',
+-      icon: 'filter'
++      icon: 'collections'
+     }
+   ],
+   [
+@@ -200,7 +201,7 @@
+       name: 'resource.resources-library',
+       type: 'link',
+       path: '/resources/resources-library',
+-      icon: 'mdi:rhombus-split'
++      icon: 'inventory_2'
+     }
+   ],
+   [
+@@ -210,7 +211,7 @@
+       name: 'javascript.javascript-library',
+       type: 'link',
+       path: '/resources/javascript-library',
+-      icon: 'mdi:language-javascript'
++      icon: 'code'
+     }
+   ],
+   [
+@@ -220,7 +221,7 @@
+       name: 'notification.notification-center',
+       type: 'link',
+       path: '/notification',
+-      icon: 'mdi:message-badge'
++      icon: 'notifications'
+     }
+   ],
+   [
+@@ -264,7 +265,7 @@
+       fullName: 'notification.notification-templates',
+       type: 'link',
+       path: '/notification/templates',
+-      icon: 'mdi:message-draw'
++      icon: 'article'
+     }
+   ],
+   [
+@@ -275,7 +276,7 @@
+       fullName: 'notification.notification-rules',
+       type: 'link',
+       path: '/notification/rules',
+-      icon: 'mdi:message-cog'
++      icon: 'rule'
+     }
+   ],
+   [
+@@ -379,7 +380,7 @@
+       fullName: 'admin.notifications-settings',
+       type: 'link',
+       path: '/settings/notifications',
+-      icon: 'mdi:message-badge'
++      icon: 'notifications'
+     }
+   ],
+   [
+@@ -442,7 +443,7 @@
+       name: 'admin.2fa.2fa',
+       type: 'link',
+       path: '/security-settings/2fa',
+-      icon: 'mdi:two-factor-authentication'
++      icon: 'verified_user'
+     }
+   ],
+   [
+@@ -452,7 +453,7 @@
+       name: 'admin.oauth2.oauth2',
+       type: 'link',
+       path: '/security-settings/oauth2',
+-      icon: 'mdi:shield-account'
++      icon: 'shield'
+     }
+   ],
+   [
+@@ -492,7 +493,7 @@
+       name: 'alarm.alarms',
+       type: 'link',
+       path: '/alarms',
+-      icon: 'mdi:alert-outline'
++      icon: 'notification_important'
+     }
+   ],
+   [
+@@ -502,7 +503,7 @@
+       name: 'alarm.alarm-list',
+       type: 'link',
+       path: '/alarms/alarms',
+-      icon: 'mdi:alert-outline'
++      icon: 'notification_important'
+     }
+   ],
+   [
+@@ -522,7 +523,7 @@
+       name: 'dashboard.dashboards',
+       type: 'link',
+       path: '/dashboards',
+-      icon: 'dashboards'
++      icon: 'dashboard'
+     }
+   ],
+   [
+@@ -592,7 +593,7 @@
+       name: 'device-profile.device-profiles',
+       type: 'link',
+       path: '/profiles/deviceProfiles',
+-      icon: 'mdi:alpha-d-box'
++      icon: 'memory'
+     }
+   ],
+   [
+@@ -602,7 +603,7 @@
+       name: 'asset-profile.asset-profiles',
+       type: 'link',
+       path: '/profiles/assetProfiles',
+-      icon: 'mdi:alpha-a-box'
++      icon: 'apartment'
+     }
+   ],
+   [
+@@ -622,7 +623,7 @@
+       name: 'entity.type-calculated-fields',
+       type: 'link',
+       path: '/calculatedFields',
+-      icon: 'mdi:function-variant',
++      icon: 'functions',
+     }
+   ],
+   [
+@@ -632,7 +633,7 @@
+       name: 'rulechain.rulechains',
+       type: 'link',
+       path: '/ruleChains',
+-      icon: 'settings_ethernet'
++      icon: 'account_tree'
+     }
+   ],
+   [
+@@ -675,7 +676,7 @@
+       fullName: 'edge.edge-rulechain-templates',
+       type: 'link',
+       path: '/edgeManagement/ruleChains',
+-      icon: 'settings_ethernet'
++      icon: 'account_tree'
+     }
+   ],
+   [
+@@ -742,16 +743,25 @@
+   ]
+ ]);
+ 
++// C2 kullanım envanteri ile doğrulanan kullanılmayan özellikler menüden gizlenir.
++// AI models (MenuId.ai_models) ve Bildirim merkezi (MenuId.notifications_center) açık kalır.
+ const menuFilters = new Map<MenuId, MenuFilter>([
+-  [
+-    MenuId.edges, (authState) => authState.edgesSupportEnabled
+-  ],
+-  [
+-    MenuId.edge_management, (authState) => authState.edgesSupportEnabled
+-  ],
+-  [
+-    MenuId.rulechain_templates, (authState) => authState.edgesSupportEnabled
+-  ]
++  [MenuId.edges, () => false],
++  [MenuId.edge_management, () => false],
++  [MenuId.edge_instances, () => false],
++  [MenuId.rulechain_templates, () => false],
++  [MenuId.otaUpdates, () => false],
++  [MenuId.version_control, () => false],
++  [MenuId.features, () => false],
++  [MenuId.repository_settings, () => false],
++  [MenuId.auto_commit_settings, () => false],
++  [MenuId.mobile_center, () => false],
++  [MenuId.mobile_apps, () => false],
++  [MenuId.mobile_bundles, () => false],
++  [MenuId.mobile_qr_code_widget, () => false],
++  [MenuId.gateways, () => false],
++  [MenuId.trendz_settings, () => false],
++  [MenuId.iot_hub, () => false]
+ ]);
+ 
+ const defaultUserMenuMap = new Map<Authority, MenuReference[]>([
+--- a/src/app/shared/models/calculated-field.models.ts
++++ b/src/app/shared/models/calculated-field.models.ts
+@@ -1,5 +1,6 @@
+ // SPDX-FileCopyrightText: Copyright The Thingsboard Authors
+ // SPDX-License-Identifier: Apache-2.0
++// Talk to Your Things için değiştirildi.
+ import { HasEntityDebugSettings, HasTenantId, HasVersion } from '@shared/models/entity.models';
+ import { BaseData, ExportableEntity } from '@shared/models/base-data';
+ import { CalculatedFieldId } from '@shared/models/id/calculated-field-id';
+@@ -114,7 +115,11 @@
+   ]
+ )
+ 
+-export const calculatedFieldTypes = Object.values(CalculatedFieldType).filter(type => type !== CalculatedFieldType.ALARM)
++export const calculatedFieldTypes = Object.values(CalculatedFieldType).filter(
++  type => type !== CalculatedFieldType.ALARM
++    && type !== CalculatedFieldType.GEOFENCING
++    && type !== CalculatedFieldType.PROPAGATION
++)
+ 
+ export type CalculatedFieldConfiguration =
+   | CalculatedFieldSimpleConfiguration

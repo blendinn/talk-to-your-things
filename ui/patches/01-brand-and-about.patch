@@ -1,0 +1,672 @@
+--- a/src/app/app.component.ts
++++ b/src/app/app.component.ts
+@@ -1,5 +1,6 @@
+ // SPDX-FileCopyrightText: Copyright The Thingsboard Authors
+ // SPDX-License-Identifier: Apache-2.0
++// Talk to Your Things için değiştirildi.
+ import 'hammerjs';
+ 
+ import { Component } from '@angular/core';
+@@ -35,7 +36,7 @@
+               private domSanitizer: DomSanitizer,
+               private authService: AuthService) {
+ 
+-    console.log(`ThingsBoard Version: ${env.tbVersion}`);
++    console.log(`Talk to Your Things (CE ${env.tbVersion})`);
+ 
+     this.matIconRegistry.addSvgIconResolver((name, namespace) => {
+       if (namespace === 'mdi') {
+--- a/src/app/modules/home/components/dashboard-page/dashboard-page.component.html
++++ b/src/app/modules/home/components/dashboard-page/dashboard-page.component.html
+@@ -2,6 +2,7 @@
+ 
+     SPDX-FileCopyrightText: Copyright The Thingsboard Authors
+     SPDX-License-Identifier: Apache-2.0
++    Talk to Your Things için değiştirildi.
+ 
+ -->
+ <div class="tb-dashboard-page mat-content flex-1" [class.mobile-app]="isMobileApp && !isEdit" tb-toast
+@@ -359,7 +360,7 @@
+             <mat-icon>close</mat-icon></button>
+         </section>
+         <section *ngIf="!embedded" data-html2canvas-ignore class="tb-powered-by-footer" [style.color]="dashboard.configuration.settings.titleColor">
+-          <span>Powered by <a href="https://thingsboard.io" target="_blank">ThingsBoard v.{{ thingsboardVersion }}</a></span>
++          <span><a href="/static/ttyt-docs/index.html" target="_blank" rel="noopener">Talk to Your Things</a></span>
+         </section>
+       </mat-drawer-content>
+       <mat-drawer class="tb-details-drawer"
+--- a/src/app/modules/home/components/widget/lib/home-page/version-info.component.html
++++ b/src/app/modules/home/components/widget/lib/home-page/version-info.component.html
+@@ -2,6 +2,7 @@
+ 
+     SPDX-FileCopyrightText: Copyright The Thingsboard Authors
+     SPDX-License-Identifier: Apache-2.0
++    Talk to Your Things için değiştirildi.
+ 
+ -->
+ <div class="tb-card-content">
+@@ -9,102 +10,16 @@
+     <div class="tb-card-title">
+       <div class="tb-title" translate>widgets.version-info.title</div>
+     </div>
+-    <a class="tb-contact-us" href="https://thingsboard.io/docs/contact-us/" target="_blank">{{ 'widgets.version-info.contact-us' | translate }}</a>
++    <a class="tb-contact-us" href="/static/ttyt-docs/index.html" target="_blank" rel="noopener">Rehber</a>
+   </div>
+-  <div class="tb-version-info-container">
+-    <a class="tb-version-link" [href]="updateMessage()?.currentVersionReleaseNotesUrl" target="_blank">
+-      <span class="md-lg:!hidden" translate>widgets.version-info.current-version</span>
+-      <span class="lt-md:!hidden gt-md-lg:!hidden" translate>widgets.version-info.current</span>
+-      <b>{{ updateMessage()?.currentVersion }}</b>
+-    </a>
++  <div class="tb-version-info-container up-to-date flex flex-1 flex-col items-center justify-center gap-3">
++    <div class="flex flex-col items-center gap-1.5 text-center">
++      <div class="material-icons-round check-icon" aria-hidden="true">verified</div>
++      <div class="up-to-date-text">Talk to Your Things · CE {{ currentPlatformVersion }}</div>
++    </div>
++    <button mat-stroked-button color="primary" type="button" (click)="openAbout()">
++      <mat-icon aria-hidden="true">info_outline</mat-icon>
++      Hakkında ve Lisans
++    </button>
+   </div>
+-  @switch (cardState()) {
+-
+-    @case (communityGrantCardState.progress) {
+-      <div class="tb-grant-card flex-1">
+-        <div>
+-          <p class="tb-grant-card-title">
+-            <span class="tb-grant-live-dot" [class.tb-waiting]="grantCard().waiting" aria-hidden="true"></span>{{ grantCard().title | translate }}
+-          </p>
+-          <p class="tb-grant-card-text">{{ grantCard().text | translate }}</p>
+-        </div>
+-        @if (grantCard().waiting) {
+-          <button mat-flat-button type="button" class="tb-grant-card-action w-full"
+-                  style="--mat-button-filled-container-color: var(--tb-brand); --mat-button-filled-label-text-color: #fff;"
+-                  (click)="getCommunityGrant()">
+-            {{ grantCard().action | translate }}
+-          </button>
+-        } @else {
+-          <button mat-stroked-button type="button" class="tb-grant-card-action w-full" (click)="getCommunityGrant()">
+-            {{ grantCard().action | translate }}
+-          </button>
+-        }
+-      </div>
+-    }
+-
+-    @case (communityGrantCardState.status) {
+-      <div class="tb-grant-card flex-1" [class.held]="grantCard().held" [class.done]="grantCard().done">
+-        <div>
+-          <p class="tb-grant-card-title">
+-            <span class="material-icons-round tb-grant-card-icon" aria-hidden="true">{{ grantIcon() }}</span>{{ grantCard().title | translate }}
+-          </p>
+-          <p class="tb-grant-card-text">{{ grantCard().text | translate }}</p>
+-          @if (grantCardHasLinks()) {
+-            <p class="tb-grant-card-link">
+-              @if (grantCard().registrationLink) {
+-                <a [href]="registrationLink()" target="_blank">
+-                  {{ grantCard().registrationLink | translate }}
+-                  <tb-icon class="tb-mat-12">mdi:arrow-top-right</tb-icon>
+-                </a>
+-              }
+-              @if (grantCard().linkAction) {
+-                <a href="javascript:void(0)" (click)="getCommunityGrant()">
+-                  {{ grantCard().linkAction | translate }}
+-                </a>
+-              }
+-            </p>
+-          }
+-        </div>
+-        @if (grantCard().action) {
+-          <button mat-stroked-button type="button" class="w-full" (click)="getCommunityGrant()">
+-            {{ grantCard().action | translate }}
+-          </button>
+-        }
+-      </div>
+-    }
+-
+-    @case (communityGrantCardState.offer) {
+-      <div class="tb-update-available-container flex-1">
+-        <div>
+-          <h3>{{'widgets.version-info.thingsboard-version-available' | translate: {version: offerVersion()} }}</h3>
+-          <p>{{ 'widgets.version-info.free-community-grant-text' | translate }}</p>
+-          @if (showExpiredNote()) {
+-            <p class="tb-grant-expired-note">{{ 'ce-grant.card-expired-note' | translate }}</p>
+-          }
+-          @if (showCheckFailedNote()) {
+-            <p class="tb-grant-expired-note">{{ 'ce-grant.card-check-failed-note' | translate }}</p>
+-          }
+-          @if (showPortalUnreachableNote()) {
+-            <p class="tb-grant-expired-note">{{ 'ce-grant.card-portal-unreachable-note' | translate }}</p>
+-          }
+-        </div>
+-        <button mat-flat-button type="button" class="w-full" style="--mat-button-filled-container-color: var(--tb-brand); --mat-button-filled-label-text-color: #fff;"
+-                (click)="getCommunityGrant()">
+-          {{ 'widgets.version-info.get-community-grant' | translate }}
+-        </button>
+-        <p>{{ 'widgets.version-info.community-grant-registration-close' | translate }}</p>
+-      </div>
+-    }
+-
+-    @case (communityGrantCardState.upToDate) {
+-      <div class="tb-version-info-container up-to-date flex flex-1 flex-col items-center justify-center">
+-        <div class="flex flex-col items-center gap-2.5">
+-          <div class="material-icons-round check-icon" aria-hidden="true">check</div>
+-          <div class="up-to-date-text" translate>widgets.version-info.version-is-up-to-date</div>
+-        </div>
+-      </div>
+-    }
+-
+-    @default {}
+-  }
+ </div>
+--- a/src/app/modules/home/components/widget/lib/home-page/version-info.component.ts
++++ b/src/app/modules/home/components/widget/lib/home-page/version-info.component.ts
+@@ -1,5 +1,6 @@
+ // SPDX-FileCopyrightText: Copyright The Thingsboard Authors
+ // SPDX-License-Identifier: Apache-2.0
++// Talk to Your Things için değiştirildi.
+ import { ChangeDetectionStrategy, Component, computed, OnDestroy, OnInit, signal } from '@angular/core';
+ import { PageComponent } from '@shared/components/page.component';
+ import { Store } from '@ngrx/store';
+@@ -10,6 +11,8 @@
+ import { Authority } from '@shared/models/authority.enum';
+ import { of, Subscription } from 'rxjs';
+ import { MatDialog } from '@angular/material/dialog';
++import { AboutDialogComponent } from '@shared/components/dialog/about-dialog.component';
++import { environment as env } from '@env/environment';
+ import {
+   CommunityGrantDialogComponent
+ } from '@home/components/widget/lib/home-page/community-grant-dialog.component';
+@@ -35,6 +38,8 @@
+ 
+   authUser = getCurrentAuthUser(this.store);
+ 
++  readonly currentPlatformVersion = env.tbVersion;
++
+   readonly updateMessage = signal<UpdateMessage>(null);
+ 
+   readonly registrationLink = signal(communityGrantPortalUrl);
+@@ -148,6 +153,10 @@
+     return !!config?.registrationLink || !!config?.linkAction;
+   }
+ 
++  openAbout(): void {
++    this.dialog.open(AboutDialogComponent, { panelClass: ['tb-dialog'], autoFocus: false });
++  }
++
+   getCommunityGrant(): void {
+     this.dialog.open<CommunityGrantDialogComponent>(CommunityGrantDialogComponent, {
+       panelClass: ['tb-dialog', 'tb-fullscreen-dialog'],
+--- a/src/app/modules/home/home.component.html
++++ b/src/app/modules/home/home.component.html
+@@ -2,6 +2,7 @@
+ 
+     SPDX-FileCopyrightText: Copyright The Thingsboard Authors
+     SPDX-License-Identifier: Apache-2.0
++    Talk to Your Things için değiştirildi.
+ 
+ -->
+ <mat-sidenav-container>
+@@ -50,15 +51,18 @@
+                    placeholder="{{ 'common.enter-search' | translate }}"/>
+           </mat-form-field>
+         </div>
+-        <tb-github-badge class="lt-md:!hidden"></tb-github-badge>
++        <a mat-icon-button href="/static/ttyt-docs/index.html" target="_blank" rel="noopener"
++           class="lt-md:!hidden" aria-label="Kullanım Rehberi">
++          <mat-icon class="material-icons" aria-hidden="true">help_outline</mat-icon>
++        </a>
+         <button [class.!hidden]="!searchEnabled"
+-                mat-icon-button (click)="openSearch()">
++                mat-icon-button (click)="openSearch()" aria-label="Ara">
+           <mat-icon class="material-icons">search</mat-icon>
+         </button>
+         <button *ngIf="fullscreenEnabled"
+                 [class.!hidden]="displaySearchMode()"
+                 class="lt-md:!hidden"
+-                mat-icon-button (click)="toggleFullscreen()">
++                mat-icon-button (click)="toggleFullscreen()" aria-label="Tam ekran">
+           <mat-icon class="material-icons">{{ isFullscreen() ? 'fullscreen_exit' : 'fullscreen' }}</mat-icon>
+         </button>
+         <tb-notification-bell></tb-notification-bell>
+--- a/src/app/modules/home/pages/admin/two-factor-auth-settings.component.ts
++++ b/src/app/modules/home/pages/admin/two-factor-auth-settings.component.ts
+@@ -1,5 +1,6 @@
+ // SPDX-FileCopyrightText: Copyright The Thingsboard Authors
+ // SPDX-License-Identifier: Apache-2.0
++// Talk to Your Things için değiştirildi.
+ import { Component, DestroyRef, OnInit, QueryList, ViewChildren } from '@angular/core';
+ import { PageComponent } from '@shared/components/page.component';
+ import { HasConfirmForm } from '@core/guards/confirm-on-exit.guard';
+@@ -221,7 +222,7 @@
+     };
+     switch (provider) {
+       case TwoFactorAuthProviderType.TOTP:
+-        formControlConfig.issuerName = [{value: 'ThingsBoard', disabled: true}, [Validators.required, Validators.pattern(/^(?!^\s+$).*$/)]];
++        formControlConfig.issuerName = [{value: 'Talk to Your Things', disabled: true}, [Validators.required, Validators.pattern(/^(?!^\s+$).*$/)]];
+         break;
+       case TwoFactorAuthProviderType.SMS:
+         formControlConfig.smsVerificationMessageTemplate = [{value: 'Verification code: ${code}', disabled: true}, [
+--- a/src/app/shared/components/button/toggle-password.component.html
++++ b/src/app/shared/components/button/toggle-password.component.html
+@@ -2,8 +2,9 @@
+ 
+     SPDX-FileCopyrightText: Copyright The Thingsboard Authors
+     SPDX-License-Identifier: Apache-2.0
++    Talk to Your Things için değiştirildi.
+ 
+ -->
+-<button mat-icon-button type="button" tabindex="-1" (click)="togglePassword($event)" [attr.aria-pressed]="showPassword" *ngIf="!hideToggle">
+-  <mat-icon>{{ showPassword ? 'visibility' : 'visibility_off' }}</mat-icon>
++<button mat-icon-button type="button" tabindex="-1" (click)="togglePassword($event)" [attr.aria-pressed]="showPassword" [attr.aria-label]="showPassword ? 'Parolayı gizle' : 'Parolayı göster'" *ngIf="!hideToggle">
++  <mat-icon aria-hidden="true">{{ showPassword ? 'visibility' : 'visibility_off' }}</mat-icon>
+ </button>
+--- a/src/app/shared/components/dialog/about-dialog.component.ts
++++ b/src/app/shared/components/dialog/about-dialog.component.ts
+@@ -0,0 +1,182 @@
++// SPDX-FileCopyrightText: Copyright The Thingsboard Authors
++// SPDX-FileCopyrightText: Copyright 2026 Talk to Your Things geliştiricileri
++// SPDX-License-Identifier: Apache-2.0
++// Talk to Your Things için değiştirildi.
++
++import { CommonModule } from '@angular/common';
++import { ChangeDetectionStrategy, Component } from '@angular/core';
++import { MatButtonModule } from '@angular/material/button';
++import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
++import { MatIconModule } from '@angular/material/icon';
++import { MatToolbarModule } from '@angular/material/toolbar';
++import { environment as env } from '@env/environment';
++
++@Component({
++  selector: 'tb-ttyt-about-dialog',
++  standalone: true,
++  imports: [
++    CommonModule,
++    MatDialogModule,
++    MatButtonModule,
++    MatIconModule,
++    MatToolbarModule
++  ],
++  changeDetection: ChangeDetectionStrategy.OnPush,
++  template: `
++    <mat-toolbar color="primary" class="ttyt-about-toolbar">
++      <div class="flex items-center gap-2.5 flex-1">
++        <mat-icon aria-hidden="true">info</mat-icon>
++        <h2 class="ttyt-about-heading">Talk to Your Things — Hakkında</h2>
++      </div>
++      <button mat-icon-button type="button" (click)="close()" aria-label="Kapat">
++        <mat-icon aria-hidden="true">close</mat-icon>
++      </button>
++    </mat-toolbar>
++    <mat-dialog-content class="ttyt-about-body">
++      <div class="ttyt-about-brand">
++        <img src="assets/logo_title_black.svg" alt="Talk to Your Things" class="ttyt-about-logo" />
++        <p class="ttyt-about-tagline">
++          Akıllı Kampüs Telemetri İzleme, Mevsimsellik Farkındalıklı K1 Anomali Tespiti ve Yerel Yapay Zekâ Platformu
++        </p>
++      </div>
++
++      <div class="ttyt-attribution-box" role="note">
++        <div class="ttyt-attribution-title">Açık Kaynak Tabanı ve Atıf</div>
++        <p class="ttyt-attribution-lead">
++          <strong>Talk to Your Things</strong>, <strong>ThingsBoard CE 4.3 (Apache 2.0) tabanlıdır</strong>
++          (altyapı sürümü: <code>v{{ tbVersion }}</code>).
++        </p>
++      </div>
++
++      <div class="ttyt-notice-section">
++        <div class="ttyt-notice-label">NOTICE — Telif ve Lisans Bildirimi</div>
++        <pre class="ttyt-notice-pre">{{ noticeText }}</pre>
++      </div>
++    </mat-dialog-content>
++    <mat-dialog-actions align="end" class="ttyt-about-actions">
++      <a mat-stroked-button color="primary" href="/static/ttyt-docs/index.html" target="_blank" rel="noopener">
++        <mat-icon aria-hidden="true">menu_book</mat-icon>
++        Kullanım Rehberi
++      </a>
++      <button mat-flat-button color="primary" type="button" (click)="close()">
++        Kapat
++      </button>
++    </mat-dialog-actions>
++  `,
++  styles: [`
++    .ttyt-about-toolbar {
++      background: linear-gradient(135deg, #0f172a 0%, #134e4a 100%) !important;
++      color: #f8fafc !important;
++      min-height: 58px;
++      padding: 0 16px;
++    }
++    .ttyt-about-heading {
++      margin: 0;
++      font-family: 'Manrope', 'Inter', sans-serif;
++      font-size: 1.1rem;
++      font-weight: 700;
++      letter-spacing: -0.01em;
++    }
++    .ttyt-about-body {
++      padding: 20px 24px !important;
++      max-width: 660px;
++      color: #0f172a;
++    }
++    .ttyt-about-brand {
++      display: flex;
++      flex-direction: column;
++      align-items: flex-start;
++      gap: 8px;
++      margin-bottom: 16px;
++    }
++    .ttyt-about-logo {
++      height: 44px;
++      width: auto;
++    }
++    .ttyt-about-tagline {
++      margin: 0;
++      font-size: 0.94rem;
++      line-height: 1.5;
++      color: #334155;
++    }
++    .ttyt-attribution-box {
++      background: #f0fdfa;
++      border: 1px solid #99f6e4;
++      border-left: 4px solid #0f766e;
++      border-radius: 10px;
++      padding: 12px 16px;
++      margin-bottom: 16px;
++    }
++    .ttyt-attribution-title {
++      font-family: 'Manrope', 'Inter', sans-serif;
++      font-size: 0.85rem;
++      font-weight: 700;
++      text-transform: uppercase;
++      letter-spacing: 0.05em;
++      color: #0f766e;
++      margin-bottom: 4px;
++    }
++    .ttyt-attribution-lead {
++      margin: 0;
++      font-size: 0.95rem;
++      line-height: 1.5;
++      color: #0f172a;
++    }
++    .ttyt-notice-label {
++      font-size: 0.82rem;
++      font-weight: 600;
++      color: #475569;
++      margin-bottom: 6px;
++    }
++    .ttyt-notice-pre {
++      margin: 0;
++      padding: 12px 14px;
++      background: #0f172a;
++      color: #e2e8f0;
++      border-radius: 8px;
++      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
++      font-size: 0.78rem;
++      line-height: 1.5;
++      white-space: pre-wrap;
++      max-height: 220px;
++      overflow-y: auto;
++    }
++    .ttyt-about-actions {
++      padding: 12px 24px 16px !important;
++      border-top: 1px solid #e2e8f0;
++      gap: 8px;
++    }
++  `]
++})
++export class AboutDialogComponent {
++  readonly tbVersion = env.tbVersion;
++
++  readonly noticeText = [
++    'Talk to Your Things',
++    'Copyright 2026 Talk to Your Things geliştiricileri',
++    'Bu ürün Apache License, Version 2.0 altında lisanslanmıştır (bkz. LICENSE).',
++    '',
++    '--------------------------------------------------------------------------',
++    'Üçüncü taraf atfı: ThingsBoard CE',
++    '--------------------------------------------------------------------------',
++    'Bu ürün, ThingsBoard CE 4.3 (Apache 2.0) tabanlıdır:',
++    '',
++    '    ThingsBoard CE 4.3.x (v4.3.1.9)',
++    '    Copyright The Thingsboard Authors',
++    '    https://github.com/thingsboard/thingsboard',
++    '    Lisans: Apache License, Version 2.0',
++    '',
++    'ThingsBoard çekirdek paketi (resmi 4.3.1.9 .deb sürümü) değiştirilmeden kurulur.',
++    'Bu projede ThingsBoard\'dan türetilen ya da onu değiştiren dosyalar kendi telif',
++    'başlıklarını korur ve "Talk to Your Things için değiştirildi" notunu taşır.',
++    '',
++    '"ThingsBoard" adı ve logosu bu ürünü tanıtmak ya da onaylatmak için kullanılmaz',
++    '(Apache License 2.0, madde 6). Ürün adı "Talk to Your Things"tir.'
++  ].join('\n');
++
++  constructor(private dialogRef: MatDialogRef<AboutDialogComponent>) {}
++
++  close(): void {
++    this.dialogRef.close();
++  }
++}
+--- a/src/app/shared/components/footer.component.html
++++ b/src/app/shared/components/footer.component.html
+@@ -2,8 +2,11 @@
+ 
+     SPDX-FileCopyrightText: Copyright The Thingsboard Authors
+     SPDX-License-Identifier: Apache-2.0
++    Talk to Your Things için değiştirildi.
+ 
+ -->
+-<section class="footer-text">
+-  <small>Copyright © {{year}} The ThingsBoard Authors</small>
++<section class="footer-text flex items-center justify-center gap-2">
++  <small>© {{year}} Talk to Your Things</small>
++  <span aria-hidden="true">·</span>
++  <button type="button" class="ttyt-footer-about-btn" (click)="openAbout()">Hakkında</button>
+ </section>
+--- a/src/app/shared/components/footer.component.scss
++++ b/src/app/shared/components/footer.component.scss
+@@ -1,5 +1,6 @@
+ // SPDX-FileCopyrightText: Copyright The Thingsboard Authors
+ // SPDX-License-Identifier: Apache-2.0
++// Talk to Your Things için değiştirildi.
+ .footer-text {
+   position: absolute;
+   width: 100%;
+@@ -13,3 +14,20 @@
+     color: #98a6ad;
+   }
+ }
++
++.ttyt-footer-about-btn {
++  background: none;
++  border: none;
++  padding: 2px 6px;
++  border-radius: 4px;
++  font: inherit;
++  font-size: 0.78rem;
++  font-weight: 600;
++  color: inherit;
++  text-decoration: underline;
++  cursor: pointer;
++}
++.ttyt-footer-about-btn:focus-visible {
++  outline: 2px solid #2dd4bf;
++  outline-offset: 2px;
++}
+--- a/src/app/shared/components/footer.component.ts
++++ b/src/app/shared/components/footer.component.ts
+@@ -1,6 +1,9 @@
+ // SPDX-FileCopyrightText: Copyright The Thingsboard Authors
+ // SPDX-License-Identifier: Apache-2.0
++// Talk to Your Things için değiştirildi.
+ import { Component } from '@angular/core';
++import { MatDialog } from '@angular/material/dialog';
++import { AboutDialogComponent } from '@shared/components/dialog/about-dialog.component';
+ 
+ @Component({
+     selector: 'tb-footer',
+@@ -12,4 +15,10 @@
+ 
+   year = new Date().getFullYear();
+ 
++  constructor(private dialog: MatDialog) {}
++
++  openAbout(): void {
++    this.dialog.open(AboutDialogComponent, { panelClass: ['tb-dialog'], autoFocus: false });
++  }
++
+ }
+--- a/src/app/shared/components/user-menu.component.html
++++ b/src/app/shared/components/user-menu.component.html
+@@ -2,6 +2,7 @@
+ 
+     SPDX-FileCopyrightText: Copyright The Thingsboard Authors
+     SPDX-License-Identifier: Apache-2.0
++    Talk to Your Things için değiştirildi.
+ 
+ -->
+ <section class="flex flex-row">
+@@ -12,7 +13,7 @@
+       <span *ngIf="authorityName$ | async; let authorityName" class="tb-user-authority">{{ authorityName | translate }}</span>
+     </div>
+   </div>
+-  <button mat-icon-button [matMenuTriggerFor]="userMenu">
++  <button mat-icon-button [matMenuTriggerFor]="userMenu" aria-label="Kullanıcı menüsü">
+     <mat-icon class="material-icons">more_vert</mat-icon>
+   </button>
+   <mat-menu #userMenu="matMenu" xPosition="before">
+@@ -21,6 +22,10 @@
+         <mat-icon class="material-icons">account_circle</mat-icon>
+         <span translate>account.account</span>
+       </button>
++      <button mat-menu-item (click)="openAbout()">
++        <mat-icon class="material-icons" aria-hidden="true">info_outline</mat-icon>
++        <span>{{ 'about.menu-title' | translate }}</span>
++      </button>
+       <button mat-menu-item (click)="logout()">
+         <mat-icon class="material-icons">exit_to_app</mat-icon>
+         <span translate>home.logout</span>
+--- a/src/app/shared/components/user-menu.component.ts
++++ b/src/app/shared/components/user-menu.component.ts
+@@ -1,5 +1,6 @@
+ // SPDX-FileCopyrightText: Copyright The Thingsboard Authors
+ // SPDX-License-Identifier: Apache-2.0
++// Talk to Your Things için değiştirildi.
+ import { ChangeDetectionStrategy, Component, Input, OnDestroy, OnInit } from '@angular/core';
+ import { User } from '@shared/models/user.model';
+ import { Authority } from '@shared/models/authority.enum';
+@@ -9,6 +10,8 @@
+ import { map } from 'rxjs/operators';
+ import { AuthService } from '@core/auth/auth.service';
+ import { Router } from '@angular/router';
++import { MatDialog } from '@angular/material/dialog';
++import { AboutDialogComponent } from '@shared/components/dialog/about-dialog.component';
+ 
+ @Component({
+     selector: 'tb-user-menu',
+@@ -40,7 +43,8 @@
+ 
+   constructor(private store: Store<AppState>,
+               private router: Router,
+-              private authService: AuthService) {
++              private authService: AuthService,
++              private dialog: MatDialog) {
+   }
+ 
+   ngOnInit(): void {
+@@ -82,8 +86,10 @@
+           }
+           name += user.lastName;
+         }
+-      } else {
+-        name = user.email;
++      } else if (user.email) {
++        name = user.email.toLowerCase().endsWith('@thingsboard.org')
++          ? user.email.split('@')[0]
++          : user.email;
+       }
+     }
+     return name;
+@@ -93,6 +99,10 @@
+     this.router.navigate(['account']);
+   }
+ 
++  openAbout(): void {
++    this.dialog.open(AboutDialogComponent, { panelClass: ['tb-dialog'], autoFocus: false });
++  }
++
+   logout(): void {
+     this.authService.logout();
+   }
+--- a/src/environments/environment.prod.ts
++++ b/src/environments/environment.prod.ts
+@@ -1,7 +1,9 @@
+ // SPDX-FileCopyrightText: Copyright The Thingsboard Authors
+ // SPDX-License-Identifier: Apache-2.0
++// Talk to Your Things için değiştirildi.
+ export const environment = {
+-  appTitle: 'ThingsBoard',
++  appTitle: 'Talk to Your Things',
++  platformName: 'Talk to Your Things',
+   production: true,
+ // @ts-ignore
+   tbVersion: TB_VERSION,
+--- a/src/environments/environment.ts
++++ b/src/environments/environment.ts
+@@ -1,12 +1,14 @@
+ // SPDX-FileCopyrightText: Copyright The Thingsboard Authors
+ // SPDX-License-Identifier: Apache-2.0
++// Talk to Your Things için değiştirildi.
+ 
+ // This file can be replaced during build by using the `fileReplacements` array.
+ // `ng build --prod` replaces `environment.ts` with `environment.prod.ts`.
+ // The list of file replacements can be found in `angular.json`.
+ 
+ export const environment = {
+-  appTitle: 'ThingsBoard',
++  appTitle: 'Talk to Your Things',
++  platformName: 'Talk to Your Things',
+   production: false,
+ // @ts-ignore
+   tbVersion: TB_VERSION,
+--- a/src/index.html
++++ b/src/index.html
+@@ -2,17 +2,19 @@
+ 
+     SPDX-FileCopyrightText: Copyright The Thingsboard Authors
+     SPDX-License-Identifier: Apache-2.0
++    Talk to Your Things için değiştirildi.
+ 
+ -->
+ <!doctype html>
+-<html lang="en" style="width: 100%; height: 100%;">
++<html lang="tr" style="width: 100%; height: 100%;">
+ <head>
+   <meta charset="utf-8">
+-  <title>ThingsBoard</title>
++  <title>Talk to Your Things</title>
+   <base href="/">
+ 
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+-  <link rel="icon" type="image/x-icon" href="thingsboard.ico">
++  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
++  <link rel="alternate icon" type="image/x-icon" href="thingsboard.ico">
+   <link rel="preload" href="assets/fonts/MaterialIcons-Regular.ttf" as="font" type="font/ttf" crossorigin="anonymous" />
+   <link rel="preload" href="assets/fonts/MaterialIconsRound-Regular.otf" as="font" type="font/otf" crossorigin="anonymous" />
+   <link rel="stylesheet" href="assets/fonts/material-icons.css" />
+@@ -21,7 +23,7 @@
+     body, html {
+       height: 100%;
+       overflow: hidden;
+-      background-color: #eee;
++      background-color: #0f172a;
+     }
+ 
+     .tb-loading-spinner {
+@@ -41,7 +43,7 @@
+       width: 30px;
+       height: 30px;
+       margin-right: 10px;
+-      background-color: rgb(43,160,199);
++      background-color: #14b8a6;
+ 
+       border-radius: 100%;
+       display: inline-block;

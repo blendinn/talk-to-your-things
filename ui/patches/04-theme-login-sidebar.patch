@@ -1,0 +1,1145 @@
+--- a/src/app/modules/home/home.component.scss
++++ b/src/app/modules/home/home.component.scss
+@@ -1,5 +1,6 @@
+ // SPDX-FileCopyrightText: Copyright The Thingsboard Authors
+ // SPDX-License-Identifier: Apache-2.0
++// Talk to Your Things için değiştirildi.
+ :host {
+   display: flex;
+   width: 100%;
+@@ -7,51 +8,76 @@
+ 
+   mat-sidenav-container {
+     flex: 1;
++    background-color: #f1f5f9;
+   }
++
+   mat-sidenav.tb-site-sidenav {
+-    width: 250px;
+-    @media (max-width:456px) {
++    width: 262px;
++    background: linear-gradient(180deg, #0f172a 0%, #111c33 100%) !important;
++    border-right: 1px solid rgba(148, 163, 184, 0.18);
++    box-shadow: 4px 0 24px rgba(15, 23, 42, 0.14);
++
++    @media (max-width: 456px) {
+       width: calc(100% - 56px);
+     }
++
+     .tb-nav-header {
+       z-index: 2;
+       flex-shrink: 0;
+       white-space: nowrap;
++
+       .tb-nav-header-toolbar {
+-        min-height: 64px;
++        min-height: 66px;
+         height: inherit;
+-        padding: 0;
++        padding: 0 16px;
+         z-index: 2;
+         flex-shrink: 0;
+         white-space: nowrap;
+-        border-bottom: 1px solid rgba(0, 0, 0, .12);
++        background: transparent !important;
++        border-bottom: 1px solid rgba(148, 163, 184, 0.16);
++
+         & > div {
+-          height: 64px;
++          height: 66px;
++          display: flex;
++          align-items: center;
++
+           .tb-logo-title {
+             width: auto;
+             max-width: 100%;
+-            height: 36px;
++            height: 40px;
+             max-height: 100%;
+-            margin: auto;
++            margin: auto 0;
+           }
+         }
+       }
+     }
++
+     .tb-side-menu-toolbar {
+       overflow-y: auto;
+       height: inherit;
+-      padding: 0;
++      padding: 8px 0 16px;
++      background: transparent !important;
+     }
+   }
++
+   .tb-primary-toolbar {
+     z-index: 2;
++    background: linear-gradient(90deg, #0f172a 0%, #112a38 65%, #134e4a 100%) !important;
++    color: #f8fafc !important;
++    border-bottom: 1px solid rgba(148, 163, 184, 0.2);
++    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
++
+     h1 {
+-      font-size: 24px !important;
+-      font-weight: 400 !important;
++      font-family: 'Manrope', 'Inter', sans-serif !important;
++      font-size: 20px !important;
++      font-weight: 700 !important;
++      letter-spacing: -0.015em;
+     }
+   }
++
+   .tb-main-content {
+     overflow: auto;
+     position: relative;
++    background-color: #f1f5f9;
+   }
+ }
+--- a/src/app/modules/home/menu/menu-toggle.component.scss
++++ b/src/app/modules/home/menu/menu-toggle.component.scss
+@@ -1,5 +1,6 @@
+ // SPDX-FileCopyrightText: Copyright The Thingsboard Authors
+ // SPDX-License-Identifier: Apache-2.0
++// Talk to Your Things için değiştirildi.
+ @import '../../../../scss/constants';
+ 
+ :host ::ng-deep {
+@@ -43,8 +44,13 @@
+ 
+     transition-property: height;
+ 
++    margin-left: 16px;
++    padding-left: 6px !important;
++    border-left: 1px solid rgba(148, 163, 184, 0.2);
++
+     a.mat-mdc-button {
+-      padding: 0 16px 0 32px;
++      padding: 0 12px !important;
++      font-size: 0.86rem !important;
+       font-weight: 500;
+       text-transform: none !important;
+       text-rendering: optimizeLegibility;
+--- a/src/app/modules/home/menu/side-menu.component.scss
++++ b/src/app/modules/home/menu/side-menu.component.scss
+@@ -1,11 +1,11 @@
+ // SPDX-FileCopyrightText: Copyright The Thingsboard Authors
+ // SPDX-License-Identifier: Apache-2.0
++// Talk to Your Things için değiştirildi.
+ :host {
+   width: 100%;
+ }
+ 
+ :host ::ng-deep {
+-
+   .tb-side-menu,
+   .tb-side-menu ul {
+     padding: 0;
+@@ -13,8 +13,13 @@
+     list-style: none;
+   }
+ 
++  .tb-side-menu {
++    gap: 2px;
++  }
++
+   .tb-side-menu > li {
+-    border-bottom: 1px solid rgba(0, 0, 0, .12);
++    border-bottom: none;
++    padding: 0 10px;
+   }
+ 
+   a.mat-mdc-button.mat-mdc-button-base {
+@@ -24,37 +29,69 @@
+     align-items: center;
+     overflow: hidden;
+     line-height: 40px;
+-    border-radius: 0;
+-    padding: 0 16px;
++    border-radius: 10px;
++    padding: 0 12px;
++    color: #e2e8f0 !important;
++    font-family: 'Inter', sans-serif;
++    font-size: 0.9rem;
++    font-weight: 500;
++    letter-spacing: -0.005em;
++    transition: background-color 160ms ease, color 160ms ease;
++
+     &:hover {
+       border-bottom: none;
+-      background-color: rgba(255,255,255,0.08);
++      background-color: rgba(148, 163, 184, 0.14);
++      color: #ffffff !important;
++
++      .mat-icon {
++        color: #5eead4 !important;
++      }
+     }
++
+     &:focus {
+       border-bottom: none;
+     }
++
+     &.tb-active {
+-      background-color: rgba(255, 255, 255, .15);
++      background: linear-gradient(90deg, rgba(20, 184, 166, 0.24) 0%, rgba(20, 184, 166, 0.08) 100%);
++      color: #ffffff !important;
++      font-weight: 600;
++      box-shadow: inset 3px 0 0 #2dd4bf;
++
++      .mat-icon {
++        color: #5eead4 !important;
++      }
+     }
++
+     .mat-icon {
+-      margin-right: 8px;
++      margin-right: 11px;
+       margin-left: 0;
+-      min-width: 1.125rem;
+-      min-height: 1.125rem;
++      width: 20px;
++      height: 20px;
++      font-size: 20px;
++      min-width: 20px;
++      min-height: 20px;
++      color: #94a3b8;
++      transition: color 160ms ease;
+     }
++
+     span.mdc-button__label {
+       width: 100%;
+       overflow: hidden;
+       text-overflow: ellipsis;
+       white-space: nowrap;
+       display: inline-flex;
++      align-items: center;
++
+       & > span {
+         overflow: hidden;
+         text-overflow: ellipsis;
+       }
++
+       .tb-toggle-icon {
+         padding-top: 12px;
+         padding-bottom: 12px;
++        color: #94a3b8;
+       }
+     }
+   }
+--- a/src/app/modules/login/pages/login/login.component.html
++++ b/src/app/modules/login/pages/login/login.component.html
+@@ -2,72 +2,127 @@
+ 
+     SPDX-FileCopyrightText: Copyright The Thingsboard Authors
+     SPDX-License-Identifier: Apache-2.0
++    Talk to Your Things için değiştirildi.
+ 
+ -->
+-<div class="tb-login-content mat-app-background tb-dark flex flex-1 items-center justify-center">
+-  <mat-card appearance="raised" style="max-height: 80vh; overflow-y: auto;">
+-    <mat-card-content class="!p-6">
+-      <form class="tb-login-form flex flex-col" [formGroup]="loginFormGroup" (ngSubmit)="login()">
+-        <div class="flex flex-col items-center justify-start" style="padding: 16px 0;">
+-          <tb-logo link="https://thingsboard.io" target="_blank" class="login-logo"></tb-logo>
+-        </div>
+-        <mat-progress-bar color="warn" mode="indeterminate" *ngIf="isLoading || (isLoading$ | async)">
+-        </mat-progress-bar>
+-        <span style="height: 4px;" *ngIf="!isLoading && !(isLoading$ | async)"></span>
+-        <span tb-toast style="height: 20px;"></span>
+-        <div class="flex flex-col">
+-          @if(oauth2Clients?.length) {
+-            <div class="oauth-container tb-default flex flex-col gap-4">
+-              @if(oauth2Clients.length !== 1) {
+-                <div class="title">{{ 'login.sign-in-with' | translate: {name: ''} }}</div>
+-              }
+-              <div class="login-button-container flex flex-wrap justify-center gap-4">
+-                @for(oauth2Client of oauth2Clients; track oauth2Client.url) {
+-                  <a mat-stroked-button class="login-with-button"
+-                     [href]=getOAuth2Uri(oauth2Client)>
+-                    <tb-icon matButtonIcon class="tb-mat-20">{{ oauth2Client.icon }}</tb-icon>
+-                    @if(oauth2Clients.length === 1) {
+-                      {{ 'login.sign-in-with' | translate: {name: oauth2Clients[0].name} }}
+-                    } @else {
+-                      {{ oauth2Client.name }}
+-                    }
+-                  </a>
++<div class="tb-login-content flex flex-1 items-center justify-center">
++  <div class="ttyt-login-shell">
++    <aside class="ttyt-login-hero" aria-label="Platform tanıtımı">
++      <div class="ttyt-hero-top">
++        <tb-logo link="/login" src="assets/logo_title_white.svg" class="login-logo"></tb-logo>
++        <h1 class="ttyt-hero-title">Kampüsünüzle Doğal Dilde Konuşun</h1>
++        <p class="ttyt-hero-lead">
++          Gerçek zamanlı bina telemetrisi, mevsimsellik farkındalıklı K1 anomali tespiti ve yerel yapay zekâ sorgulama katmanı tek çatı altında.
++        </p>
++      </div>
++      <ul class="ttyt-hero-features">
++        <li>
++          <span class="ttyt-feature-icon" aria-hidden="true"><mat-icon>insights</mat-icon></span>
++          <div>
++            <strong>K1 Anomali Motoru</strong>
++            <span>Harmonik ve parçalı doğrusal profil + CUSUM sürüklenme tespiti</span>
++          </div>
++        </li>
++        <li>
++          <span class="ttyt-feature-icon" aria-hidden="true"><mat-icon>apartment</mat-icon></span>
++          <div>
++            <strong>Akıllı Kampüs Hiyerarşisi</strong>
++            <span>Bina bazlı ortam, enerji ve su sayaçlarında canlı izleme</span>
++          </div>
++        </li>
++        <li>
++          <span class="ttyt-feature-icon" aria-hidden="true"><mat-icon>psychology</mat-icon></span>
++          <div>
++            <strong>Yerel Yapay Zekâ</strong>
++            <span>Veri egemenliğini koruyan doğal dilde sorgu ve akıllı arama</span>
++          </div>
++        </li>
++      </ul>
++      <div class="ttyt-hero-foot flex flex-wrap items-center gap-2.5">
++        <a href="/static/ttyt-docs/index.html" target="_blank" rel="noopener" class="ttyt-docs-pill">
++          <mat-icon aria-hidden="true">menu_book</mat-icon>
++          <span>Kullanım Rehberi</span>
++        </a>
++        <button type="button" (click)="openAbout()" class="ttyt-docs-pill ttyt-about-pill">
++          <mat-icon aria-hidden="true">info_outline</mat-icon>
++          <span>Hakkında</span>
++        </button>
++      </div>
++    </aside>
++
++    <mat-card appearance="raised" class="ttyt-login-card tb-default">
++      <mat-card-content class="!p-8">
++        <form class="tb-login-form flex flex-col" [formGroup]="loginFormGroup" (ngSubmit)="login()">
++          <div class="ttyt-mobile-logo">
++            <tb-logo link="/login" src="assets/logo_title_black.svg" class="login-logo"></tb-logo>
++          </div>
++          <div class="ttyt-form-header">
++            <h2 class="ttyt-form-title" translate>login.sign-in-to-your-account</h2>
++            <p class="ttyt-form-subtitle">Yetkili kampüs yönetici veya kullanıcı hesabınızla oturum açın.</p>
++          </div>
++          <mat-progress-bar color="primary" mode="indeterminate" *ngIf="isLoading || (isLoading$ | async)">
++          </mat-progress-bar>
++          <span style="height: 4px;" *ngIf="!isLoading && !(isLoading$ | async)"></span>
++          <span tb-toast style="min-height: 16px;"></span>
++
++          <div class="flex flex-col">
++            @if(oauth2Clients?.length) {
++              <div class="oauth-container tb-default flex flex-col gap-4">
++                @if(oauth2Clients.length !== 1) {
++                  <div class="title">{{ 'login.sign-in-with' | translate: {name: ''} }}</div>
+                 }
++                <div class="login-button-container flex flex-wrap justify-center gap-3">
++                  @for(oauth2Client of oauth2Clients; track oauth2Client.url) {
++                    <a mat-stroked-button class="login-with-button" [href]="getOAuth2Uri(oauth2Client)">
++                      <tb-icon matButtonIcon class="tb-mat-20">{{ oauth2Client.icon }}</tb-icon>
++                      @if(oauth2Clients.length === 1) {
++                        {{ 'login.sign-in-with' | translate: {name: oauth2Clients[0].name} }}
++                      } @else {
++                        {{ oauth2Client.name }}
++                      }
++                    </a>
++                  }
++                </div>
++                <div class="container-divider">
++                  <mat-divider class="flex-1"></mat-divider>
++                  <div class="text">{{ "login.or" | translate | uppercase }}</div>
++                  <mat-divider class="flex-1"></mat-divider>
++                </div>
+               </div>
+-              <div class="container-divider">
+-                <mat-divider class="tb-dark flex-1"></mat-divider>
+-                <div class="text">{{ "login.or" | translate | uppercase }}</div>
+-                <mat-divider class="tb-dark flex-1"></mat-divider>
+-              </div>
+-            </div>
+-          } @else {
+-            <div class="oauth-container flex flex-col">
+-              <div class="title !mb-4" translate>login.sign-in-to-your-account</div>
+-            </div>
+-          }
+-          <mat-form-field class="tb-autofilled" appearance="outline" hideRequiredMarker>
+-            <mat-label translate>login.username</mat-label>
+-            <input id="username-input" matInput type="email" autofocus formControlName="username" autocomplete="email"/>
+-            <mat-icon matPrefix>email</mat-icon>
+-            <mat-error *ngIf="loginFormGroup.get('username').invalid">
+-              {{ 'login.invalid-email-format' | translate }}
+-            </mat-error>
+-          </mat-form-field>
+-          <mat-form-field class="tb-autofilled" appearance="outline">
+-            <mat-label translate>common.password</mat-label>
+-            <input id="password-input" matInput type="password" formControlName="password" autocomplete="current-password"/>
+-            <tb-toggle-password matSuffix></tb-toggle-password>
+-            <mat-icon matPrefix>lock</mat-icon>
+-          </mat-form-field>
+-          <button mat-flat-button color="accent" [disabled]="isLoading || (isLoading$ | async)"
+-                  class="tb-action-button" type="submit">{{ 'login.sign-in' | translate }}</button>
+-          <div class="forgot-password flex items-center justify-end gap-5">
+-            <button class="tb-reset-password" mat-button type="button" routerLink="/login/resetPasswordRequest">
+-              {{ (passwordViolation ? 'login.reset-password' : 'login.forgot-password') | translate }}
++            }
++
++            <mat-form-field class="tb-autofilled" appearance="outline" hideRequiredMarker>
++              <mat-label translate>login.username</mat-label>
++              <input id="username-input" matInput type="email" autofocus formControlName="username" autocomplete="email"/>
++              <mat-icon matPrefix aria-hidden="true">mail_outline</mat-icon>
++              <mat-error *ngIf="loginFormGroup.get('username').invalid">
++                {{ 'login.invalid-email-format' | translate }}
++              </mat-error>
++            </mat-form-field>
++
++            <mat-form-field class="tb-autofilled" appearance="outline">
++              <mat-label translate>common.password</mat-label>
++              <input id="password-input" matInput type="password" formControlName="password" autocomplete="current-password"/>
++              <tb-toggle-password matSuffix></tb-toggle-password>
++              <mat-icon matPrefix aria-hidden="true">lock_outline</mat-icon>
++            </mat-form-field>
++
++            <button mat-flat-button color="primary" [disabled]="isLoading || (isLoading$ | async)"
++                    class="tb-action-button ttyt-submit-btn" type="submit">
++              {{ 'login.sign-in' | translate }}
+             </button>
++
++            <div class="forgot-password flex items-center justify-between gap-4">
++              <a class="ttyt-help-inline" href="/static/ttyt-docs/index.html" target="_blank" rel="noopener">
++                Yardım ve Belgeler
++              </a>
++              <button class="tb-reset-password" mat-button color="primary" type="button" routerLink="/login/resetPasswordRequest">
++                {{ (passwordViolation ? 'login.reset-password' : 'login.forgot-password') | translate }}
++              </button>
++            </div>
+           </div>
+-        </div>
+-      </form>
+-    </mat-card-content>
+-  </mat-card>
++        </form>
++      </mat-card-content>
++    </mat-card>
++  </div>
+ </div>
+--- a/src/app/modules/login/pages/login/login.component.scss
++++ b/src/app/modules/login/pages/login/login.component.scss
+@@ -1,97 +1,233 @@
+ // SPDX-FileCopyrightText: Copyright The Thingsboard Authors
+ // SPDX-License-Identifier: Apache-2.0
++// Talk to Your Things için değiştirildi.
+ @import '../../../../../scss/constants';
+ @import '../../../../../theme';
+ 
+ :host {
+   display: flex;
+   flex: 1 1 0;
++  min-height: 100%;
++
+   .tb-login-content {
+-    margin-top: 36px;
+-    margin-bottom: 76px;
+-    background-color: #eee;
+-    --mat-card-elevated-container-elevation: none;
+-    .tb-login-form {
+-      @media #{$mat-gt-xs} {
+-        width: 480px !important;
+-      }
++    min-height: 100%;
++    padding: 24px 16px 64px;
++    background:
++      radial-gradient(circle at 16% 18%, rgba(20, 184, 166, 0.22), transparent 42%),
++      radial-gradient(circle at 86% 82%, rgba(15, 118, 110, 0.25), transparent 46%),
++      linear-gradient(145deg, #0b1120 0%, #0f172a 55%, #112236 100%);
++    overflow-y: auto;
++  }
+ 
+-      .forgot-password {
+-        --mat-button-text-horizontal-padding: 0;
+-        --mat-button-text-container-height: 20px;
+-      }
++  .ttyt-login-shell {
++    display: grid;
++    grid-template-columns: 1.08fr 1fr;
++    width: 100%;
++    max-width: 980px;
++    border-radius: 22px;
++    overflow: hidden;
++    background: #ffffff;
++    box-shadow: 0 28px 64px rgba(2, 6, 23, 0.52), 0 0 0 1px rgba(148, 163, 184, 0.2);
++
++    @media (max-width: 900px) {
++      grid-template-columns: 1fr;
++      max-width: 480px;
++    }
++  }
+ 
+-      .tb-action-button{
+-        margin: 20px 0 16px;
+-      }
++  .ttyt-login-hero {
++    display: flex;
++    flex-direction: column;
++    justify-content: space-between;
++    gap: 24px;
++    padding: 38px 36px;
++    background:
++      radial-gradient(circle at 90% 12%, rgba(45, 212, 191, 0.2), transparent 45%),
++      linear-gradient(165deg, #0f172a 0%, #112a38 60%, #134e4a 100%);
++    color: #f8fafc;
++
++    @media (max-width: 900px) {
++      display: none;
+     }
+ 
+-    .container-divider {
++    .login-logo {
++      display: block;
++      width: 268px;
++      height: 56px;
++      margin-bottom: 22px;
++    }
++
++    .ttyt-hero-title {
++      margin: 0 0 12px;
++      font-family: 'Manrope', 'Inter', sans-serif;
++      font-size: 1.68rem;
++      font-weight: 800;
++      line-height: 1.24;
++      letter-spacing: -0.02em;
++      color: #ffffff;
++    }
++
++    .ttyt-hero-lead {
++      margin: 0;
++      font-size: 0.96rem;
++      line-height: 1.6;
++      color: #cbd5e1;
++    }
++
++    .ttyt-hero-features {
++      list-style: none;
++      padding: 0;
++      margin: 6px 0;
+       display: flex;
+-      flex-direction: row;
+-      align-items: center;
+-      justify-content: center;
+-      width: 100%;
+-      margin-bottom: 16px;
++      flex-direction: column;
++      gap: 14px;
++
++      li {
++        display: flex;
++        align-items: flex-start;
++        gap: 12px;
++        padding: 10px 12px;
++        border-radius: 12px;
++        background: rgba(15, 23, 42, 0.42);
++        border: 1px solid rgba(148, 163, 184, 0.18);
++
++        strong {
++          display: block;
++          font-family: 'Manrope', 'Inter', sans-serif;
++          font-size: 0.92rem;
++          font-weight: 700;
++          color: #f8fafc;
++          margin-bottom: 2px;
++        }
+ 
+-      .mat-divider-horizontal{
+-        --mat-divider-color: var(--mat-form-field-outlined-outline-color);
++        span {
++          display: block;
++          font-size: 0.83rem;
++          line-height: 1.45;
++          color: #cbd5e1;
++        }
+       }
+ 
+-      .text {
+-        padding-right: 8px;
+-        padding-left: 8px;
+-        font-size: 16px;
+-        line-height: 24px;
++      .ttyt-feature-icon {
++        display: inline-flex;
++        align-items: center;
++        justify-content: center;
++        width: 36px;
++        height: 36px;
++        min-width: 36px;
++        border-radius: 10px;
++        background: rgba(45, 212, 191, 0.16);
++        color: #5eead4;
+       }
+     }
+ 
+-    .oauth-container{
+-      .title {
+-        font-size: 20px;
+-        line-height: 24px;
+-        letter-spacing: .1px;
+-        text-align: center;
+-        margin-bottom: 4px;
++    .ttyt-docs-pill {
++      display: inline-flex;
++      align-items: center;
++      gap: 8px;
++      padding: 8px 14px;
++      border-radius: 999px;
++      background: rgba(248, 250, 252, 0.1);
++      border: 1px solid rgba(148, 163, 184, 0.28);
++      color: #f8fafc;
++      font-size: 0.86rem;
++      font-weight: 600;
++      text-decoration: none;
++      cursor: pointer;
++      font-family: inherit;
++      transition: background-color 180ms ease;
++
++      &:hover {
++        background: rgba(248, 250, 252, 0.18);
++        border-bottom: 1px solid rgba(94, 234, 212, 0.6);
++      }
++
++      mat-icon {
++        font-size: 18px;
++        width: 18px;
++        height: 18px;
++        color: #5eead4;
+       }
++    }
++  }
+ 
+-      .material-icons{
+-        width: 20px;
+-        min-width: 20px;
++  .ttyt-login-card {
++    border-radius: 0 !important;
++    box-shadow: none !important;
++    background: #ffffff !important;
++    color: #0f172a !important;
++    display: flex;
++    flex-direction: column;
++    justify-content: center;
++
++    .ttyt-mobile-logo {
++      display: none;
++      margin-bottom: 16px;
++      @media (max-width: 900px) {
++        display: flex;
++        justify-content: center;
+       }
++    }
+ 
+-      a.login-with-button {
+-        color: rgba(black, 0.87);
+-        background-color: #ffffff;
++    .ttyt-form-header {
++      margin-bottom: 12px;
++
++      .ttyt-form-title {
++        margin: 0 0 6px;
++        font-family: 'Manrope', 'Inter', sans-serif;
++        font-size: 1.48rem;
++        font-weight: 800;
++        line-height: 1.25;
++        color: #0f172a;
++      }
++
++      .ttyt-form-subtitle {
++        margin: 0;
++        font-size: 0.92rem;
++        line-height: 1.5;
++        color: #475569;
+       }
++    }
+ 
+-      .login-button-container {
+-        a.login-with-button {
+-          max-width: 170px;
+-          min-width: 60px;
+-          flex-grow: 1;
+-          flex-basis: 130px;
++    .tb-login-form {
++      width: 100%;
+ 
+-          .tb-mat-20 {
+-            margin-right: 12px;
+-          }
++      .ttyt-submit-btn {
++        height: 46px;
++        margin: 14px 0 14px;
++        border-radius: 10px;
++        font-family: 'Manrope', 'Inter', sans-serif;
++        font-size: 0.98rem;
++        font-weight: 700;
++        letter-spacing: 0.01em;
++        background-color: #0f766e !important;
++        color: #ffffff !important;
++        transition: background-color 180ms ease, transform 120ms ease;
++
++        &:hover:not(:disabled) {
++          background-color: #115e59 !important;
+         }
++      }
+ 
+-        &:has(> :nth-child(1):last-child) {
+-          a.login-with-button {
+-            max-width: 100%;
++      .forgot-password {
++        margin-top: 4px;
++
++        .ttyt-help-inline {
++          font-size: 0.87rem;
++          font-weight: 600;
++          color: #0f766e;
++          border-bottom: none;
++
++          &:hover {
++            text-decoration: underline;
+           }
+         }
+ 
+-        &:has(> :nth-child(2):last-child),
+-        &:has(> :nth-child(4):last-child) {
+-          a.login-with-button {
+-            max-width: 100%;
+-            flex-basis: 180px;
+-          }
++        .tb-reset-password {
++          color: #0f766e !important;
++          font-weight: 600;
+         }
+       }
+     }
+   }
+ }
+-
+--- a/src/app/modules/login/pages/login/login.component.ts
++++ b/src/app/modules/login/pages/login/login.component.ts
+@@ -1,5 +1,6 @@
+ // SPDX-FileCopyrightText: Copyright The Thingsboard Authors
+ // SPDX-License-Identifier: Apache-2.0
++// Talk to Your Things için değiştirildi.
+ import { Component, OnInit } from '@angular/core';
+ import { AuthService } from '@core/auth/auth.service';
+ import { UntypedFormBuilder, Validators } from '@angular/forms';
+@@ -10,6 +11,8 @@
+ import { validateEmail } from '@app/core/utils';
+ import { PageComponent } from '@shared/components/page.component';
+ import { finalize } from 'rxjs/operators';
++import { MatDialog } from '@angular/material/dialog';
++import { AboutDialogComponent } from '@shared/components/dialog/about-dialog.component';
+ 
+ @Component({
+     selector: 'tb-login',
+@@ -30,7 +33,8 @@
+ 
+   constructor(private authService: AuthService,
+               public fb: UntypedFormBuilder,
+-              private router: Router) {
++              private router: Router,
++              private dialog: MatDialog) {
+     super();
+   }
+ 
+@@ -59,6 +63,10 @@
+     }
+   }
+ 
++  openAbout(): void {
++    this.dialog.open(AboutDialogComponent, { panelClass: ['tb-dialog'], autoFocus: false });
++  }
++
+   getOAuth2Uri(oauth2Client: OAuth2ClientLoginInfo): string {
+     let result = "";
+     if (this.authService.redirectUrl) {
+--- a/src/app/shared/components/logo.component.html
++++ b/src/app/shared/components/logo.component.html
+@@ -2,6 +2,7 @@
+ 
+     SPDX-FileCopyrightText: Copyright The Thingsboard Authors
+     SPDX-License-Identifier: Apache-2.0
++    Talk to Your Things için değiştirildi.
+ 
+ -->
+ @if (isExternal) {
+@@ -15,6 +16,6 @@
+ }
+ 
+ <ng-template #logo>
+-  <img [src]="src" aria-label="logo" alt="Logo"/>
++  <img [src]="src" aria-label="Talk to Your Things" alt="Talk to Your Things"/>
+ </ng-template>
+ 
+--- a/src/scss/constants.scss
++++ b/src/scss/constants.scss
+@@ -1,5 +1,6 @@
+ // SPDX-FileCopyrightText: Copyright The Thingsboard Authors
+ // SPDX-License-Identifier: Apache-2.0
++// Talk to Your Things için değiştirildi.
+ $mat-xs: "screen and (max-width: 599px)";
+ $mat-sm: "screen and (min-width: 600px) and (max-width: 959px)";
+ $mat-md: "screen and (min-width: 960px) and (max-width: 1279px)";
+@@ -21,9 +22,9 @@
+ 
+ $primary-hue-3: rgb(207, 216, 220) !default;
+ 
+-$tb-primary-color: #305680;
+-$tb-secondary-color: #527dad;
+-$tb-hue3-color: #a7c1de;
++$tb-primary-color: #0f766e;
++$tb-secondary-color: #0d9488;
++$tb-hue3-color: #99f6e4;
+ 
+-$tb-dark-primary-color: #9fa8da;
+-$tb-primary-color-light: #7986cb;
++$tb-dark-primary-color: #2dd4bf;
++$tb-primary-color-light: #14b8a6;
+--- a/src/scss/fonts.scss
++++ b/src/scss/fonts.scss
+@@ -1,5 +1,40 @@
+ // SPDX-FileCopyrightText: Copyright The Thingsboard Authors
+ // SPDX-License-Identifier: Apache-2.0
++// Talk to Your Things için değiştirildi.
++/* Talk to Your Things yerel tipografi: Inter (gövde ve sayısal veriler) + Manrope (başlıklar) */
++@font-face {
++  font-family: 'Inter';
++  font-style: normal;
++  font-display: swap;
++  font-weight: 300 800;
++  src: url('/assets/fonts/inter-latin-ext-wght-normal.woff2') format('woff2-variations');
++  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
++}
++@font-face {
++  font-family: 'Inter';
++  font-style: normal;
++  font-display: swap;
++  font-weight: 300 800;
++  src: url('/assets/fonts/inter-latin-wght-normal.woff2') format('woff2-variations');
++  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
++}
++@font-face {
++  font-family: 'Manrope';
++  font-style: normal;
++  font-display: swap;
++  font-weight: 500 800;
++  src: url('/assets/fonts/manrope-latin-ext-wght-normal.woff2') format('woff2-variations');
++  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
++}
++@font-face {
++  font-family: 'Manrope';
++  font-style: normal;
++  font-display: swap;
++  font-weight: 500 800;
++  src: url('/assets/fonts/manrope-latin-wght-normal.woff2') format('woff2-variations');
++  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
++}
++
+ @font-face {
+   font-family: "Segment7Standard";
+   font-style: italic;
+--- a/src/styles.scss
++++ b/src/styles.scss
+@@ -1,5 +1,6 @@
+ // SPDX-FileCopyrightText: Copyright The Thingsboard Authors
+ // SPDX-License-Identifier: Apache-2.0
++// Talk to Your Things için değiştirildi.
+ /* You can add global styles to this file, and also import other style files */
+ @import 'typeface-roboto/index.css';
+ @import 'typeface-roboto-mono/index.css';
+@@ -27,7 +28,8 @@
+ body {
+   margin: 0;
+   padding: 0;
+-  background-color: #eee;
++  background-color: #f1f5f9;
++  color: #0f172a;
+   overflow: hidden;
+ }
+ 
+@@ -57,7 +59,7 @@
+ textarea,
+ td,
+ th {
+-  font-family: Roboto, "Helvetica Neue", sans-serif;
++  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+   font-size: 16px;
+ }
+ 
+@@ -67,9 +69,9 @@
+ 
+ a:not(.mat-mdc-button-base, .mdc-tab) {
+   font-weight: 400;
+-  color: #106cc8;
++  color: #0f766e;
+   text-decoration: none;
+-  border-bottom: 1px solid rgba(64, 84, 178, .25);
++  border-bottom: 1px solid rgba(15, 118, 110, .3);
+ 
+   transition: border-bottom .35s;
+ }
+@@ -77,7 +79,7 @@
+ a:hover,
+ a:focus {
+   &:not(.mat-mdc-button-base, .mdc-tab) {
+-    border-bottom: 1px solid #4054b2;
++    border-bottom: 1px solid #0f766e;
+   }
+ }
+ 
+@@ -1156,7 +1158,8 @@
+     position: absolute;
+     inset: 0;
+     z-index: 6;
+-    background-color: #eee;
++    background-color: #f1f5f9;
++  color: #0f172a;
+     opacity: 1;
+   }
+ 
+@@ -1384,3 +1387,55 @@
+ @tailwind base;
+ @tailwind components;
+ @tailwind utilities;
++
++
++/* --- Talk to Your Things: Tipografi, Kartlar ve Erişilebilir Odak --- */
++:root {
++  --tb-brand: #0f766e;
++  --ttyt-bg: #f1f5f9;
++  --ttyt-surface: #ffffff;
++  --ttyt-slate-900: #0f172a;
++  --ttyt-slate-800: #1e293b;
++  --ttyt-slate-600: #475569;
++  --ttyt-teal-700: #0f766e;
++  --ttyt-teal-600: #0d9488;
++  --ttyt-teal-400: #2dd4bf;
++  --ttyt-border: #e2e8f0;
++}
++
++h1, h2, h3, h4,
++.tb-home-widget-title,
++.tb-card-header .tb-title,
++mat-toolbar.tb-primary-toolbar .tb-breadcrumb {
++  font-family: 'Manrope', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
++  letter-spacing: -0.015em;
++}
++
++td, .tb-count, .mat-mdc-cell {
++  font-variant-numeric: tabular-nums;
++}
++
++a:focus-visible,
++button:focus-visible,
++[tabindex]:focus-visible {
++  outline: 2px solid #0f766e;
++  outline-offset: 2px;
++}
++
++.tb-dark a:focus-visible,
++.tb-dark button:focus-visible,
++mat-sidenav.tb-site-sidenav a:focus-visible,
++mat-toolbar.tb-primary-toolbar button:focus-visible,
++mat-toolbar.tb-primary-toolbar a:focus-visible {
++  outline: 2px solid #5eead4 !important;
++  outline-offset: 2px;
++}
++
++@media (prefers-reduced-motion: reduce) {
++  *, *::before, *::after {
++    animation-duration: 0.01ms !important;
++    animation-iteration-count: 1 !important;
++    transition-duration: 0.01ms !important;
++    scroll-behavior: auto !important;
++  }
++}
+--- a/src/theme.scss
++++ b/src/theme.scss
+@@ -1,5 +1,6 @@
+ // SPDX-FileCopyrightText: Copyright The Thingsboard Authors
+ // SPDX-License-Identifier: Apache-2.0
++// Talk to Your Things için değiştirildi.
+ @use '@angular/material' as mat;
+ @use 'theme-overwrites' as overwrites;
+ @use '@angular/material/core/tokens/m2-utils';
+@@ -10,41 +11,75 @@
+ @include mat.elevation-classes();
+ @include mat.app-background();
+ 
++// Talk to Your Things özel renk paleti: Derin Arduvaz (#0F172A) & Okyanus Turkuazı (#0F766E — beyaz üzerinde 5.47:1 WCAG AA kontrast)
+ $tb-mat-indigo: (
+-  50: #e8eaf6,
+-  100: #c5cae9,
+-  200: #9fa8da,
+-  300: $tb-primary-color-light,
+-  400: #5c6bc0,
++  50: #f0fdfa,
++  100: #ccfbf1,
++  200: #99f6e4,
++  300: #5eead4,
++  400: #2dd4bf,
+   500: $tb-primary-color,
+-  600: $tb-secondary-color,
+-  700: #303f9f,
+-  800: #283593,
+-  900: #1a237e,
++  600: #115e59,
++  700: #134e4a,
++  800: #112236,
++  900: #0f172a,
+   A100: $tb-hue3-color,
+-  A200: #536dfe,
+-  A400: #3d5afe,
+-  A700: #304ffe,
++  A200: #14b8a6,
++  A400: #0f766e,
++  A700: #115e59,
++  contrast: (
++    50: #0f172a,
++    100: #0f172a,
++    200: #0f172a,
++    300: #0f172a,
++    400: #0f172a,
++    500: #ffffff,
++    600: #ffffff,
++    700: #ffffff,
++    800: #ffffff,
++    900: #ffffff,
++    A100: #0f172a,
++    A200: #0f172a,
++    A400: #ffffff,
++    A700: #ffffff,
++  )
++);
++
++$ttyt-accent-palette: (
++  50: #fffbeb,
++  100: #fef3c7,
++  200: #fde68a,
++  300: #fcd34d,
++  400: #f59e0b,
++  500: #0f766e,
++  600: #115e59,
++  700: #b45309,
++  800: #92400e,
++  900: #78350f,
++  A100: #fef3c7,
++  A200: #0f766e,
++  A400: #115e59,
++  A700: #134e4a,
+   contrast: (
+-    50: rgba(black, 0.87),
+-    100: rgba(black, 0.87),
+-    200: rgba(black, 0.87),
+-    300: white,
+-    400: white,
+-    500: white,
+-    600: white,
+-    700: white,
+-    800: white,
+-    900: white,
+-    A100: rgba(black, 0.87),
+-    A200: white,
+-    A400: white,
+-    A700: white,
++    50: #0f172a,
++    100: #0f172a,
++    200: #0f172a,
++    300: #0f172a,
++    400: #0f172a,
++    500: #ffffff,
++    600: #ffffff,
++    700: #ffffff,
++    800: #ffffff,
++    900: #ffffff,
++    A100: #0f172a,
++    A200: #ffffff,
++    A400: #ffffff,
++    A700: #ffffff,
+   )
+ );
+ 
+-$tb-primary: mat.m2-define-palette($tb-mat-indigo);
+-$tb-accent: mat.m2-define-palette(mat.$m2-deep-orange-palette);
++$tb-primary: mat.m2-define-palette($tb-mat-indigo, 500, 200, 700);
++$tb-accent: mat.m2-define-palette($ttyt-accent-palette, 500, A200, A400);
+ 
+ $tb-mat-theme: mat.m2-define-light-theme((
+   color: (
+@@ -52,48 +87,49 @@
+     accent: $tb-accent
+   ),
+   typography: mat.m2-define-typography-config(
+-    $button: mat.m2-define-typography-level(14px, 36px, 500, $letter-spacing: 0.03125em)
++    $font-family: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
++    $button: mat.m2-define-typography-level(14px, 36px, 600, $letter-spacing: 0.015em)
+   ),
+   density: 0
+ ));
+ 
+ $tb-theme-system: m2-utils.get-system($tb-mat-theme);
+-$tb-theme-system: map_merge($tb-theme-system, ( background: map_get(mat.$m2-grey-palette, 200) ));
++$tb-theme-system: map_merge($tb-theme-system, ( background: #f1f5f9 ));
+ $tb-theme: map_merge($tb-mat-theme, (_mat-system: $tb-theme-system));
+ 
+ $primary: mat.m2-get-color-from-palette($tb-primary);
+ $accent: mat.m2-get-color-from-palette($tb-accent);
+ 
+ $tb-dark-mat-indigo: (
+-  50: #e8eaf6,
+-  100: #c5cae9,
+-  200: #9fa8da,
+-  300: #7986cb,
+-  400: #5c6bc0,
++  50: #f0fdfa,
++  100: #ccfbf1,
++  200: #99f6e4,
++  300: #5eead4,
++  400: #2dd4bf,
+   500: $tb-dark-primary-color,
+   600: $tb-secondary-color,
+-  700: #303f9f,
+-  800: $tb-primary-color,
+-  900: #1a237e,
++  700: #0f766e,
++  800: #0f172a,
++  900: #090e1a,
+   A100: $tb-hue3-color,
+-  A200: #536dfe,
+-  A400: #3d5afe,
+-  A700: #304ffe,
++  A200: #2dd4bf,
++  A400: #14b8a6,
++  A700: #0f766e,
+   contrast: (
+-    50: rgba(black, 0.87),
+-    100: rgba(black, 0.87),
+-    200: rgba(black, 0.87),
+-    300: rgba(black, 0.87),
+-    400: rgba(black, 0.87),
+-    500: map_get($tb-mat-indigo, 900),
+-    600: white,
+-    700: white,
+-    800: white,
+-    900: white,
+-    A100: rgba(black, 0.87),
+-    A200: rgba(black, 0.87),
+-    A400: rgba(black, 0.87),
+-    A700: rgba(black, 0.87),
++    50: #0f172a,
++    100: #0f172a,
++    200: #0f172a,
++    300: #0f172a,
++    400: #0f172a,
++    500: #0f172a,
++    600: #ffffff,
++    700: #ffffff,
++    800: #ffffff,
++    900: #ffffff,
++    A100: #0f172a,
++    A200: #0f172a,
++    A400: #0f172a,
++    A700: #ffffff,
+   )
+ );
+ 

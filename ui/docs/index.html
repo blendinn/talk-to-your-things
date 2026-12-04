@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Talk to Your Things | Kullanım Rehberi</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --brand: #0f766e;
+      --brand-dark: #115e59;
+      --brand-soft: #f0fdfa;
+      --code-bg: #0f172a;
+      --code-ink: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--ink);
+      background: var(--bg);
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #134e4a 100%);
+      color: #f8fafc;
+      padding: 2.5rem 1.5rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; }
+    .brand-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    .brand-badge {
+      display: inline-flex; align-items: center; gap: 0.75rem;
+      font-weight: 800; font-size: 1.5rem; letter-spacing: -0.02em; color: #ffffff; text-decoration: none;
+    }
+    .brand-badge span.accent { color: #5eead4; }
+    .back-btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: #0f766e; color: #ffffff; text-decoration: none;
+      padding: 0.6rem 1.1rem; border-radius: 8px; font-weight: 600; font-size: 0.92rem;
+      border: 1px solid rgba(94, 234, 212, 0.35);
+    }
+    .back-btn:hover, .back-btn:focus-visible { background: #115e59; outline: 2px solid #5eead4; outline-offset: 2px; }
+    header p { margin: 0.9rem 0 0; color: #cbd5e1; max-width: 720px; font-size: 1.02rem; }
+    .layout {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      gap: 2rem;
+      padding: 2rem 1.5rem 4rem;
+    }
+    @media (max-width: 840px) { .layout { grid-template-columns: 1fr; } }
+    nav.toc {
+      position: sticky; top: 1.25rem; align-self: start;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem;
+    }
+    nav.toc h2 { margin: 0 0 0.65rem; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+    nav.toc a {
+      display: block; padding: 0.45rem 0.65rem; border-radius: 8px;
+      color: var(--ink); text-decoration: none; font-size: 0.93rem; font-weight: 500;
+    }
+    nav.toc a:hover, nav.toc a.active { background: var(--brand-soft); color: var(--brand); font-weight: 600; }
+    main { display: flex; flex-direction: column; gap: 1.5rem; }
+    section.card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 1.5rem 1.75rem;
+      scroll-margin-top: 1.25rem;
+    }
+    section.card.highlight { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14); }
+    h2 { margin: 0 0 0.65rem; font-size: 1.28rem; letter-spacing: -0.015em; color: var(--ink); }
+    p { margin: 0.5rem 0; color: #1e293b; }
+    ul { margin: 0.5rem 0; padding-left: 1.25rem; color: #1e293b; }
+    li { margin-bottom: 0.35rem; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em; background: #f1f5f9; color: #0f172a;
+      padding: 0.15rem 0.4rem; border-radius: 5px;
+    }
+    pre {
+      background: var(--code-bg); color: var(--code-ink);
+      padding: 1rem 1.15rem; border-radius: 10px; overflow-x: auto; font-size: 0.88rem; line-height: 1.5;
+    }
+    pre code { background: transparent; color: inherit; padding: 0; }
+    footer {
+      border-top: 1px solid var(--border); padding: 1.5rem;
+      text-align: center; color: var(--muted); font-size: 0.9rem; background: var(--surface);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="brand-row">
+        <a class="brand-badge" href="/home">Talk to Your <span class="accent">Things</span></a>
+        <a class="back-btn" href="/home">Uygulamaya Dön</a>
+      </div>
+      <p>Akıllı kampüs telemetri izleme, mevsimsellik farkındalıklı K1 anomali tespiti, Telegram uyarıları ve yerel yapay zekâ sorgulama rehberi.</p>
+    </div>
+  </header>
+
+  <div class="wrap layout">
+    <nav class="toc" aria-label="İçindekiler">
+      <h2>Bölümler</h2>
+      <a href="#baslangic">1. Başlangıç Rehberi</a>
+      <a href="#cihazlar">2. Cihazlar ve Varlıklar</a>
+      <a href="#kural-motoru">3. Kural Motoru ve K1</a>
+      <a href="#hesaplanmis-alanlar">4. Hesaplanmış Alanlar</a>
+      <a href="#alarmlar">5. Alarm Kuralları</a>
+      <a href="#panolar">6. Panolar ve Özel Widget</a>
+      <a href="#api-ve-yz">7. REST API ve Yerel YZ</a>
+      <a href="#bildirimler">8. Bildirimler ve Telegram</a>
+      <a href="#guvenlik">9. Güvenlik ve Lisans</a>
+    </nav>
+
+    <main>
+      <section class="card" id="baslangic">
+        <h2>1. Başlangıç Rehberi</h2>
+        <p><strong>Talk to Your Things</strong>, bina ve saha sensörlerinden gelen zaman serisi verilerini HTTP veya MQTT üzerinden toplar, çevrimiçi anomali analizinden geçirir ve doğal dilde sorgulanabilir hale getirir.</p>
+        <ul>
+          <li><strong>HTTP telemetri gönderimi:</strong> <code>POST /api/v1/&lt;ERISIM_ANAHTARI&gt;/telemetry</code> uç noktasına JSON gövdesiyle (ör. <code>{"temperature": 23.4, "co2": 620}</code>) veri iletilir.</li>
+          <li><strong>MQTT telemetri gönderimi:</strong> <code>1883</code> portuna cihaz erişim anahtarıyla bağlanıp <code>v1/devices/me/telemetry</code> konusuna mesaj yayımlanır.</li>
+          <li><strong>Otomatik sağlama:</strong> Kampüs varlık ağacı, profiller, zincirler ve panolar <code>python3 provision.py</code> komutuyla tekrar üretilebilir biçimde kurulur.</li>
+        </ul>
+      </section>
+
+      <section class="card" id="cihazlar">
+        <h2>2. Cihazlar, Varlıklar ve Kampüs Hiyerarşisi</h2>
+        <p>Kampüs topolojisi <code>Kampüs → Bina (A Blok, B Blok, Yurt) → Cihaz</code> ilişkileriyle (<code>Contains</code>) modellenir:</p>
+        <ul>
+          <li><code>campus-env-sensor</code>: Sıcaklık (<code>temperature</code>), nem (<code>humidity</code>), karbondioksit (<code>co2</code>) ve doluluk (<code>occupancy</code>).</li>
+          <li><code>campus-energy-meter</code>: Anlık güç (<code>power_kw</code>) ve toplam enerji (<code>energy_kwh</code>).</li>
+          <li><code>campus-water-meter</code>: Su debisi (<code>flow_lpm</code>) ve hacim (<code>volume_m3</code>).</li>
+        </ul>
+        <p>Kullanılmayan CoAP, LwM2M, SNMP aktarımları ile Edge, OTA, sürüm kontrolü ve ağ geçidi menüleri saldırı yüzeyini ve karmaşıklığı azaltmak için kapatılmıştır.</p>
+      </section>
+
+      <section class="card" id="kural-motoru">
+        <h2>3. Kural Motoru ve K1 Anomali Düğümü</h2>
+        <p>Gelen her telemetri iletisi kural zincirlerinde gerçek zamanlı işlenir. Platforma özgü iki özel Java kural düğümü <code>com.ttyt</code> paket alanında çalışır:</p>
+        <ul>
+          <li><strong><code>anomaly detection</code> (<code>com.ttyt.rule.analytics.AnomalyDetectionNode</code>):</strong> Özyinelemeli en küçük kareler (RLS) ile harmonik veya parçalı doğrusal (<code>hat</code>, 24 düğüm) günlük taban çizgisini öğrenir; nokta, seri, CUSUM sürüklenme ve sensör donması kurallarıyla <code>k1_zscore</code>, <code>k1_baseline</code>, <code>k1_anomaly</code> ve <code>k1_rule</code> alanlarını üretir.</li>
+          <li><strong><code>telegram</code> (<code>com.ttyt.rule.notification.TelegramNode</code>):</strong> Şablonlu alarm metinlerini dakikalık hız sınırı ve gizli anahtar maskelemesiyle Telegram Bot API'sine iletir; bot anahtarını düğüm ayarından veya <code>TTYT_TELEGRAM_BOT_TOKEN</code> ortam değişkeninden okur.</li>
+        </ul>
+      </section>
+
+      <section class="card" id="hesaplanmis-alanlar">
+        <h2>4. Hesaplanmış Alanlar (Calculated Fields)</h2>
+        <p>Varlık ve profil düzeyinde türetilmiş seriler için dört hesaplanmış alan türü aktiftir:</p>
+        <ul>
+          <li><strong>Basit (Simple) ve Betik (Script / TBEL):</strong> Kayan pencere istatistikleri (ör. K0 taban çizgisi z-skoru).</li>
+          <li><strong>İlişkili Varlıklar Toplamı (Related Entities Aggregation):</strong> Bina sayaçlarından bina toplam gücü ve kampüs toplam gücünün otomatik hesaplanması.</li>
+          <li><strong>Zaman Serisi Toplamı (Entity Aggregation):</strong> Tek varlık üzerinde dönemlik özet metrikler.</li>
+        </ul>
+      </section>
+
+      <section class="card" id="alarmlar">
+        <h2>5. Alarm Kuralları</h2>
+        <p>Cihaz profillerinde tanımlı alarm kuralları, K1 anomali bayrakları (<code>k1_anomaly &gt; 0.5</code>), yüksek karbondioksit (<code>co2 &gt; 1000 ppm</code>) ve platform sağlık eşikleri (JVM bellek ve kural motoru gecikmesi) aşıldığında otomatik alarm oluşturur ve koşul normale döndüğünde temizler.</p>
+      </section>
+
+      <section class="card" id="panolar">
+        <h2>6. Panolar ve Özel Widget</h2>
+        <p><strong>Akıllı Kampüs</strong> ve <strong>Platform İzleme</strong> panoları canlı WebSocket abonelikleriyle güncellenir. Özel geliştirilen <code>anomaly_timeline</code> widget'ı, ham ölçümü, K1'in öğrendiği taban çizgisini (kesikli çizgi) ve tespit edilen anomali bölgelerini tek SVG grafiğinde birleştirir.</p>
+      </section>
+
+      <section class="card" id="api-ve-yz">
+        <h2>7. REST API, Yerel Yapay Zekâ ve Gözlemlenebilirlik</h2>
+        <p>Ters vekil arkasında aynı kök adresten sunulan <code>/ai/</code> servisi (<code>ttyt-api</code>) ve yerel <code>Ollama</code> modeli veri egemenliğini koruyarak doğal dil yetenekleri sağlar:</p>
+        <pre><code>GET  /ai/health          # Yerel LLM ve arka uç sağlık durumu
+POST /ai/ask             # Doğal dilde kampüs telemetri ve alarm sorgulama (JWT korumalı)
+GET  /actuator/prometheus # JVM, HikariCP ve kural motoru metrikleri</code></pre>
+        <p>Tüm yapay zekâ araçları salt okunurdur; kullanıcının mevcut oturum yetkisiyle (<code>X-Authorization</code> JWT) çalışır ve JWT hiçbir zaman modele gönderilmez.</p>
+      </section>
+
+      <section class="card" id="bildirimler">
+        <h2>8. Bildirim Merkezi ve Telegram</h2>
+        <p>Uygulama içi Bildirim Merkezi üzerinden alarm ve sistem bildirimleri izlenebilir; kritik saha ve anomali uyarıları kural zincirindeki <code>telegram</code> düğümü aracılığıyla anlık iletilir.</p>
+      </section>
+
+      <section class="card" id="guvenlik">
+        <h2>9. Güvenlik, Lisans ve Açık Kaynak Atfı</h2>
+        <p>Yerel yapay zekâ servisleri (<code>Ollama</code> ve <code>ttyt-api</code>) yalnızca yerel geri döngü (<code>127.0.0.1</code>) arayüzünü dinler. Cihaz adları ve öznitelikler modele güvenilmeyen veri olarak aktarılır.</p>
+        <p><strong>Açık Kaynak Atfı:</strong> Talk to Your Things, <strong>Apache License, Version 2.0</strong> altında lisanslanan açık kaynaklı altyapı bileşenleri üzerine inşa edilmiştir; ayrıntılı telif ve <code>NOTICE</code> metnine uygulama içindeki kullanıcı menüsünde yer alan <strong>Hakkında</strong> penceresinden ulaşabilirsiniz.</p>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    Talk to Your Things · Akıllı Kampüs İzleme, Anomali Tespiti ve Yerel YZ Platformu
+  </footer>
+
+  <script>
+    (function () {
+      function routeHash() {
+        var h = (window.location.hash || '').toLowerCase();
+        var map = [
+          ['rule', 'kural-motoru'], ['kural', 'kural-motoru'],
+          ['calculated', 'hesaplanmis-alanlar'], ['hesap', 'hesaplanmis-alanlar'],
+          ['alarm', 'alarmlar'],
+          ['dashboard', 'panolar'], ['widget', 'panolar'], ['scada', 'panolar'], ['pano', 'panolar'],
+          ['ai', 'api-ve-yz'], ['api', 'api-ve-yz'], ['queue', 'api-ve-yz'],
+          ['notif', 'bildirimler'], ['mail', 'bildirimler'], ['sms', 'bildirimler'], ['slack', 'bildirimler'],
+          ['sec', 'guvenlik'], ['jwt', 'guvenlik'], ['oauth', 'guvenlik'], ['two-factor', 'guvenlik'],
+          ['device', 'cihazlar'], ['asset', 'cihazlar'], ['entity', 'cihazlar'], ['tenant', 'cihazlar'], ['customer', 'cihazlar']
+        ];
+        var targetId = h.replace(/^#\/?/, '');
+        if (!document.getElementById(targetId)) {
+          targetId = 'baslangic';
+          for (var i = 0; i < map.length; i++) {
+            if (h.indexOf(map[i][0]) !== -1) { targetId = map[i][1]; break; }
+          }
+        }
+        document.querySelectorAll('section.card').forEach(function (el) {
+          el.classList.toggle('highlight', el.id === targetId);
+        });
+        document.querySelectorAll('nav.toc a').forEach(function (a) {
+          a.classList.toggle('active', a.getAttribute('href') === '#' + targetId);
+        });
+        var sec = document.getElementById(targetId);
+        if (sec && h) { sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      }
+      window.addEventListener('hashchange', routeHash);
+      window.addEventListener('DOMContentLoaded', routeHash);
+    })();
+  </script>
+</body>
+</html>
