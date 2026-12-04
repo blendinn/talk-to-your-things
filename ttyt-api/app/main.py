@@ -11,6 +11,7 @@ from fastapi import APIRouter, Depends, FastAPI, Header, HTTPException
 from pydantic import BaseModel, Field
 
 from . import ask as ask_service
+from . import explain as explain_service
 from . import llm
 from . import search as search_service
 from .tb_client import TbClient, TbError
@@ -136,5 +137,18 @@ def search(jwt: JwtDep, body: SearchRequest) -> list[SearchHit]:
             raise HTTPException(status_code=502, detail=detail) from None
 
 
+internal = APIRouter(prefix="/internal", tags=["internal"])  # nginx bu yolu iletmez; yalnızca 127.0.0.1
+
+
+@internal.post("/explain")
+def explain_alarm(data: dict[str, Any]) -> dict[str, Any]:
+    """G3: kural zincirinden gelen uyarıya kısa açıklama ekler (veri okumaz)."""
+    try:
+        return {**data, "aciklama": explain_service.explain(data)}
+    except llm.LlmError:
+        raise HTTPException(status_code=502, detail="Dil modeli yanıt veremedi") from None
+
+
 app = FastAPI(title="Talk to Your Things ttyt-api", docs_url=None, redoc_url=None, openapi_url=None)
 app.include_router(router)
+app.include_router(internal)
