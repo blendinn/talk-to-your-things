@@ -92,9 +92,7 @@ def add_summary(rep: Report, chat_fn: Callable[..., llm.LlmReply] | None = None)
     except llm.LlmError:
         return rep
     if summary and _numbers(summary) <= _numbers(rep.text):
-        rep.text = f"{summary}
-
-{rep.text}"
+        rep.text = f"{summary}\n\n{rep.text}"
         rep.html = f"<p>{html.escape(summary)}</p>{rep.html}"
     return rep
 
