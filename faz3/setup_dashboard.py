@@ -96,15 +96,20 @@ def setup_home_dashboard(tb, widgets, base_configuration, aliases, ara_full_fqn)
     _, cfg_count = get_type(tb, "system.alarm_count")
     cfg_count["datasources"] = [{"type": "alarmCount", "name": "", "alarmFilterConfig": {"statusList": ["ACTIVE"]},
                                  "dataKeys": [{"name": "count", "type": "count", "label": "Açık alarm", "color": COLORS[2], "settings": {}, "_hash": 0.5}]}]
-    add_new("latest", "system.alarm_count", "Açık alarm sayısı", 0, 0, 6, 3, cfg_count)
-    put(by_title["Kampüs toplam güç (kW)"], 3, 0, 6, 3)
+    add_new("latest", "system.alarm_count", "Açık alarm sayısı", 0, 0, 5, 6, cfg_count)
 
     _, cfg_tbl = get_type(tb, "system.cards.entities_table")
     cfg_tbl["datasources"] = [entity_ds(aliases["devices"]["id"], [
         data_key("temperature", "Sıcaklık (°C)", COLORS[0]), data_key("power_kw", "Güç (kW)", COLORS[1]),
         data_key("flow_lpm", "Su (L/dk)", COLORS[5])])]
-    add_new("latest", "system.cards.entities_table", "Cihazların son değerleri", 0, 6, 8, 6, cfg_tbl)
-    put(by_title["Bina bazında güç (kW): toplam calculated field"], 0, 14, 10, 6)
+    cfg_tbl.setdefault("settings", {}).update({"entitiesTitle": "Cihazların son değerleri", "displayEntityName": True,
+                                               "entityNameColumnTitle": "Cihaz", "displayEntityType": False})
+    add_new("latest", "system.cards.entities_table", "Cihazların son değerleri", 0, 5, 9, 6, cfg_tbl)
+
+    # shortcut: bina toplam CF'leri yalnızca canlı veride güncellenir; dondurulmuş kampüs verisinde sayaçlar doğrudan çizilir.
+    _, cfg_pw = get_type(tb, "system.charts.basic_timeseries")
+    cfg_pw["datasources"] = [entity_ds(aliases["meters"]["id"], [data_key("power_kw", "${entityName}", COLORS[0])])]
+    add_new("timeseries", "system.charts.basic_timeseries", "Enerji sayaçları: güç (kW)", 0, 14, 10, 6, cfg_pw)
 
     put(by_title["Sor — Doğal Dil Sorgu Paneli"], 6, 0, 14, 8)
     add_new("static", ara_full_fqn, "Ara — AI arama", 6, 14, 10, 8,
@@ -228,6 +233,8 @@ def main():
         "buildings": alias("Binalar", {"type": "assetType", "resolveMultiple": True, "assetTypes": ["Building"], "assetNameFilter": ""}),
         "devices": alias("Kampüs cihazları", {"type": "deviceType", "resolveMultiple": True,
                                               "deviceTypes": list(cc.DEVICE_PROFILES), "deviceNameFilter": ""}),
+        "meters": alias("Enerji sayaçları", {"type": "deviceType", "resolveMultiple": True,
+                                            "deviceTypes": ["campus-energy-meter"], "deviceNameFilter": ""}),
         "env": alias("A-101 ortam sensörü", single("DEVICE", ids["devices"]["campus-a-101-env"])),
         "energy": alias("A Blok enerji sayacı", single("DEVICE", ids["devices"]["campus-a-energy"])),
         "water": alias("A Blok su sayacı", single("DEVICE", ids["devices"]["campus-a-water"])),
@@ -274,6 +281,10 @@ def main():
     if "alarmSource" in cfg_al:
         cfg_al["alarmSource"] = {"type": "entity", "name": None, "entityAliasId": aliases["devices"]["id"],
                                  "dataKeys": cfg_al["alarmSource"].get("dataKeys", [])}
+    cfg_al.setdefault("settings", {})["alarmsTitle"] = "Kampüs alarmları"
+    tr = {"createdTime": "Oluşma zamanı", "originator": "Kaynak", "type": "Tür", "severity": "Önem", "status": "Durum", "assignee": "Atanan"}
+    for key in cfg_al.get("alarmSource", {}).get("dataKeys", []):
+        key["label"] = tr.get(key.get("name"), key.get("label"))
     add("alarm", "system.alarm_widgets.alarms_table", "Kampüs alarmları", 12, 12, 12, 6, cfg_al)
 
     # Sor doğal dil sorgu paneli (G1)
