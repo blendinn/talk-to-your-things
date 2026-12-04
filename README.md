@@ -62,6 +62,20 @@ flowchart TB
 
 ---
 
+## Hızlı Başlangıç
+
+WSL içinde, depo kökünde:
+
+```bash
+bash ui/build-ui.sh --install                                  # arayüz paketi
+cd faz3 && bash ../faz1/wsl-run.sh setup_dashboard.py && cd .. # panolar ("Kampüs Özeti" ana pano)
+make verify                                                    # derleme, birim, parite, ttyt-api testleri
+```
+
+Adres: `http://localhost/`. Kullanım rehberi: `http://localhost/ttyt-docs/`. "Sor" ve "Ara" panelleri ana panodadır. Mimari kararlar: [`docs/adr/`](docs/adr/).
+
+---
+
 ## Klasör Haritası
 
 | Klasör | İçerik | Ana Sonuç / Kanıt Dosyası |

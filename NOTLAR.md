@@ -583,3 +583,9 @@ Yukarıdaki Bölüm 1–13, projenin ilk kurulum ve Faz 0–5 deneyleri sırası
    - Düğümlerin ThingsBoard eklenti tarayıcısı tarafından bulunması için `/etc/thingsboard/conf/thingsboard.conf` dosyasına `export PLUGINS_SCAN_PACKAGES=org.thingsboard.server.extensions,org.thingsboard.rule.engine,com.ttyt` eklenmiş; `build.sh`, iki `build-offline.sh`, `faz2/setup_k1_platform.py`, `faz3/setup_campus.py`, `faz3/campus_parity.py` ve `faz5/telegram_e2e.py` yeni sınıf adlarıyla güncellenmiştir (`faz0/` tarihsel PoC kanıtı olarak dokunulmadan bırakılmıştır).
    - 4.4'e özgü lisans etkinleştirme betiği kaldırılmış, `reset-sysadmin-password.sh` betiği `ops/` klasörüne taşınmıştır (`sysadmin.local` `.gitignore` kapsamındadır).
    - Kendi kodumuz için kök dizinde Apache License 2.0 [`LICENSE`](LICENSE) dosyası ve ThingsBoard CE 4.3.1.9 atfını içeren [`NOTICE`](NOTICE) dosyası oluşturulmuş; [`README.md`](README.md), [`faz5/branding/README.md`](faz5/branding/README.md) ve [`PLAN-AI-PANEL.md`](PLAN-AI-PANEL.md) 4.3 CE (Apache 2.0) mimarisine göre güncellenmiştir.
+
+## Talk to Your Things yol haritası: 4 Aralık 2026 durumu
+
+- **Bitti:** A (4.3 geçişi, yeniden ölçüm), B (adlandırma, lisans), C (arayüz yama seti, kullanılmayan aktarımlar kapalı), D1 ("Kampüs Özeti" ana pano), E1/E2 (haftalık rapor, gizli bilgiler), F (Ollama, `ttyt-api`), G1 ("Sor"), G2 ("Ara"), G4 (rapor AI özeti), `make verify`, ADR 0002-0004.
+- **Kalan:** D2 (kampüs bina/cihaz sayısı parametreleri), G3 (alarm açıklaması + Telegram), AI arama için bulanık eşleşme ve 15 soruluk ek test seti, RQ2 benchmark koşusu, demo betiği, giriş gerektiren sayfalarda metin taraması ve ekran görüntüleri, rapor zamanlayıcısının kurulumu (servis hesabı gerekiyor).
+- **Not:** `campus_parity.py` artık fark bulursa sıfırdan farklı kodla çıkar.

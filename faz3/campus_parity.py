@@ -25,6 +25,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", action="append", default=None)
     args = ap.parse_args()
+    failed = False
     for d in args.data or ["data", "data_s2"]:
         if not os.path.exists(os.path.join(HERE, d, "samples.csv")):
             continue
@@ -55,6 +56,9 @@ def main():
                     tot_rule += int(r["rule"]) != ref["rule"][i]
                 n_all += len(rows)
         print(f"PARITY {d}: {len(series)} seri, {n_all} örnek, max|dz|={max_dz:.3e}, flag_diff={tot_flag}, rule_diff={tot_rule}")
+        failed |= bool(tot_flag or tot_rule or max_dz > 1e-9)
+    if failed:
+        sys.exit("PARITY BAŞARISIZ")
 
 
 if __name__ == "__main__":
