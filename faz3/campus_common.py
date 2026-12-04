@@ -23,12 +23,34 @@ DEVICE_PROFILES = {  # profil adı -> (tür, telemetri anahtarları)
 }
 
 
+DEVICES_PER_BUILDING = 4      # enerji + su + (M-2) ortam sensörü
+_BASE_BUILDINGS = tuple(BUILDINGS)
+
+
+def configure(buildings=3, devices_per_building=4):
+    """Kampüs şablonunu büyütür/küçültür (BUILDINGS yerinde değişir). Varsayılanlar bugünkü 3 bina, 12 cihaz."""
+    global DEVICES_PER_BUILDING
+    if not 1 <= buildings <= 26 or not 3 <= devices_per_building <= 20:
+        raise ValueError("bina sayısı 1-26, bina başına cihaz sayısı 3-20 olmalı")
+    DEVICES_PER_BUILDING = devices_per_building
+    rooms = devices_per_building - 2
+    out = []
+    for i in range(buildings):
+        b = dict(_BASE_BUILDINGS[i % len(_BASE_BUILDINGS)])
+        if i >= len(_BASE_BUILDINGS):
+            letter = "CDEFGHIJKLMNOPQRSTUVWXYZ"[i - len(_BASE_BUILDINGS)]
+            b.update(name=f"{letter} Blok", slug=letter.lower())
+        b["room_cap"] = tuple(b["room_cap"][r % 2] for r in range(max(rooms, 2)))
+        out.append(b)
+    BUILDINGS[:] = out
+
+
 def devices():
-    """12 cihazın listesi: ad, bina, tür, profil, oda indeksi."""
+    """Cihaz listesi: ad, bina, tür, profil, oda indeksi (varsayılan 12 cihaz)."""
     out = []
     for b in BUILDINGS:
-        for r, room in enumerate(("101", "201")):
-            out.append({"name": f"campus-{b['slug']}-{room}-env", "building": b["name"], "slug": b["slug"],
+        for r in range(DEVICES_PER_BUILDING - 2):
+            out.append({"name": f"campus-{b['slug']}-{r + 1}01-env", "building": b["name"], "slug": b["slug"],
                         "kind": "env", "profile": "campus-env-sensor", "room": r})
         out.append({"name": f"campus-{b['slug']}-energy", "building": b["name"], "slug": b["slug"],
                     "kind": "energy", "profile": "campus-energy-meter", "room": 0})

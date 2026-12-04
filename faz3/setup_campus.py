@@ -10,6 +10,7 @@ Kurulanlar:
 Önkoşul: güncel anomaly-node.jar kurulu ve ThingsBoard yeniden başlatılmış (faz2/anomaly-node/deploy-k1.sh).
 Kullanım (WSL):  bash ../faz1/wsl-run.sh setup_campus.py
 """
+import argparse
 import copy
 import json
 import os
@@ -114,6 +115,11 @@ def relate(tb, from_type, from_id, to_type, to_id):
 
 
 def main():
+    ap = argparse.ArgumentParser(description="Akıllı Kampüs kurulumu")
+    ap.add_argument("--buildings", type=int, default=3)
+    ap.add_argument("--devices-per-building", type=int, default=4)
+    args = ap.parse_args()
+    cc.configure(args.buildings, args.devices_per_building)
     env = load_env(os.path.join(FAZ1, "config.local.env"))
     tb = TB(env["TB_URL"], env["TB_USERNAME"], env["TB_PASSWORD"])
     os.makedirs(os.path.join(HERE, "data"), exist_ok=True)
