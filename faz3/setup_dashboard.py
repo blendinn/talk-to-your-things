@@ -2,8 +2,9 @@
 
   * Özel widget 1: "Anomali zaman çizgisi" (widgets/anomaly_timeline.js) -> FQN: tenant.capstone_anomaly_timeline
   * Özel widget 2: "Sor — Doğal Dil Sorgu Paneli" (widgets/sor_widget.js) -> FQN: tenant.ttyt_sor_widget
+  * Özel widget 3: "Ara — AI arama" (widgets/ara_widget.js) -> FQN: tenant.ttyt_ara_widget
   * Paket        : "Capstone Akıllı Kampüs"
-  * Pano         : "Akıllı Kampüs" (+ varsa D1 "Kampüs Özeti" panosundaki ayrılmış "Sor" alanı)
+  * Pano         : "Akıllı Kampüs" ve ana pano "Kampüs Özeti" (D1)
 
 Kullanım (WSL):  bash ../faz1/wsl-run.sh setup_dashboard.py
 """
@@ -24,6 +25,7 @@ import campus_common as cc  # noqa: E402
 
 WIDGET_FQN = "capstone_anomaly_timeline"
 SOR_WIDGET_FQN = "ttyt_sor_widget"
+ARA_WIDGET_FQN = "ttyt_ara_widget"
 BUNDLE_TITLE = "Capstone Akıllı Kampüs"
 DASHBOARD_TITLE = "Akıllı Kampüs"
 D1_DASHBOARD_TITLE = "Kampüs Özeti"
@@ -71,40 +73,69 @@ def upsert_widget_type(tb, fqn, name, description, tags, descriptor):
     return full
 
 
-def upgrade_d1_sor_slot(tb, sor_full_fqn):
-    """D1 'Kampüs Özeti' panosu mevcutsa ayrılmış 'Sor / yakında' kartını gerçek Sor widget'ına yükseltir."""
-    dashes = tb.req("GET", "/api/tenant/dashboards?pageSize=100&page=0&textSearch=" + urllib.parse.quote(D1_DASHBOARD_TITLE)).get("data", [])
-    target = next((d for d in dashes if d.get("title") == D1_DASHBOARD_TITLE), None)
-    if not target:
-        return
-    full = tb.req("GET", f"/api/dashboard/{target['id']['id']}")
-    cfg = full.get("configuration") or {}
-    wmap = cfg.get("widgets") or {}
-    changed = False
-    has_sor = any(w.get("typeFullFqn") == sor_full_fqn for w in wmap.values())
-    if not has_sor:
-        for wid, w in wmap.items():
-            wcfg = w.get("config") or {}
-            title_l = str(wcfg.get("title") or "").lower()
-            html_l = json.dumps(wcfg, ensure_ascii=False).lower()
-            if "sor" in title_l or "yakında" in title_l or "yakında" in html_l or "doğal dil" in html_l:
-                w["typeFullFqn"] = sor_full_fqn
-                w["type"] = "static"
-                w["config"] = {
-                    "datasources": [],
-                    "timewindow": {},
-                    "showTitle": True,
-                    "backgroundColor": "rgb(255, 255, 255)",
-                    "color": "rgba(0, 0, 0, 0.87)",
-                    "padding": "4px",
-                    "settings": {},
-                    "title": "Sor — Doğal Dil Sorgu Paneli",
-                }
-                changed = True
-                break
-    if changed:
-        tb.req("POST", "/api/dashboard", full)
-        print("D1 'Kampüs Özeti' panosundaki ayrılmış Sor alanı güncellendi:", target["id"]["id"])
+def setup_home_dashboard(tb, widgets, base_configuration, aliases, ara_full_fqn):
+    """D1 "Kampüs Özeti": ana panodan seçilen widget'lar + bina/cihaz özeti, açık alarm sayısı ve AI arama.
+
+    Kiracının ana panosu olarak atanır (tekrar çalıştırılabilir).
+    """
+    picked, layout = {}, {}
+
+    def put(widget, row, col, sx, sy):
+        w = copy.deepcopy(widget)
+        w.update({"id": uid(), "row": row, "col": col, "sizeX": sx, "sizeY": sy})
+        picked[w["id"]] = w
+        layout[w["id"]] = {"sizeX": sx, "sizeY": sy, "row": row, "col": col}
+
+    def add_new(widget_type, full, title, row, col, sx, sy, cfg):
+        cfg = copy.deepcopy(cfg)
+        cfg.update({"title": title, "showTitle": True})
+        put({"typeFullFqn": full, "type": widget_type, "config": cfg}, row, col, sx, sy)
+
+    by_title = {w["config"]["title"]: w for w in widgets.values()}
+
+    _, cfg_count = get_type(tb, "system.alarm_count")
+    cfg_count["datasources"] = [{"type": "alarmCount", "name": "", "alarmFilterConfig": {"statusList": ["ACTIVE"]},
+                                 "dataKeys": [{"name": "count", "type": "count", "label": "Açık alarm", "color": COLORS[2], "settings": {}, "_hash": 0.5}]}]
+    add_new("latest", "system.alarm_count", "Açık alarm sayısı", 0, 0, 6, 3, cfg_count)
+    put(by_title["Kampüs toplam güç (kW)"], 3, 0, 6, 3)
+
+    _, cfg_tbl = get_type(tb, "system.cards.entities_table")
+    cfg_tbl["datasources"] = [entity_ds(aliases["devices"]["id"], [
+        data_key("temperature", "Sıcaklık (°C)", COLORS[0]), data_key("power_kw", "Güç (kW)", COLORS[1]),
+        data_key("flow_lpm", "Su (L/dk)", COLORS[5])])]
+    add_new("latest", "system.cards.entities_table", "Cihazların son değerleri", 0, 6, 8, 6, cfg_tbl)
+    put(by_title["Bina bazında güç (kW): toplam calculated field"], 0, 14, 10, 6)
+
+    put(by_title["Sor — Doğal Dil Sorgu Paneli"], 6, 0, 14, 8)
+    add_new("static", ara_full_fqn, "Ara — AI arama", 6, 14, 10, 8,
+            {"datasources": [], "timewindow": {}, "backgroundColor": "rgb(255, 255, 255)",
+             "color": "rgba(0, 0, 0, 0.87)", "padding": "4px", "settings": {}})
+
+    for col, title in enumerate(["A-101: sıcaklık ve anomali (K1)", "A Blok: güç ve anomali (K1)", "A Blok: su akışı ve anomali (K1)"]):
+        put(by_title[title], 14, col * 8, 8, 6)
+
+    configuration = copy.deepcopy(base_configuration)
+    configuration["description"] = "Talk to Your Things ana panosu"
+    configuration["widgets"] = picked
+    state = configuration["states"]["default"]
+    state["name"] = D1_DASHBOARD_TITLE
+    state["layouts"]["main"]["widgets"] = layout
+
+    dash = upsert_dashboard(tb, D1_DASHBOARD_TITLE, configuration)
+    tb.req("POST", "/api/tenant/dashboard/home/info",
+           {"dashboardId": {"entityType": "DASHBOARD", "id": dash["id"]["id"]}, "hideDashboardToolbar": False})
+    print("ana pano hazır:", "/dashboards/" + dash["id"]["id"], f"({len(picked)} widget)")
+    return dash["id"]["id"]
+
+
+def upsert_dashboard(tb, title, configuration):
+    dashes = tb.req("GET", "/api/tenant/dashboards?pageSize=100&page=0&textSearch=" + urllib.parse.quote(title))["data"]
+    old = next((d for d in dashes if d["title"] == title), None)
+    if old:
+        full = tb.req("GET", f"/api/dashboard/{old['id']['id']}")
+        full["configuration"] = configuration
+        return tb.req("POST", "/api/dashboard", full)
+    return tb.req("POST", "/api/dashboard", {"title": title, "configuration": configuration})
 
 
 def main():
@@ -161,13 +192,26 @@ def main():
          "controllerScript": sor_script, "defaultConfig": json.dumps(sor_default_cfg)},
     )
 
+    # 1c) özel widget: Ara (G2 AI arama)
+    with open(os.path.join(HERE, "widgets", "ara_widget.js"), encoding="utf-8") as fh:
+        ara_script = fh.read()
+    ara_full_fqn = upsert_widget_type(
+        tb,
+        ARA_WIDGET_FQN,
+        "Ara — AI arama",
+        "Doğal dil cümlesiyle cihaz ve varlık arar (salt okunur).",
+        ["ttyt", "ai", "ara"],
+        {"type": "static", "sizeX": 10, "sizeY": 6, "resources": [], "templateHtml": "", "templateCss": "",
+         "controllerScript": ara_script, "defaultConfig": json.dumps({**sor_default_cfg, "title": "Ara — AI arama"})},
+    )
+
     # paket (başarısız olursa pano yine de çalışır)
     try:
         bundles = tb.req("GET", "/api/widgetsBundles?pageSize=100&page=0&tenantOnly=true")["data"]
         bundle = next((b for b in bundles if b["title"] == BUNDLE_TITLE), None)
         if bundle is None:
             bundle = tb.req("POST", "/api/widgetsBundle", {"title": BUNDLE_TITLE, "description": "Talk to Your Things özel widget paketi"})
-        tb.req("POST", f"/api/widgetsBundle/{bundle['id']['id']}/widgetTypeFqns", [full_fqn, sor_full_fqn])
+        tb.req("POST", f"/api/widgetsBundle/{bundle['id']['id']}/widgetTypeFqns", [full_fqn, sor_full_fqn, ara_full_fqn])
         print("widget paketi hazır:", BUNDLE_TITLE)
     except RuntimeError as err:
         print("  (paket oluşturulamadı, pano etkilenmez):", str(err)[:200])
@@ -250,19 +294,11 @@ def main():
         "settings": {"stateControllerId": "entity", "showTitle": True, "showDashboardsSelect": True, "showEntitiesSelect": True,
                      "showDashboardTimewindow": True, "showDashboardExport": True, "toolbarAlwaysOpen": True},
     }
-    dashes = tb.req("GET", "/api/tenant/dashboards?pageSize=100&page=0&textSearch=" + urllib.parse.quote(DASHBOARD_TITLE))["data"]
-    old = next((d for d in dashes if d["title"] == DASHBOARD_TITLE), None)
-    body = {"title": DASHBOARD_TITLE, "configuration": configuration}
-    if old:
-        full = tb.req("GET", f"/api/dashboard/{old['id']['id']}")
-        full["configuration"] = configuration
-        dash = tb.req("POST", "/api/dashboard", full)
-    else:
-        dash = tb.req("POST", "/api/dashboard", body)
+    dash = upsert_dashboard(tb, DASHBOARD_TITLE, configuration)
     ids["dashboard_id"], ids["widget_fqn"], ids["sor_widget_fqn"] = dash["id"]["id"], full_fqn, sor_full_fqn
     with open(os.path.join(HERE, "data", "ids_campus.json"), "w", encoding="utf-8") as fh:
         json.dump(ids, fh, indent=2)
-    upgrade_d1_sor_slot(tb, sor_full_fqn)
+    setup_home_dashboard(tb, widgets, configuration, aliases, ara_full_fqn)
     print("pano hazır:", dash["id"]["id"], f"({len(widgets)} widget)")
     print("adres: /dashboards/" + dash["id"]["id"])
 

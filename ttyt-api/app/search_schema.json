@@ -1,0 +1,142 @@
+{
+  "$defs": {
+    "AlarmCondition": {
+      "additionalProperties": false,
+      "properties": {
+        "since_minutes": {
+          "default": 1440,
+          "maximum": 525600,
+          "minimum": 1,
+          "title": "Since Minutes",
+          "type": "integer"
+        },
+        "active_only": {
+          "default": false,
+          "title": "Active Only",
+          "type": "boolean"
+        }
+      },
+      "title": "AlarmCondition",
+      "type": "object"
+    },
+    "Condition": {
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "pattern": "^[A-Za-z0-9_.-]{1,64}$",
+          "title": "Key",
+          "type": "string"
+        },
+        "op": {
+          "enum": [
+            "gt",
+            "ge",
+            "lt",
+            "le",
+            "eq"
+          ],
+          "title": "Op",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Value"
+        }
+      },
+      "required": [
+        "key",
+        "op",
+        "value"
+      ],
+      "title": "Condition",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "entity_type": {
+      "default": "DEVICE",
+      "enum": [
+        "DEVICE",
+        "ASSET"
+      ],
+      "title": "Entity Type",
+      "type": "string"
+    },
+    "profile": {
+      "anyOf": [
+        {
+          "maxLength": 80,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Profile"
+    },
+    "name_contains": {
+      "anyOf": [
+        {
+          "maxLength": 80,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Name Contains"
+    },
+    "parent": {
+      "anyOf": [
+        {
+          "maxLength": 80,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Parent"
+    },
+    "telemetry": {
+      "items": {
+        "$ref": "#/$defs/Condition"
+      },
+      "maxItems": 4,
+      "title": "Telemetry",
+      "type": "array"
+    },
+    "attributes": {
+      "items": {
+        "$ref": "#/$defs/Condition"
+      },
+      "maxItems": 4,
+      "title": "Attributes",
+      "type": "array"
+    },
+    "alarm": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/AlarmCondition"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "title": "SearchFilter",
+  "type": "object"
+}

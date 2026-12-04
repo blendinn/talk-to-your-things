@@ -12,7 +12,9 @@ from pydantic import BaseModel, Field
 
 from . import ask as ask_service
 from . import llm
+from . import search as search_service
 from .tb_client import TbClient, TbError
+from .tools.common import ToolError
 
 router = APIRouter(prefix="/ai", tags=["ai"])
 
@@ -102,6 +104,36 @@ def ask(jwt: JwtDep, body: AskRequest) -> AskResponse:
         ],
         chart=outcome.chart,
     )
+
+
+class SearchRequest(BaseModel):
+    query: str = Field(min_length=1, max_length=500)
+
+
+class SearchHit(BaseModel):
+    entity_type: str
+    id: str
+    name: str
+    why: str
+    link: str
+
+
+@router.post("/search")
+def search(jwt: JwtDep, body: SearchRequest) -> list[SearchHit]:
+    """AI arama: cümleyi doğrulanmış süzgece çevirir ve kullanıcının yetkisiyle çalıştırır."""
+    with get_tb(jwt) as tb:
+        try:
+            tb.current_user()
+            return [SearchHit(**hit) for hit in search_service.search(tb, body.query)]
+        except TbError as exc:
+            if exc.status in (401, 403):
+                raise HTTPException(status_code=401, detail="JWT geçersiz ya da süresi dolmuş") from None
+            raise HTTPException(status_code=502, detail="Talk to Your Things veri servisine erişilemedi") from None
+        except (search_service.FilterError, ToolError) as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from None
+        except llm.LlmError as exc:
+            detail = ask_service._scrub_secret(f"Dil modeli yanıt veremedi: {exc}", jwt)
+            raise HTTPException(status_code=502, detail=detail) from None
 
 
 app = FastAPI(title="Talk to Your Things ttyt-api", docs_url=None, redoc_url=None, openapi_url=None)
