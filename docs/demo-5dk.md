@@ -1,12 +1,12 @@
 # 5 dakikalık demo betiği
 
-Cümleler 4 Aralık 2026'da yerel `qwen2.5:7b` (işlemci) ile canlı sistemde denendi. Yapay zekâ yanıtı 4–60 sn sürer.
+Cümleler 4 Aralık 2026'da yerel `qwen2.5:7b` (işlemci) ile canlı sistemde denendi. Model ısınmışken (5 Aralık ölçümü) "Ara" 4–7 sn, ret yanıtı 7 sn, araç çağıran "Sor" yaklaşık 28 sn sürer.
 
 ## Önce (demodan 10 dk önce)
 
 1. WSL'yi açık tut: `wsl -u root -e sleep infinity` (ayrı pencere). ThingsBoard'un açılması 1–2 dk sürer.
 2. `http://localhost/` adresine giriş yap. Ana pano "Kampüs Özeti" açılır.
-3. Modeli ısıt: "Sor" kutusuna bir soru yazıp yanıtı bekle (ilk istek yavaştır).
+3. Model `ttyt-api` açılışında kendiliğinden ısınır; servisler başladıktan sonra yaklaşık 2 dk bekle. Hazır olunca `wsl -u root -e ollama ps` çıktısında `Forever` görünür.
 
 ## Akış
 

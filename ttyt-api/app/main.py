@@ -5,6 +5,9 @@ Servis yalnızca 127.0.0.1:8000 adresini dinler (bkz. ops/ttyt-api.service).
 """
 from __future__ import annotations
 
+import threading
+import time
+from contextlib import asynccontextmanager
 from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, Depends, FastAPI, Header, HTTPException
@@ -15,6 +18,7 @@ from . import explain as explain_service
 from . import llm
 from . import search as search_service
 from .tb_client import TbClient, TbError
+from .timeparse import now_local
 from .tools.common import ToolError
 
 router = APIRouter(prefix="/ai", tags=["ai"])
@@ -149,6 +153,39 @@ def explain_alarm(data: dict[str, Any]) -> dict[str, Any]:
         raise HTTPException(status_code=502, detail="Dil modeli yanıt veremedi") from None
 
 
-app = FastAPI(title="Talk to Your Things ttyt-api", docs_url=None, redoc_url=None, openapi_url=None)
+def warm_up(attempts: int = 6, wait: float = 10.0) -> None:
+    """Yerel modeli yükler ve Sor/Ara sabit komutlarını önbelleğe okutur; ilk kullanıcı beklemesin."""
+    for _ in range(attempts):
+        try:
+            if llm.provider_name() != "ollama":
+                return  # bulut modeli: ısıtma gereksiz ve ücretli
+            llm.chat(
+                [{"role": "system", "content": ask_service.build_system_prompt("semantic", now_local())}, {"role": "user", "content": "Merhaba"}],
+                [t.schema() for t in ask_service.get_tools("semantic")],
+            )
+            search_service.build_filter("cihazlar")
+            return
+        except search_service.FilterError:
+            return  # süzgeç geçersiz olsa da komut okunmuştur
+        except llm.LlmError:
+            time.sleep(wait)  # açılışta Ollama henüz hazır olmayabilir
+
+
+def keep_warm() -> None:
+    day = None
+    while True:  # gün dönünce istem değişir; ilk kullanıcı beklemesin diye yeniden okutulur
+        if now_local().date() != day:
+            day = now_local().date()
+            warm_up()
+        time.sleep(60)
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    threading.Thread(target=keep_warm, daemon=True).start()
+    yield
+
+
+app = FastAPI(title="Talk to Your Things ttyt-api", docs_url=None, redoc_url=None, openapi_url=None, lifespan=lifespan)
 app.include_router(router)
 app.include_router(internal)

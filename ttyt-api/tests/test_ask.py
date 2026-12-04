@@ -273,7 +273,8 @@ def test_tarih_araligi_bitis_gun_sonu_dahil_ve_gecersiz_deger():
 
 def test_sistem_istemi_yerel_saati_ve_dunu_icerir():
     p = ask.build_system_prompt("semantic", NOW)
-    assert "2026-12-03T10:00:00+03:00" in p and "Dün: 2026-12-02" in p and "Perşembe" in p
+    assert "Bugün: 2026-12-03" in p and "Dün: 2026-12-02" in p and "Perşembe" in p
+    assert p == ask.build_system_prompt("semantic", NOW.replace(hour=23))  # gün boyu sabit: model önbelleği
     assert "SALT OKUNUR" in p and "_untrusted_telemetry_data" in p
 
 
@@ -725,3 +726,11 @@ def test_cince_karisan_yanit_yerine_arac_verisi_yazilir():
     assert "campus-b-201-env = 3" in out.answer and "产" not in out.answer
     out, _ = run(Script(bad), "En çok alarm hangi cihazda?")
     assert out.answer.startswith("Model Türkçe yanıt üretemedi")
+
+
+def test_acilis_isitmasi_sor_ve_ara_komutlarini_okutur(monkeypatch):
+    seen: list[str] = []
+    monkeypatch.setattr(llm, "chat", lambda m, tools=None, **_: seen.append(m[0]["content"]) or llm.LlmReply(content="{}"))
+    monkeypatch.setenv("LLM_PROVIDER", "ollama")
+    main.warm_up()
+    assert "SALT OKUNUR" in seen[0] and len(seen) == 2

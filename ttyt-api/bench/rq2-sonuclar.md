@@ -16,4 +16,4 @@ Koşu: 4 Aralık 2026, Ollama (WSL, yalnızca işlemci), dondurulmuş sahte kamp
 - Karşılaştırma sorularında kazanan bina adı yetmez, kazananın ortalaması da yanıtta olmalıdır. Bu kural koşudan sonra eklendi: ilk puanlama "veri yok" yanıtlarını doğru sayıyordu. `qwen2.5:3b` yanlış günü sorguladığı için 6 karşılaştırmadan kazananı doğru söylese de puan alamadı.
 - Ad soruları birebir cihaz adı arar; "B Blok-101" gibi yeniden yazımlar yanlış sayılır.
 - Sınırlar: her birleşim tek koşu, veri sahte ve küçük, bulut modeli karşılaştırması yapılmadı (API anahtarı yok). Süreler koşu sırasındaki makine yüküne bağlıdır.
-- Koşu, `app/ask.py` içindeki Çince karakter korumasından önce yapıldı.
+- Koşu, `app/ask.py` içindeki Çince karakter korumasından ve sistem isteminden saatin çıkarılmasından (tarih kaldı) önce yapıldı.

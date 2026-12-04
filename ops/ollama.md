@@ -51,11 +51,13 @@ Ollama `v0.40.19` resmi kurulum betiğiyle `/usr/local/bin/ollama` ve `/usr/loca
 Environment="OLLAMA_HOST=127.0.0.1:11434"
 Environment="OLLAMA_NO_CLOUD=true"
 Environment="OLLAMA_MAX_LOADED_MODELS=1"
+Environment="OLLAMA_KEEP_ALIVE=-1"
 ```
 
 - **`OLLAMA_HOST=127.0.0.1:11434`:** Kimlik doğrulaması olmayan Ollama sunucusunun `0.0.0.0` veya dış ağ arayüzlerini dinlemesini kesin olarak engeller.
 - **`OLLAMA_NO_CLOUD=true`:** Bulut yönlendirmesini kapatır; tüm çıkarım yerel makinede kalır.
 - **`OLLAMA_MAX_LOADED_MODELS=1`:** Bellekte aynı anda tek model tutarak ThingsBoard ve PostgreSQL ile bellek çekişmesini önler.
+- **`OLLAMA_KEEP_ALIVE=-1`:** Model 5 dakika sonra bellekten atılmaz. `ttyt-api` açılışta modeli ısıtır; Ollama tek başına yeniden başlatılırsa `ttyt-api` de yeniden başlatılmalıdır.
 
 ### Kurulumu Tekrar Çalıştırma / Doğrulama (WSL `root`)
 
