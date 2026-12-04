@@ -88,3 +88,19 @@ def test_send_telegram_posts_once(monkeypatch):
     assert len(sent) == 1
     assert sent[0].url.path == "/botSAHTE-TOKEN/sendMessage"
     assert json.loads(sent[0].content) == {"chat_id": "42", "text": "rapor"}
+
+
+def test_summary_with_unknown_number_is_dropped():
+    from app import llm
+
+    rep = summarize({"d": DeviceStats("A Blok", 4, 21.5, 20.0, 23.0)}, T0, T1)
+    plain = rep.text
+    reports.add_summary(rep, lambda m, t: llm.LlmReply(content="A Blok ortalaması 99,9 derece."))
+    assert rep.text == plain
+
+    def down(m, t):
+        raise llm.LlmError("kapalı")
+
+    assert reports.add_summary(rep, down).text == plain
+    reports.add_summary(rep, lambda m, t: llm.LlmReply(content="A Blok ortalaması 21,5 derece."))
+    assert rep.text.startswith("A Blok ortalaması 21,5 derece.\n\n") and rep.text.endswith(plain)
