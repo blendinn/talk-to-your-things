@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
@@ -30,6 +31,7 @@ ToolsetName = Literal["semantic", "thin"]
 
 MAX_ROUNDS = 6
 MAX_TOTAL_CALLS = 16
+_CJK = re.compile(r"[　-ヿ㐀-鿿＀-￯]+")  # qwen bazen Türkçeye Çince karıştırır
 
 _WEEKDAYS_TR = ("Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar")
 
@@ -280,6 +282,12 @@ def run_ask(
         # Tur sınırı dolduysa araçsız son özet iste
         summary_reply = call_llm(messages, None)
         final_text = summary_reply.content.strip()
+
+    # Modelden yeniden istemek uydurma yanıt üretti; bozuk metin yerine araç verisi olduğu gibi yazılır.
+    if _CJK.search(final_text):
+        items = (last_chart or {}).get("items") or []
+        data = ", ".join(f"{i['label']} = {i['value']}" for i in items[:5])
+        final_text = f"{last_chart['title']}: {data}" if data else "Model Türkçe yanıt üretemedi; soruyu yeniden sorun."
 
     if not final_text:
         final_text = "Sorgu tamamlandı ancak model metin yanıtı üretmedi; çağrılan araç sonuçlarını kontrol edin."

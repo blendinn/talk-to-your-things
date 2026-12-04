@@ -586,6 +586,8 @@ Yukarıdaki Bölüm 1–13, projenin ilk kurulum ve Faz 0–5 deneyleri sırası
 
 ## Talk to Your Things yol haritası: 4 Aralık 2026 durumu
 
-- **Bitti:** A (4.3 geçişi, yeniden ölçüm), B (adlandırma, lisans), C (arayüz yama seti, kullanılmayan aktarımlar kapalı), D1 ("Kampüs Özeti" ana pano), E1/E2 (haftalık rapor, gizli bilgiler), F (Ollama, `ttyt-api`), G1 ("Sor"), G2 ("Ara"), G4 (rapor AI özeti), `make verify`, ADR 0002-0004.
-- **Kalan:** D2 (kampüs bina/cihaz sayısı parametreleri), G3 (alarm açıklaması + Telegram), AI arama için bulanık eşleşme ve 15 soruluk ek test seti, RQ2 benchmark koşusu, demo betiği, giriş gerektiren sayfalarda metin taraması ve ekran görüntüleri, rapor zamanlayıcısının kurulumu (servis hesabı gerekiyor).
+- **Bitti:** A (4.3 geçişi, yeniden ölçüm), B (adlandırma, lisans), C (arayüz yama seti, kullanılmayan aktarımlar kapalı; giriş sonrası sayfalar `ui/check-ui.mjs` ile tarandı), D1 ("Kampüs Özeti" ana pano), D2 (`--buildings`, `--devices-per-building`; yalnızca kuru çalıştırma), E1/E2 (haftalık rapor, gizli bilgiler), F (Ollama, `ttyt-api`), G1 ("Sor"), G2 ("Ara"), G3 (`faz5/explain_chain.py`, sahte Telegram ile uçtan uca), G4 (rapor AI özeti), `make verify`, ADR 0002-0004, demo betiği (`docs/demo-5dk.md`).
+- **Ölçümler:** 15 arama cümlesinde `qwen2.5:7b` 10/15 birebir süzgeç, 12/15 doğru sonuç, ortanca 5,8 sn (`ttyt-api/bench/arama-sonuclari.json`). RQ2 (48 soru): `ttyt-api/bench/rq2-sonuclar.md`.
+- **Kalan:** AI aramada bulanık/gömme eşleşmesi; G3'ün alarma yorum yazması ve kampüsün K1 zincirine bağlanması; bulut modeli karşılaştırması; rapor zamanlayıcısının kurulumu (`/etc/ttyt-api.env` içine servis hesabını kullanıcı girmeli).
+- **Bilinen sorunlar:** "Akıllı Kampüs" panosunda bina/kampüs gücü 0 kW (güç hesaplanmış alanlarının son değeri 0.0). `qwen2.5:7b` bazen yanıta Çince karıştırıyor (yerine ham araç verisi yazılıyor) ve bina cihaz sayısını yanlış veriyor. Alarm açıklaması veride olmayan neden uydurabiliyor.
 - **Not:** `campus_parity.py` artık fark bulursa sıfırdan farklı kodla çıkar.

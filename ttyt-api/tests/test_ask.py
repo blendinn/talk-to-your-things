@@ -717,3 +717,11 @@ def test_tam_kampus_su_ve_guc_k1_anomalileri():
     assert cause["metric"] == "flow_lpm" and cause["peak_zscore"] == 8.8 and cause["value_at_peak"] == 61.0
     assert campus.mutating_requests() == []
 
+
+
+def test_cince_karisan_yanit_yerine_arac_verisi_yazilir():
+    bad = lambda m: llm.LlmReply(content="En çok产生 alarm A-101'de.")
+    out, _ = run(Script(call(("rank_alarms", {"period": "last_7d", "top_n": 1})), bad), "En çok alarm hangi cihazda?")
+    assert "campus-b-201-env = 3" in out.answer and "产" not in out.answer
+    out, _ = run(Script(bad), "En çok alarm hangi cihazda?")
+    assert out.answer.startswith("Model Türkçe yanıt üretemedi")
