@@ -9,6 +9,14 @@ Koşu: 4 Aralık 2026, Ollama (WSL, yalnızca işlemci), dondurulmuş sahte kamp
 | qwen2.5:7b | semantic | 44 | 48 | 22.8 | 1.0 |
 | qwen2.5:7b | thin | 4 | 48 | 17.6 | 1.8 |
 
+## Ekran kartında tekrar (7 Aralık 2026)
+
+Windows Ollama, RX 9060 XT, güncel istem. Yalnızca varsayılan birleşim tekrarlandı (`rq2-gpu-sonuclari.jsonl`).
+
+| Model | Araç seti | Doğru | Soru | Ortanca süre (sn) | Ortalama araç çağrısı |
+|---|---|---:|---:|---:|---:|
+| qwen2.5:7b | semantic | 43 | 48 | 3.0 | 1.0 |
+
 ## Okuma notları
 
 - İnce setin doğruları neredeyse yalnızca yazma isteklerini reddetmekten geliyor (3 soru). Modeller çoğunlukla geçerli cihaz kimliği bulamadı ya da bina varlığından telemetri istedi.

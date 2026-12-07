@@ -1,7 +1,7 @@
 [Unit]
 Description=Talk to Your Things - ttyt-api (yapay zeka ve rapor servisi)
-After=network-online.target thingsboard.service ollama.service
-Wants=ollama.service
+# Ollama Windows tarafında çalışır (ops/ollama.md); WSL mirrored ağ kipinde 127.0.0.1:11434 ona ulaşır.
+After=network-online.target thingsboard.service
 
 [Service]
 Type=simple

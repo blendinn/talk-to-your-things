@@ -11,5 +11,5 @@ Doğal dil sorgu ve arama, kampüs verisini dışarı çıkarmadan çalışmalı
 
 ## Sonuçlar
 - Kullanıcının göremediği varlık sonuçlarda çıkmaz.
-- Yanıt süresi donanıma bağlıdır; ölçülen aramalar 5-26 sn.
+- Yanıt süresi donanıma bağlıdır. İşlemcide ölçülen aramalar 5-26 sn idi. 7 Aralık 2026'dan beri Ollama Windows'ta ekran kartında çalışır (WSL mirrored ağ kipi, yalnızca `127.0.0.1`): arama 1-3 sn.
 - Bulut modeli yalnızca `LLM_PROVIDER` ile bilerek açılır.

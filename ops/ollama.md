@@ -4,6 +4,20 @@ Bu belge, **Talk to Your Things** platformunun yerel dil modeli sunucusu olan **
 
 ---
 
+## Güncel kurulum (7 Aralık 2026): Windows Ollama, ekran kartında
+
+Aşağıdaki 1–3. bölümler WSL içindeki işlemci kurulumunu anlatır ve **artık geçerli değildir**; geri dönüş için tutulur.
+
+- Model Windows'taki Ollama'da AMD Radeon RX 9060 XT üzerinde çalışır (`ollama ps`: `100% GPU`). Ollama yalnızca `127.0.0.1:11434` dinler.
+- `%USERPROFILE%\.wslconfig` içinde `networkingMode=mirrored`: WSL'deki `127.0.0.1` Windows'taki Ollama'ya ulaşır. Eski dosya: `.wslconfig.ttyt-yedek`. Değişiklikten sonra `wsl --shutdown` gerekir.
+- WSL'deki `ollama.service` kapatıldı (`systemctl disable ollama`); aynı portu kullanır.
+- Kullanıcı ortam değişkeni `OLLAMA_KEEP_ALIVE=30m`: model son istekten 30 dakika sonra ekran kartı belleğinden (4,6 GB) çıkar. Bu ayar makinedeki tüm Ollama modellerini etkiler.
+- Ollama Windows açılışında başlar (Başlangıç klasöründeki `Ollama.lnk`).
+- Mirrored kipte ThingsBoard'un 8080 ve 1883 portlarına yerel ağdan erişimi Hyper-V güvenlik duvarının varsayılanı (`DefaultInboundAction: Block`) engeller; bu varsayılanı değiştirmeyin.
+- Geri dönüş: `.wslconfig` yedeğini geri koyun, `wsl --shutdown`, ardından WSL'de `systemctl enable --now ollama`.
+
+---
+
 ## 1. Konum Kararı: Neden WSL2 İçi Kurulum?
 
 Makine donanımı Windows 11 üzerinde **32 GB RAM** (`34.187.644.928` bayt), **Intel Core i5-14400F** (16 mantıksal iş parçacığı, AVX2 + AVX-VNNI) ve **AMD Radeon RX 9060 XT** şeklindedir. WSL2 varsayılan **NAT** ağ kipinde çalıştığından iki seçenek değerlendirilmiştir:

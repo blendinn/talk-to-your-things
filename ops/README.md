@@ -51,7 +51,7 @@ bash ops/reset-sysadmin-password.sh [e-posta]
 
 ## Faz F — Yerel Yapay Zekâ Altyapısı, `ttyt-api` ve Ters Vekil (`nginx`)
 
-- **`ollama.md` (Görev F1):** WSL2 içindeki yerel Ollama (`127.0.0.1:11434`, `OLLAMA_NO_CLOUD=true`, `OLLAMA_MAX_LOADED_MODELS=1`) kurulumunu, `C:\Users\abdul\.wslconfig` (`memory=22GB`, `swap=8GB`) bellek planlamasını ve varsayılan `qwen2.5:7b` model seçimini belgeler.
+- **`ollama.md` (Görev F1):** Ollama (güncel: Windows + ekran kartı, bkz. dosyanın başı; eski: WSL2 içindeki yerel Ollama (`127.0.0.1:11434`, `OLLAMA_NO_CLOUD=true`, `OLLAMA_MAX_LOADED_MODELS=1`) kurulumunu, `C:\Users\abdul\.wslconfig` (`memory=22GB`, `swap=8GB`) bellek planlamasını ve varsayılan `qwen2.5:7b` model seçimini belgeler.
 - **`ttyt-api.service` & `ttyt-api.env.example` (Görev F2):** `ttyt-api` FastAPI servisini ayrıcalıksız `ttyt` kullanıcısıyla yalnızca `127.0.0.1:8000` adresinde çalıştırır (`LLM_PROVIDER=ollama` varsayılan). Python sanal ortamı `/opt/ttyt-api/venv` altındadır; gizli anahtarlar repoya girmeyen `/etc/ttyt-api.env` (`0640`, `root:ttyt`) dosyasından okunur.
 - **`nginx-ttyt.conf` (Görev F2):** Yalnızca yerel geri döngüde (`127.0.0.1:80` ve `127.0.0.1:8081`) dinleyen ters vekil yapılandırmasıdır:
   - `/` → `http://127.0.0.1:8080` (ThingsBoard CE 4.3.1.9, WebSocket `Upgrade` destekli)
@@ -63,7 +63,7 @@ bash ops/reset-sysadmin-password.sh [e-posta]
 cp ops/ttyt-api.service /etc/systemd/system/ttyt-api.service
 cp ops/nginx-ttyt.conf /etc/nginx/conf.d/ttyt.conf
 systemctl daemon-reload
-nginx -t && systemctl enable --now ollama ttyt-api nginx
+nginx -t && systemctl enable --now ttyt-api nginx   # Ollama Windows tarafında, bkz. ollama.md
 curl -sS http://127.0.0.1/ai/health
 ```
 
