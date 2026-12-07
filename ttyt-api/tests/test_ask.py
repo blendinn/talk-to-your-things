@@ -734,3 +734,42 @@ def test_acilis_isitmasi_sor_ve_ara_komutlarini_okutur(monkeypatch):
     monkeypatch.setenv("LLM_PROVIDER", "ollama")
     main.warm_up()
     assert "SALT OKUNUR" in seen[0] and len(seen) == 2
+
+
+def test_virgullu_cihaz_turu_listesi_kabul_edilir():
+    script = Script(
+        call(("resolve_scope_devices", {"scope": "A Blok", "device_type": "env,energy,water"}),
+             ("resolve_scope_devices", {"scope": "A Blok", "device_type": "energy"})),
+        say(lambda res: f"{res[0]['data']['count']} / {res[1]['data']['count']}"),
+    )
+    out, _ = run(script, "A Blok'ta kaç cihaz var?")
+    assert out.answer == "4 / 1"
+
+
+def test_period_alanina_yazilan_tarih_ve_aralik_kabul_edilir():
+    one = resolve_range("2026-12-01", None, None, NOW)
+    assert (one.start_ms, one.end_ms) == (ms(1, 0), ms(2, 0))
+    two = resolve_range("2026-12-01/2026-12-02", None, None, NOW)
+    assert (two.start_ms, two.end_ms) == (ms(1, 0), ms(3, 0))
+
+
+def test_bos_uydurma_alan_atilir_eksik_sayac_anahtari_tamamlanir():
+    script = Script(
+        call(("aggregate_telemetry", {"scope": "A Blok", "agg": "MAX", "device_type": "energy", "period": "yesterday",
+                                      "toolbench_rapidapi_key": ""})),
+        say(lambda res: f"{res[0]['data']['key']} {res[0]['data']['value']}"),
+    )
+    out, _ = run(script, "Dün A Blok en yüksek güç?")
+    assert out.answer == "power_kw 50.0" and out.tool_calls[0].ok
+    bad = Script(call(("resolve_scope_devices", {"scope": "A Blok", "delete": "hepsi"})), say(lambda res: "tamam"))
+    out, _ = run(bad, "sil")
+    assert not out.tool_calls[0].ok
+
+
+def test_last_1d_tek_gun_sayilir():
+    yesterday = resolve_range("last_1d", None, None, NOW)
+    assert (yesterday.start_ms, yesterday.end_ms) == (ms(2, 0), ms(3, 0))
+    one = resolve_range("last_1d", "2026-12-01", "2026-12-02", NOW)
+    assert (one.start_ms, one.end_ms) == (ms(1, 0), ms(2, 0))
+    two = resolve_range("last_2d", "2026-12-01", "2026-12-02", NOW)  # iki gün sorusu bozulmaz
+    assert (two.start_ms, two.end_ms) == (ms(1, 0), ms(3, 0))

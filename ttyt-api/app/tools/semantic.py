@@ -11,7 +11,7 @@ from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from typing import Any, Literal, TypeVar
 
-from pydantic import Field
+from pydantic import Field, model_validator
 
 from ..timeparse import TimeRange, iso_local
 from .common import (
@@ -66,7 +66,7 @@ def _safe_agg(ctx: ToolContext, dev: Ent, key: str, agg: str, rng: TimeRange) ->
 # ------------------------------------------------------------------ 1) resolve_scope_devices
 class ResolveArgs(ArgsBase):
     scope: str | None = Field(default=None, description="Bina ya da cihaz adı ('A Blok', 'Yurt'); boşsa tüm kampüs.")
-    device_type: str | None = Field(default=None, description="Tür süzgeci: 'env', 'energy', 'water'.")
+    device_type: str | None = Field(default=None, description="Yalnız kullanıcı tür söylediyse ver: 'env', 'energy', 'water'. 'Kaç cihaz var' sorusunda boş bırak.")
 
 
 def _resolve(ctx: ToolContext, a: ResolveArgs) -> ToolResult:
@@ -86,7 +86,7 @@ def _resolve(ctx: ToolContext, a: ResolveArgs) -> ToolResult:
 # ------------------------------------------------------------------ 2) rank_alarms
 class RankAlarmsArgs(TimeArgs):
     scope: str | None = Field(default=None, description="Bina ya da cihaz adı; boşsa tüm kampüs.")
-    status: Literal["any", "active", "cleared"] = "any"
+    status: Literal["any", "active", "cleared"] = Field(default="any", description="Yalnız kullanıcı aktif/kapanmış diye sorduysa değiştir.")
     severity: Literal["CRITICAL", "MAJOR", "MINOR", "WARNING", "INDETERMINATE"] | None = None
     group_by: Literal["device", "building", "type"] = "device"
     top_n: int = Field(default=5, ge=1, le=MAX_RANKING)
@@ -140,7 +140,17 @@ class AggregateArgs(TimeArgs):
     scope: str | None = Field(default=None, description="Bina ya da cihaz adı ('A Blok'); boşsa tüm kampüs.")
     key: KEYS
     agg: AGG_T
-    device_type: str | None = Field(default=None, description="'env', 'energy' ya da 'water'.")
+    device_type: str | None = Field(default=None, description="Yalnız kullanıcı tür söylediyse ver: 'env', 'energy' ya da 'water'.")
+
+    @model_validator(mode="before")
+    @classmethod
+    def _key_from_type(cls, data: Any) -> Any:
+        # shortcut: yalnız sayaçlarda tek anlamlı anahtar var; SUM için tahmin yapılmaz
+        if isinstance(data, dict) and not data.get("key") and data.get("agg") in ("AVG", "MAX", "MIN"):
+            key = {"energy": "power_kw", "water": "flow_lpm"}.get(str(data.get("device_type")))
+            if key:
+                return {**data, "key": key}
+        return data
 
 
 def _aggregate_devices(

@@ -23,6 +23,7 @@ MAX_SPAN = timedelta(days=366)
 _ALIASES = {
     "today": "today", "bugun": "today", "bugün": "today",
     "yesterday": "yesterday", "dun": "yesterday", "dün": "yesterday",
+    "last_1d": "yesterday",  # model "dün" / tek gün için bunu yazıyor; son 24 saat için last_24h var
     "last_24h": "last_24h", "son_24_saat": "last_24h", "son 24 saat": "last_24h", "son24saat": "last_24h",
     "last_7d": "last_7d", "son_7_gun": "last_7d", "son 7 gün": "last_7d", "son_7_gün": "last_7d", "son hafta": "last_7d",
     "last_30d": "last_30d", "son_30_gun": "last_30d", "son 30 gün": "last_30d", "son_30_gün": "last_30d",
@@ -100,6 +101,7 @@ def _period_range(name: str, now: datetime) -> tuple[datetime, datetime, str]:
 
 
 _DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+_PERIOD_DATES_RE = re.compile(r"^(\d{4}-\d{2}-\d{2})(?:\s*/\s*(\d{4}-\d{2}-\d{2}))?$")
 _REL_HOURS_RE = re.compile(r"^(?:last|son)[\s_]+(\d{1,4})[\s_]*(?:h|hr|hour|hours|sa|saat)$")
 _REL_DAYS_RE = re.compile(r"^(?:last|son)[\s_]+(\d{1,3})[\s_]*(?:d|day|days|g|gun|gün)$")
 _REL_HOURS_COMPACT_RE = re.compile(r"^(?:last|son)(\d{1,4})(?:h|sa|saat)$")
@@ -131,6 +133,14 @@ def resolve_range(
     - Gelecekteki bitiş şimdiye kırpılmaz (ThingsBoard kendisi sınırlar); ama başlangıç>=bitiş hatadır.
     """
     n = now_local(now)
+    if period and not (start or end):  # model tarihi period alanına da yazıyor: "2026-11-18" ya da "a/b"
+        dates = _PERIOD_DATES_RE.match(period.strip())
+        if dates:
+            start, end = dates.group(1), dates.group(2)
+    elif period == "last_1d" and start and end and _DATE_RE.match(start) and _DATE_RE.match(end):
+        # model tek günü [gün, ertesi gün] diye yolluyor; last_1d "tek gün" dediği için bitiş atılır
+        if _parse_point(end, end=False) - _parse_point(start, end=False) == timedelta(days=1):
+            end = None
     if start or end:
         if start:
             s = _parse_point(start, end=False)

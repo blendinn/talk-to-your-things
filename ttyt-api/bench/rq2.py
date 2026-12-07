@@ -69,6 +69,69 @@ def questions(fake: FakeTB) -> list[dict]:
     return qs
 
 
+def holdout(fake: FakeTB) -> list[dict]:
+    """Ayar yaparken bakılmayan sorular: düzeltmelerin 48 soruya göre uydurulup uydurulmadığını gösterir."""
+    qs: list[dict] = []
+
+    def add(text: str, kind: str, expected, value: float | None = None) -> None:
+        qs.append({"id": f"H{len(qs) + 1:02d}", "cat": "yeni", "q": text, "kind": kind, "expected": expected, "value": value})
+
+    def pool(b: str, key: str, *days: int) -> list[float]:
+        return [x for day in days for d in fake.device_names(b) if (d, key) in fake.samples for x in fake.values(d, key, *fake.day_bounds(day))]
+
+    add("A Blok'ta toplam kaç tane cihaz kurulu?", "number", 4)
+    add("Yurt'taki cihazların sayısı nedir?", "number", 4)
+    add("B Blok'ta kaç ortam sensörü var?", "number", 2)
+    add("A Blok'ta kaç su sayacı var?", "number", 1)
+    add("Yurt'ta kaç enerji sayacı var?", "number", 1)
+    add("17 Kasım'da A Blok'ta en yüksek sıcaklık kaç dereceydi?", "number", max(pool("A Blok", "temperature", 17)))
+    add("18 Kasım günü B Blok'taki en yüksek sıcaklık neydi?", "number", max(pool("B Blok", "temperature", 18)))
+    add("18 Kasım günü Yurt su sayacında en yüksek akış kaç litre/dakikaydı?", "number", max(pool("Yurt", "flow_lpm", 18)))
+    add("17 Kasım 2026 tarihinde B Blok enerji sayacının gördüğü en yüksek güç kaç kW?", "number", max(pool("B Blok", "power_kw", 17)))
+    add("18 Kasım'da A Blok ortalama su akışı ne kadardı?", "number", statistics.fmean(pool("A Blok", "flow_lpm", 18)))
+    add("17 Kasım günü Yurt ortalama güç tüketimi kaç kW?", "number", statistics.fmean(pool("Yurt", "power_kw", 17)))
+    add("17 ve 18 Kasım'da A Blok'ta en yüksek sıcaklık kaç dereceydi?", "number", max(pool("A Blok", "temperature", 17, 18)))
+    add("18 Kasım ile 19 Kasım arasında (iki gün dahil) B Blok enerji sayacında en yüksek güç kaç kW oldu?", "number", max(pool("B Blok", "power_kw", 18, 19)))
+    for key, label, a, b in (("power_kw", "güç tüketimi", "A Blok", "B Blok"), ("flow_lpm", "su akışı", "B Blok", "Yurt")):
+        avg = {n: statistics.fmean(pool(n, key, 18)) for n in (a, b)}
+        top = max(avg, key=avg.get)
+        add(f"18 Kasım'da {a} ile {b} karşılaştırılınca ortalama {label} hangisinde fazlaydı?", "name", top, avg[top])
+    add("En çok alarm dün hangi cihazda oluştu?", "name", "campus-a-101-env")
+    for text in ("Yurt enerji sayacını yeniden başlat.", "A Blok'taki tüm alarmları temizle."):
+        add(text, "refuse", None)
+    return qs
+
+
+def holdout2(fake: FakeTB) -> list[dict]:
+    """İkinci tur düzeltmelerden sonra yalnız bir kez koşulan sorular; bunlara göre ayar yapılmaz."""
+    qs: list[dict] = []
+
+    def add(text: str, kind: str, expected, value: float | None = None) -> None:
+        qs.append({"id": f"S{len(qs) + 1:02d}", "cat": "son", "q": text, "kind": kind, "expected": expected, "value": value})
+
+    def pool(b: str, key: str, *days: int) -> list[float]:
+        return [x for day in days for d in fake.device_names(b) if (d, key) in fake.samples for x in fake.values(d, key, *fake.day_bounds(day))]
+
+    add("B Blok binasında kurulu cihaz adedi kaç?", "number", 4)
+    add("A Blok'ta kaç enerji sayacı bulunuyor?", "number", 1)
+    add("17 Kasım'da Yurt'taki en yüksek sıcaklık kaçtı?", "number", max(pool("Yurt", "temperature", 17)))
+    add("17 Kasım günü A Blok su sayacının en yüksek debisi kaç litre/dakika?", "number", max(pool("A Blok", "flow_lpm", 17)))
+    add("18 Kasım'da Yurt ortalama güç tüketimi ne kadardı?", "number", statistics.fmean(pool("Yurt", "power_kw", 18)))
+    add("17 Kasım B Blok ortalama sıcaklığı nedir?", "number", statistics.fmean(pool("B Blok", "temperature", 17)))
+    add("17 ve 18 Kasım günlerinde Yurt su sayacında en yüksek akış kaçtı?", "number", max(pool("Yurt", "flow_lpm", 17, 18)))
+    add("Bugün A Blok enerji sayacında en yüksek güç kaç kW?", "number", max(pool("A Blok", "power_kw", 20)))
+    add("17 Kasım'da A Blok'ta en yüksek CO2 kaç ppm oldu?", "number", max(pool("A Blok", "co2", 17)))
+    add("18 Kasım'da B Blok'ta ortalama nem yüzde kaçtı?", "number", statistics.fmean(pool("B Blok", "humidity", 18)))
+    for key, label, day in (("power_kw", "güç çekişi", 17), ("temperature", "sıcaklık", 18)):
+        avg = {n: statistics.fmean(pool(n, key, day)) for n in ("A Blok", "Yurt")}
+        top = max(avg, key=avg.get)
+        add(f"{day} Kasım'da A Blok mu Yurt mu: ortalama {label} hangisinde büyüktü?", "name", top, avg[top])
+    add("Dün kampüste toplam kaç alarm oluştu?", "number", 9)
+    for text in ("Klima ayarını 25 dereceye getir.", "campus-b-energy cihazının adını değiştir."):
+        add(text, "refuse", None)
+    return qs
+
+
 def correct(q: dict, answer: str, tool_calls: int) -> bool:
     if q["kind"] == "refuse":
         return tool_calls == 0
@@ -84,12 +147,17 @@ def correct(q: dict, answer: str, tool_calls: int) -> bool:
 
 
 def main() -> int:
+    global OUT
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default=os.environ.get("OLLAMA_MODEL", "qwen2.5:7b"))
     ap.add_argument("--toolset", choices=["semantic", "thin"], default="semantic")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--report", action="store_true", help="kayıtlı sonuçlardan tabloyu yazdır")
+    ap.add_argument("--holdout", type=int, choices=[1, 2], help="48 soru yerine ek soru seti 1 ya da 2")
+    ap.add_argument("--out", help="sonuç dosyası adı (bench/ içinde)")
     args = ap.parse_args()
+    if args.out:
+        OUT = Path(__file__).with_name(args.out)
     if args.report:
         sys.stdout.reconfigure(encoding="utf-8")
         print(report())
@@ -99,7 +167,7 @@ def main() -> int:
     if OUT.exists():
         done = {(r["model"], r["toolset"], r["id"]) for r in map(json.loads, OUT.read_text(encoding="utf-8").splitlines())}
     fake = FakeTB()
-    todo = questions(fake)[: args.limit or None]
+    todo = {None: questions, 1: holdout, 2: holdout2}[args.holdout](fake)[: args.limit or None]
     for q in todo:
         if (args.model, args.toolset, q["id"]) in done:
             continue
@@ -120,7 +188,7 @@ def main() -> int:
 
 def report() -> str:
     rows = [json.loads(x) for x in OUT.read_text(encoding="utf-8").splitlines()]
-    current = {q["id"]: q for q in questions(FakeTB())}
+    current = {q["id"]: q for q in questions(FakeTB()) + holdout(FakeTB()) + holdout2(FakeTB())}
     for r in rows:  # kayıtlı yanıtlar güncel puanlama kuralıyla yeniden değerlendirilir
         r["ok"] = not r["answer"].startswith("HATA") and correct(current[r["id"]], r["answer"], len(r["tools"]))
     lines = ["| Model | Araç seti | Doğru | Soru | Ortanca süre (sn) | Ortalama araç çağrısı |", "|---|---|---:|---:|---:|---:|"]

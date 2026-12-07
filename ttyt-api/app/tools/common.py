@@ -14,7 +14,7 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from ..tb_client import TbClient, TbError
 from ..timeparse import TimeRange, now_local, resolve_range
@@ -212,8 +212,8 @@ class ToolContext:
                     )
                 label, kind, devs = clean(scope or "", 60), "device", sorted(part, key=lambda d: d.name)
         if device_type:
-            dt = normalize(device_type)
-            devs = [d for d in devs if dt in normalize(d.profile) or dt in normalize(d.name)]
+            wanted = [normalize(t) for t in device_type.split(",") if t.strip()]  # model "env,energy" de gönderiyor
+            devs = [d for d in devs if any(t in normalize(d.profile) or t in normalize(d.name) for t in wanted)]
         if not devs:
             raise ToolError(f"kapsamda ({label}) cihaz yok")
         if len(devs) > MAX_DEVICES:
@@ -330,13 +330,21 @@ class ToolContext:
 class ArgsBase(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
+    @model_validator(mode="before")
+    @classmethod
+    def _drop_empty_unknown(cls, data: Any) -> Any:
+        """Model bazen boş uydurma alan ekliyor; boş olanlar atılır, dolu bilinmeyen alan yine reddedilir."""
+        if isinstance(data, dict):
+            return {k: v for k, v in data.items() if k in cls.model_fields or v not in ("", None)}
+        return data
+
 
 class TimeArgs(ArgsBase):
     period: str | None = Field(
         default=None,
         description="Aralık: yesterday, today, last_1h, last_24h, last_7d, last_30d, this_week, last_week, this_month, last_month.",
     )
-    start: str | None = Field(default=None, description="Başlangıç YYYY-MM-DD (İstanbul).")
+    start: str | None = Field(default=None, description="Başlangıç YYYY-MM-DD (İstanbul). Tek gün sorulursa yalnız start ver, end verme.")
     end: str | None = Field(default=None, description="Bitiş YYYY-MM-DD (dahil).")
 
 

@@ -592,3 +592,4 @@ Yukarıdaki Bölüm 1–13, projenin ilk kurulum ve Faz 0–5 deneyleri sırası
 - **Bilinen sorunlar:** "Akıllı Kampüs" panosunda bina/kampüs gücü 0 kW (güç hesaplanmış alanlarının son değeri 0.0). `qwen2.5:7b` bazen yanıta Çince karıştırıyor (yerine ham araç verisi yazılıyor) ve bina cihaz sayısını yanlış veriyor. Alarm açıklaması veride olmayan neden uydurabiliyor.
 - **Not:** `campus_parity.py` artık fark bulursa sıfırdan farklı kodla çıkar.
 - **7 Aralık 2026:** Ollama Windows'ta ekran kartında (`ops/ollama.md`). "Sor" ~4 sn, "Ara" 1-3 sn; RQ2 varsayılan birleşim 43/48, ortanca 3,0 sn.
+- **7 Aralık 2026 (argüman düzeltmeleri):** modelin yanlış doldurduğu araç argümanları tolere ediliyor. 48 soru 43→46, görülmemiş 15 soru 13→15 (`ttyt-api/bench/rq2-sonuclar.md`). 67 test geçti.
