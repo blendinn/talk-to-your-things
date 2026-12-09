@@ -3,17 +3,27 @@
 Model yalnızca kısıtlı bir süzgeç üretir (ham ThingsBoard sorgusu yazmaz). Süzgeç `search_schema.json`
 ile aynı Pydantic modelinden doğrulanır; geçersizse ThingsBoard'a hiçbir sorgu gönderilmez.
 Süzgeç, kullanıcının JWT'siyle salt okunur çalıştırılır; görünmeyen varlıklar sonuçta çıkmaz.
+
+Bulanık eşleşme (isteğe bağlı, `TTYT_SEARCH_FUZZY=1`): `parent` ya da `name_contains` hiçbir varlığa uymazsa
+(yazım hatası, eş anlamlı), en yakın ada eşlenir. Benzerlik = max(gömme kosinüsü, karakter benzerliği); gömme
+Ollama modeliyle (`TTYT_EMBED_MODEL`, varsayılan bge-m3). Bina eşleşmesi tek ve açık olmalı: en iyi aday ikinciden
+en az FUZZY_MARGIN önde değilse ("C Blok" -> A/B Blok gibi) eşleşme yapılmaz. Gömme işlemcide çalışır (`num_gpu: 0`): sohbet modeliyle ekran kartı belleği için yarışmaz.
+Vektörler süreç belleğinde ad başına önbelleklenir.
 """
 from __future__ import annotations
 
+import difflib
 import json
+import math
 import operator
+import os
 import re
 from collections.abc import Callable
 from datetime import timedelta
 from pathlib import Path
 from typing import Any, Literal
 
+import httpx
 from pydantic import BaseModel, ConfigDict, Field
 
 from . import llm
@@ -25,6 +35,9 @@ SCHEMA_PATH = Path(__file__).with_name("search_schema.json")
 MAX_RESULTS = 50
 _OPS = {"gt": operator.gt, "ge": operator.ge, "lt": operator.lt, "le": operator.le, "eq": operator.eq}
 _KEY = r"^[A-Za-z0-9_.-]{1,64}$"
+FUZZY_MIN_SIM = 0.6
+FUZZY_MARGIN = 0.1
+_EMBED_CACHE: dict[str, list[float]] = {}
 
 
 class Condition(BaseModel):
@@ -86,6 +99,50 @@ def build_filter(query: str, chat_fn: Callable[..., llm.LlmReply] | None = None)
         raise FilterError("Model geçerli bir arama süzgeci üretemedi; sorguyu daha açık yazın.") from None
 
 
+# ------------------------------------------------------------------ bulanık eşleşme (bayrakla)
+def fuzzy_enabled() -> bool:
+    return os.environ.get("TTYT_SEARCH_FUZZY", "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def embed(texts: list[str]) -> list[list[float]]:
+    """Ollama `/api/embed` (işlemcide). Hata: llm.LlmError."""
+    base = os.environ.get("OLLAMA_BASE_URL", llm.DEFAULT_OLLAMA_URL).rstrip("/").removesuffix("/v1")
+    body = {"model": os.environ.get("TTYT_EMBED_MODEL", "bge-m3"), "input": texts, "options": {"num_gpu": 0}}
+    try:
+        resp = httpx.post(f"{base}/api/embed", json=body, timeout=60)
+        resp.raise_for_status()
+        return resp.json()["embeddings"]
+    except (httpx.HTTPError, KeyError, ValueError) as exc:
+        raise llm.LlmError(f"gömme modeli yanıt vermedi: {type(exc).__name__}") from None
+
+
+def _cos(a: list[float], b: list[float]) -> float:
+    na, nb = math.sqrt(sum(x * x for x in a)), math.sqrt(sum(x * x for x in b))
+    return sum(x * y for x, y in zip(a, b)) / (na * nb) if na and nb else 0.0
+
+
+def nearest(want: str, candidates: list[Ent]) -> list[tuple[Ent, float]]:
+    """Benzerliği FUZZY_MIN_SIM üstünde ve en iyiden en çok FUZZY_MARGIN geride olan adaylar, en iyi önce.
+    Gömme modeli yanıt vermezse yalnızca karakter benzerliği kullanılır."""
+    names = sorted({c.name for c in candidates if c.name not in _EMBED_CACHE})
+    try:
+        if names:
+            _EMBED_CACHE.update(zip(names, embed(names)))
+        q: list[float] | None = embed([want])[0]
+    except llm.LlmError:
+        q = None
+    w = normalize(want)
+
+    def score(c: Ent) -> float:
+        char = difflib.SequenceMatcher(None, w, normalize(c.name)).ratio()
+        return max(char, _cos(q, _EMBED_CACHE[c.name])) if q is not None and c.name in _EMBED_CACHE else char
+
+    scored = sorted(((c, score(c)) for c in candidates), key=lambda x: -x[1])
+    if not scored or scored[0][1] < FUZZY_MIN_SIM:
+        return []
+    return [(c, s) for c, s in scored if s >= max(FUZZY_MIN_SIM, scored[0][1] - FUZZY_MARGIN)]
+
+
 def _match(cond: Condition, actual: Any) -> bool:
     if actual is None:
         return False
@@ -128,8 +185,14 @@ def _check(ctx: ToolContext, ent: Ent, flt: SearchFilter) -> list[str] | None:
 
 
 def run_filter(ctx: ToolContext, flt: SearchFilter) -> list[dict[str, str]]:
+    fuzzy_why: list[str] = []
     if flt.parent:
         asset = ctx._match_one(normalize(flt.parent), ctx.assets())
+        if asset is None and fuzzy_enabled():
+            near = nearest(flt.parent, ctx.assets())
+            if len(near) == 1:
+                asset = near[0][0]
+                fuzzy_why.append(f"bulanık eşleşme: {clean(flt.parent, 40)} ≈ {clean(asset.name, 40)}")
         if asset is None:
             return []
         if flt.entity_type == "DEVICE":
@@ -141,14 +204,19 @@ def run_filter(ctx: ToolContext, flt: SearchFilter) -> list[dict[str, str]]:
     if flt.profile:
         candidates = [e for e in candidates if normalize(flt.profile) in normalize(e.profile)]
     if flt.name_contains:
-        candidates = [e for e in candidates if normalize(flt.name_contains) in normalize(e.name)]
+        exact = [e for e in candidates if normalize(flt.name_contains) in normalize(e.name)]
+        if not exact and candidates and fuzzy_enabled():
+            exact = [e for e, _ in nearest(flt.name_contains, candidates)[:5]]
+            if exact:
+                fuzzy_why.append(f"bulanık eşleşme: {clean(flt.name_contains, 40)}")
+        candidates = exact
     # shortcut: koşullar varlık başına ayrı istekle denetlenir; 500 varlığı aşarsa entitiesQuery keyFilters'a geç.
     needs_reads = flt.telemetry or flt.attributes or flt.alarm
     if needs_reads and len(candidates) > MAX_DEVICES:
         raise ToolError(f"arama çok geniş ({len(candidates)} varlık); bina ya da profil belirtin")
 
     buildings = ctx.building_of()
-    base_why = ", ".join(filter(None, [clean(flt.profile or "", 40), clean(flt.parent or "", 40)]))
+    base_why = ", ".join(filter(None, [clean(flt.profile or "", 40), clean(flt.parent or "", 40), *fuzzy_why]))
     results: list[dict[str, str]] = []
     for ent in candidates:
         try:

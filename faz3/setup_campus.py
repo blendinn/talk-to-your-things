@@ -3,12 +3,15 @@
 Kurulanlar:
   * Varlık profilleri (Campus, Building), varlıklar (Kampüs, A Blok, B Blok, Yurt) ve "Contains" ilişkileri
   * Kural zinciri "Campus K1 chain": ham veri kaydı + üç anomaly detection düğümü (temperature, power_kw, flow_lpm)
+    + G3 dalı: "Alarm Created" -> K1 alarmı mı? -> REST "ai explain" (ttyt-api /internal/explain; açıklama alarma yorum
+    olarak yazılır) -> --telegram-chat verilirse AI açıklamalı ya da (AI yoksa) açıklamasız Telegram uyarısı
   * Cihaz profilleri (campus-env-sensor, campus-energy-meter, campus-water-meter; varsayılan kural zinciri = Campus K1 chain)
   * 12 cihaz (+ bina ilişkileri), erişim anahtarları faz3/data/device_tokens.local.json içine
   * Calculated field'lar: K1 anomalisi ve yüksek CO2 için ALARM CF'leri; bina ve kampüs toplamları için aggregation CF'leri
 
 Önkoşul: güncel anomaly-node.jar kurulu ve ThingsBoard yeniden başlatılmış (faz2/anomaly-node/deploy-k1.sh).
 Kullanım (WSL):  bash ../faz1/wsl-run.sh setup_campus.py
+                 bash ../faz1/wsl-run.sh setup_campus.py --chain-only [--telegram-chat CHAT_ID]   # yalnızca zinciri güncelle
 """
 import argparse
 import copy
@@ -21,11 +24,18 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 FAZ1 = os.path.abspath(os.path.join(HERE, "..", "faz1"))
 sys.path.insert(0, FAZ1)
 sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.abspath(os.path.join(HERE, "..", "faz5")))
 from tb_client import TB, load_env  # noqa: E402
 import campus_common as cc  # noqa: E402
+from telegram_e2e import default_config  # noqa: E402
 
 CHAIN_NAME = "Campus K1 chain"
 NODE_CLASS = "com.ttyt.rule.analytics.AnomalyDetectionNode"
+EXPLAIN_URL = "http://127.0.0.1:8000/internal/explain"
+REST_CLASS = "org.thingsboard.rule.engine.rest.TbRestApiCallNode"
+FILTER_CLASS = "org.thingsboard.rule.engine.filter.TbJsFilterNode"
+TELEGRAM_CLASS = "com.ttyt.rule.notification.TelegramNode"
+ALERT = "⚠️ $[originatorName]: $[type] ($[severity])"
 DEBUG = {"failuresEnabled": True, "allEnabled": False, "allEnabledUntil": 0}
 
 
@@ -65,7 +75,8 @@ def aggregation_cf(entity, name, in_key, out_key):
             "configurationVersion": 0,
             "configuration": {"type": "RELATED_ENTITIES_AGGREGATION",
                               "relation": {"direction": "FROM", "relationType": "Contains"},
-                              "arguments": {in_key: {"refEntityKey": {"key": in_key, "type": "TS_LATEST"}, "defaultValue": "0"}},
+                              # defaultValue yok: varsayılan, CF açılışında "şimdi" zamanlı sahte 0 toplam yazıyordu (pano 0 kW)
+                              "arguments": {in_key: {"refEntityKey": {"key": in_key, "type": "TS_LATEST"}}},
                               "deduplicationIntervalInSec": 10,
                               "metrics": {out_key: {"function": "SUM", "input": {"type": "key", "key": in_key}}},
                               "output": {"type": "TIME_SERIES",
@@ -114,21 +125,8 @@ def relate(tb, from_type, from_id, to_type, to_id):
                                      "type": "Contains", "typeGroup": "COMMON"})
 
 
-def main():
-    ap = argparse.ArgumentParser(description="Akıllı Kampüs kurulumu")
-    ap.add_argument("--buildings", type=int, default=3)
-    ap.add_argument("--devices-per-building", type=int, default=4)
-    args = ap.parse_args()
-    cc.configure(args.buildings, args.devices_per_building)
-    env = load_env(os.path.join(FAZ1, "config.local.env"))
-    tb = TB(env["TB_URL"], env["TB_USERNAME"], env["TB_PASSWORD"])
-    os.makedirs(os.path.join(HERE, "data"), exist_ok=True)
-    ids = {}
-
-    if NODE_CLASS not in [c["clazz"] for c in tb.req("GET", "/api/components?componentTypes=TRANSFORMATION")]:
-        raise SystemExit("anomaly detection düğümü kayıtlı değil (deploy-k1.sh)")
-
-    # 1) kural zinciri
+def apply_chain(tb, telegram_chat=None, api_base="https://api.telegram.org", token=""):
+    """Kural zincirini kurar ya da günceller; zincir kimliğini döner."""
     chains = tb.req("GET", "/api/ruleChains?pageSize=100&page=0&type=CORE")["data"]
     chain = next((c for c in chains if c["name"] == CHAIN_NAME), None)
     if chain is None:
@@ -149,10 +147,54 @@ def main():
         y += 130
     assert len(nodes) == save_k1_index
     nodes.append(node("org.thingsboard.rule.engine.telemetry.TbMsgTimeseriesNode", "Save K1 outputs", save_cfg, 960, 330, 1))
+
+    # G3: K1 alarmı oluşunca (ALARM CF -> "Alarm Created", veri = alarm JSON) yerel AI açıklaması
+    flt, flt_ver = default_config(tb, FILTER_CLASS)
+    flt = {**flt, "scriptLang": "TBEL", "tbelScript": "return msg.type != null && msg.type.contains('(K1)');"}
+    rest, rest_ver = default_config(tb, REST_CLASS)
+    rest = copy.deepcopy(rest)
+    rest.update({"restEndpointUrlPattern": EXPLAIN_URL, "requestMethod": "POST", "readTimeoutMs": 90000,
+                 "headers": {"Content-Type": "application/json"}})
+    k1_filter = len(nodes)
+    nodes.append(node(FILTER_CLASS, "K1 alarm?", flt, 620, 620, flt_ver))
+    nodes.append(node(REST_CLASS, "ai explain", rest, 960, 620, rest_ver))
+    connections += [{"fromIndex": 0, "toIndex": k1_filter, "type": "Alarm Created"},
+                    {"fromIndex": k1_filter, "toIndex": k1_filter + 1, "type": "True"}]
+    if telegram_chat:
+        tg, tg_ver = default_config(tb, TELEGRAM_CLASS)
+        base = {**tg, "botToken": token, "chatId": telegram_chat, "apiBaseUrl": api_base,
+                "timeoutMs": 5000, "maxMessagesPerMinute": 10}  # boş anahtar: TTYT_TELEGRAM_BOT_TOKEN (ThingsBoard ortamı)
+        nodes.append(node(TELEGRAM_CLASS, "alarm explained", {**base, "messageTemplate": ALERT + "\nAI açıklaması: $[aciklama]"}, 1300, 570, tg_ver))
+        nodes.append(node(TELEGRAM_CLASS, "alarm plain", {**base, "messageTemplate": ALERT}, 1300, 690, tg_ver))
+        connections += [{"fromIndex": k1_filter + 1, "toIndex": k1_filter + 2, "type": "Success"},
+                        {"fromIndex": k1_filter + 1, "toIndex": k1_filter + 3, "type": "Failure"}]
     tb.req("POST", "/api/ruleChain/metadata", {"ruleChainId": {"entityType": "RULE_CHAIN", "id": chain_id},
                                               "firstNodeIndex": 0, "nodes": nodes, "connections": connections, "ruleChainConnections": []})
-    ids["chain_id"] = chain_id
     print("kural zinciri hazır:", chain_id, f"({len(nodes)} düğüm)")
+    return chain_id
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Akıllı Kampüs kurulumu")
+    ap.add_argument("--buildings", type=int, default=3)
+    ap.add_argument("--devices-per-building", type=int, default=4)
+    ap.add_argument("--chain-only", action="store_true", help="yalnızca kural zincirini güncelle")
+    ap.add_argument("--telegram-chat", metavar="CHAT_ID", help="K1 alarmlarını bu Telegram sohbetine gönder")
+    args = ap.parse_args()
+    cc.configure(args.buildings, args.devices_per_building)
+    env = load_env(os.path.join(FAZ1, "config.local.env"))
+    tb = TB(env["TB_URL"], env["TB_USERNAME"], env["TB_PASSWORD"])
+    os.makedirs(os.path.join(HERE, "data"), exist_ok=True)
+    ids = {}
+
+    if NODE_CLASS not in [c["clazz"] for c in tb.req("GET", "/api/components?componentTypes=TRANSFORMATION")]:
+        raise SystemExit("anomaly detection düğümü kayıtlı değil (deploy-k1.sh)")
+
+    # 1) kural zinciri
+    chain_id = apply_chain(tb, args.telegram_chat)
+    ids["chain_id"] = chain_id
+    if args.chain_only:
+        return
 
     # 2) profiller
     rc_ref = {"entityType": "RULE_CHAIN", "id": chain_id}

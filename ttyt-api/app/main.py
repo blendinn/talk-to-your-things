@@ -146,8 +146,10 @@ internal = APIRouter(prefix="/internal", tags=["internal"])  # nginx bu yolu ile
 
 @internal.post("/explain")
 def explain_alarm(data: dict[str, Any]) -> dict[str, Any]:
-    """G3: kural zincirinden gelen uyarıya kısa açıklama ekler (veri okumaz)."""
+    """G3: kural zincirinden gelen uyarıya ya da alarma kısa açıklama ekler."""
     try:
+        if explain_service.is_alarm(data):
+            return explain_service.explain_alarm(data)
         return {**data, "aciklama": explain_service.explain(data)}
     except llm.LlmError:
         raise HTTPException(status_code=502, detail="Dil modeli yanıt veremedi") from None

@@ -121,8 +121,6 @@ if [ -z "$LOMBOK_JAR" ]; then
   exit 1
 fi
 
-mapfile -t JACKSON_JARS < <(printf '%s\n' "${SORTED_DEP_JARS[@]}" | grep -E '/jackson-(databind|core|annotations)-[^/]+\.jar$' || true)
-JACKSON_CP=$(IFS=:; echo "${JACKSON_JARS[*]}")
 
 echo "Çıkarılan bağımlılık jar sayısı: $EXTRACTED_COUNT"
 echo "Lombok: $(basename "$LOMBOK_JAR")"
@@ -316,8 +314,8 @@ PY
   SUMMARY_LINES+=("$(pad_row "$node_name" "$found" "$passed" "$effective_failed" "$skipped" "$status_text" "$rel_jar")")
 }
 
-build_and_test_node "anomaly-node"  "faz2/anomaly-node"  ""            "2/4"
-build_and_test_node "telegram-node" "faz5/telegram-node" "$JACKSON_CP" "3/4"
+build_and_test_node "anomaly-node"  "faz2/anomaly-node"  "$DEPS_CP"    "2/4"
+build_and_test_node "telegram-node" "faz5/telegram-node" "$DEPS_CP"    "3/4"
 
 log_step "4/4 Genel Derleme ve Birim Test Özeti"
 pad_row "Düğüm" "Toplam" "Geçti" "Kaldı" "Atlandı" "Durum" "Üretilen JAR (deploy edilmedi)"

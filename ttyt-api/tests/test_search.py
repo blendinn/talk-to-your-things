@@ -56,3 +56,54 @@ def test_unknown_field_returns_422_without_query(monkeypatch):
 
 def test_search_requires_jwt():
     assert TestClient(main.app).post("/ai/search", json={"query": QUERY}).status_code == 401
+
+
+# ------------------------------------------------------------------ bulanık eşleşme (TTYT_SEARCH_FUZZY)
+def _fake_embed(alias: dict[str, str]):
+    slots: list[str] = []  # her farklı metne kendi ekseni: yalnızca alias ile eşlenenler benzer olur
+
+    def embed(texts):
+        out = []
+        for t in texts:
+            t = alias.get(t, t)
+            if t not in slots:
+                slots.append(t)
+            out.append([1.0 if i == slots.index(t) else 0.0 for i in range(64)])
+        return out
+    return embed
+
+
+def test_fuzzy_parent_only_with_flag(monkeypatch):
+    from app.tools.common import ToolContext
+
+    fake = FakeTB()
+    monkeypatch.setattr(search, "_EMBED_CACHE", {})
+    monkeypatch.setattr(search, "embed", _fake_embed({"Yrut": "Yurt"}))
+    flt = search.SearchFilter(parent="Yrut", profile=ENV_PROFILE)
+    monkeypatch.delenv("TTYT_SEARCH_FUZZY", raising=False)
+    assert search.run_filter(ToolContext(fake.tb_client(), now=NOW), flt) == []
+
+    monkeypatch.setenv("TTYT_SEARCH_FUZZY", "1")
+    hits = search.run_filter(ToolContext(fake.tb_client(), now=NOW), flt)
+    assert hits and all(h["name"].startswith("campus-yurt") for h in hits)
+    assert "bulanık eşleşme: Yrut ≈ Yurt" in hits[0]["why"]
+    assert fake.mutating_requests() == []
+
+
+def test_fuzzy_without_close_match_or_model_returns_nothing(monkeypatch):
+    from app.tools.common import ToolContext
+
+    monkeypatch.setenv("TTYT_SEARCH_FUZZY", "1")
+    monkeypatch.setattr(search, "_EMBED_CACHE", {})
+    monkeypatch.setattr(search, "embed", _fake_embed({}))  # "Kütüphane" hiçbir binaya benzemez
+    flt = search.SearchFilter(parent="Kütüphane")
+    assert search.run_filter(ToolContext(FakeTB().tb_client(), now=NOW), flt) == []
+
+    def down(texts):
+        raise llm.LlmError("kapalı")
+
+    # gömme modeli kapalıyken yazım hatası karakter benzerliğiyle yine bulunur; tek harfle ayrılan bina belirsizdir
+    monkeypatch.setattr(search, "embed", down)
+    ctx = ToolContext(FakeTB().tb_client(), now=NOW)
+    assert search.run_filter(ctx, search.SearchFilter(parent="Yrut", profile=ENV_PROFILE))
+    assert search.run_filter(ctx, search.SearchFilter(parent="C Blok")) == []
