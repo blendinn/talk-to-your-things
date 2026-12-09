@@ -1,16 +1,18 @@
-# Talk to Your Things: ThingsBoard CE Üzerinde Anomali Tespiti ve Yerel Yapay Zekâyla Doğal Dilde Sorgu — Bitirme Raporu
+# Talk to Your Things: Anomali Tespiti ve Yerel Yapay Zekâyla Doğal Dilde Sorgu Yapan IoT Platformu — Bitirme Raporu
 
 [Öğrenci adı] · [Danışman] · [Bölüm] · Aralık 2026
 
+> **Atıf:** Talk to Your Things, ThingsBoard CE 4.3.1.9 (Apache License 2.0, Copyright The Thingsboard Authors) tabanlıdır. ThingsBoard adı ve logosu ürünü tanıtmak için kullanılmaz; ayrıntı: `LICENSE`, `NOTICE`.
+
 ## Özet
 
-Bu çalışma, açık kaynaklı IoT platformu ThingsBoard CE'nin çekirdeğine dokunmadan iki yetenek ekler: mevsimselliği hesaba katan bir anomali tespit kural düğümü ve yerel bir dil modeliyle çalışan doğal dil sorgu katmanı. Platform, lisans nedeniyle CE 4.3.1.9 (Apache 2.0) tabanına taşınmış ve "Talk to Your Things" adıyla ürünleştirilmiştir. Birinci araştırma sorusunda (RQ1), platformun kodsuz istatistiksel tabanı (K0: calculated field + TBEL z-skoru) ile kendi Java kural düğümümüz (K1: RLS harmonik/`hat` tabanı + CUSUM) aynı etiketli sentetik verilerle karşılaştırılmıştır. Tek cihaz tasarım verisinde F1 0,33'e karşı 0,90, ayrı tutulan veride 0,32'ye karşı 0,68 ölçülmüştür. 12 cihazlı kampüs verisinin 10 tohumlu tekrarında K0 F1 0,11 (%95 GA [0,10; 0,13]), K1 F1 0,55'tir ([0,43; 0,66]). Yük testinde K1 6.400 ileti/sn'ye kadar eksiksiz çalışmış (ortanca gecikme 264 ms), K0 yolu 200 ileti/sn'de sınıra dayanmıştır. İkinci araştırma sorusunda (RQ2), iri anlamsal araçlar ince REST sarmalayıcılarla karşılaştırılmıştır: 48 soruda anlamsal set 44, ince set 4 doğru yanıt vermiştir (`qwen2.5:7b`). Varsayılan yerel model `gemma4:12b` 101 soruluk sette 101 doğru yanıt vermiş, ortanca süre 3,3 sn olmuştur. Bütün veriler sentetiktir, RQ2 ölçümleri tek koşudur ve bulut modeli karşılaştırması yapılamamıştır.
+Bu çalışma, Talk to Your Things adlı bir IoT platformu sunar. Platform, Apache 2.0 lisanslı ThingsBoard CE 4.3.1.9 tabanı üzerine, tabanın çekirdeğine dokunmadan iki yetenek ekler: mevsimselliği hesaba katan bir anomali tespit kural düğümü ve yerel bir dil modeliyle çalışan doğal dil sorgu katmanı. Birinci araştırma sorusunda (RQ1), platformun kodsuz istatistiksel tabanı (K0: calculated field + TBEL z-skoru) ile kendi Java kural düğümümüz (K1: RLS harmonik/`hat` tabanı + CUSUM) aynı etiketli sentetik verilerle karşılaştırılmıştır. Tek cihaz tasarım verisinde F1 0,33'e karşı 0,90, ayrı tutulan veride 0,32'ye karşı 0,68 ölçülmüştür. 12 cihazlı kampüs verisinin 10 tohumlu tekrarında K0 F1 0,11 (%95 GA [0,10; 0,13]), K1 F1 0,55'tir ([0,43; 0,66]). Yük testinde K1 6.400 ileti/sn'ye kadar eksiksiz çalışmış (ortanca gecikme 264 ms), K0 yolu 200 ileti/sn'de sınıra dayanmıştır. İkinci araştırma sorusunda (RQ2), iri anlamsal araçlar ince REST sarmalayıcılarla karşılaştırılmıştır: 48 soruda anlamsal set 44, ince set 4 doğru yanıt vermiştir (`qwen2.5:7b`). Varsayılan yerel model `gemma4:12b` 101 soruluk sette 101 doğru yanıt vermiş, ortanca süre 3,3 sn olmuştur. Bütün veriler sentetiktir, RQ2 ölçümleri tek koşudur ve bulut modeli karşılaştırması yapılamamıştır.
 
 ## 1. Giriş ve problem
 
 IoT platformları cihaz verisini toplar, saklar ve kurallarla işler. Hazır platformların iki eksiği bu çalışmanın konusudur. Birincisi, yerleşik eşik ve z-skoru kuralları günlük dalgalanmayı (mevsimselliği) bilmez: olağan dalgalanmayı alarm sayar ya da yavaş sürüklenmeyi kaçırır. İkincisi, kullanıcı veriye ancak panolar ve menüler üzerinden ulaşır: "Dün A Blok'ta en yüksek sıcaklık hangi cihazdaydı?" gibi bir soru için birkaç ekran gezmek gerekir.
 
-**Tek ana problem:** ThingsBoard çekirdeğine dokunmadan anomali tespiti ve doğal dilde sorgu katmanı eklemek (Kaynak: `PLAN-AI-PANEL.md`). "Dokunmadan" koşulu ölçülebilir bir kısıttır: resmi `.deb` paketi değiştirilmeden kurulur; özelleştirme yalnızca `extensions/` klasöründeki kendi JAR'larımız, `conf/public/` arayüz katmanı, ortam değişkenleri ve ayrı bir servisle (`ttyt-api`) yapılır (Kaynak: `docs/adr/0002-4.3-tabanina-gecis.md`).
+**Tek ana problem:** Taban platformun çekirdeğine dokunmadan anomali tespiti ve doğal dilde sorgu katmanı eklemek (Kaynak: `PLAN-AI-PANEL.md`). "Dokunmadan" koşulu ölçülebilir bir kısıttır: resmi `.deb` paketi değiştirilmeden kurulur; özelleştirme yalnızca `extensions/` klasöründeki kendi JAR'larımız, `conf/public/` arayüz katmanı, ortam değişkenleri ve ayrı bir servisle (`ttyt-api`) yapılır (Kaynak: `docs/adr/0002-4.3-tabanina-gecis.md`).
 
 **Taban sürümü:** Çalışma ThingsBoard 4.4 üzerinde başlamıştır. 4.4 ve sonrası Apache 2.0 değildir; lisans anahtarı, süre sınırı ve marka kısıtı getirir. Ürünü kendi adıyla dağıtabilmek için proje 3 Aralık 2026'da CE 4.3.1.9'a (Apache 2.0) taşınmıştır. 4.3'ün güvenlik güncellemeleri 20 Temmuz 2027'ye kadar sürer. 4.4 kaynağından hiçbir şey kopyalanmamıştır (Kaynak: `NOTLAR.md` Bölüm 14, `docs/adr/0002-4.3-tabanina-gecis.md`).
 
@@ -30,7 +32,7 @@ flowchart TB
         Varliklar["Varlık hiyerarşisi: Kampüs -> A Blok, B Blok, Yurt"]
         Pano["Kampüs Özeti panosu + özel widget'lar"]
     end
-    subgraph TBCore["ThingsBoard CE 4.3.1.9 (değiştirilmeden)"]
+    subgraph TBCore["Platform çekirdeği (taban, değiştirilmeden)"]
         Ingest["Aktarım (HTTP / MQTT / WebSocket)"]
         RuleEngine["Kural motoru"]
         CF["Calculated fields: K0, alarm ve toplam kuralları"]
@@ -69,10 +71,10 @@ flowchart TB
 
 **Yapay zekâ katmanı (`ttyt-api`):** FastAPI servisi ve Ollama yalnızca `127.0.0.1` dinler; nginx `/ai/` yolunu servise iletir, `/internal/` yolunu iletmez. Güvenlik tasarımı dört ilkeye dayanır (Kaynak: `docs/adr/0004-yerel-llm-ve-ters-vekil.md`, `ttyt-api/app/tools/common.py`):
 
-1. **JWT iletimi:** Kullanıcının ThingsBoard JWT'si REST çağrılarına aynen geçer, modele hiç verilmez. Böylece kullanıcı yalnızca zaten görebildiği veriyi sorgulayabilir.
+1. **JWT iletimi:** Kullanıcının platform oturum anahtarı (JWT) REST çağrılarına aynen geçer, modele hiç verilmez. Böylece kullanıcı yalnızca zaten görebildiği veriyi sorgulayabilir.
 2. **Salt okunur araçlar:** Model SQL ya da ham sorgu yazmaz; yalnızca salt okunur araçları çağırır. Toplama, sıralama ve tarih hesabı Python'dadır.
 3. **Güvenilmeyen veri:** Cihaz adları, öznitelikler ve alarm metinleri denetim karakterlerinden ve sahte sınır işaretlerinden arındırılıp "güvenilmeyen veri" olarak etiketlenir.
-4. **Süzgeç doğrulama:** "Ara" özelliğinde model yalnızca kısıtlı bir JSON süzgeci üretir. Süzgeç şemayla doğrulanmazsa ThingsBoard'a hiçbir sorgu gönderilmez ve HTTP 422 döner.
+4. **Süzgeç doğrulama:** "Ara" özelliğinde model yalnızca kısıtlı bir JSON süzgeci üretir. Süzgeç şemayla doğrulanmazsa platforma hiçbir sorgu gönderilmez ve HTTP 422 döner.
 
 "Sor" için iki araç seti vardır. Anlamsal set `resolve_scope_devices`, `rank_alarms`, `aggregate_telemetry`, `explain_anomaly_alarms`, `compare_entities` ve `get_timeseries` araçlarından oluşur. İnce set (`list_entities`, `list_relations`, `list_alarms`, `get_timeseries`) karşılaştırma tabanıdır (Kaynak: `PLAN-AI-PANEL.md` Bölüm 2).
 
@@ -139,7 +141,7 @@ Kaynak: `faz3/results/campus-offline-data.md`, `faz3/results/campus-offline-data
 | `k1` (K1 düğümü) | 6.400 ileti/sn | 264 ms (p99 379 ms) | 0,33 ms/ileti |
 | `cf` (K0 calculated field) | 200 ileti/sn (%99,9 tamlık) | ~0,6–0,7 sn | — |
 
-Kaynak: `faz4/results/yuk-testi-ozet.md` (ThingsBoard 4.4.0.2, 50 koşu, ~2,25 milyon ileti).
+Kaynak: `faz4/results/yuk-testi-ozet.md` (4.4.0.2 tabanı, 50 koşu, ~2,25 milyon ileti).
 
 - K1 yolu, K0 yolundan en az 32 kat daha yüksek hız kaldırır. Aynı hızda K0'ın ortanca gecikmesi 4–7 kat yüksektir (50–400 ileti/sn).
 - K0 yolu 400 ileti/sn'de %87,6 tamlığa düşer. Sınır toplam hızdan çok cihaz başına hıza bağlıdır: 400 ileti/sn'de 5 cihazla %70,9, 50 cihazla %100.
@@ -190,11 +192,11 @@ Bu bölümdeki işler araştırma katkısı değildir; ürünün kullanılabilir
 - **Arayüz yama seti:** marka, giriş sayfası ve kullanılmayan özelliklerin kapatılması. Depoda yalnız yamalar tutulur; `ui/build-ui.sh` derler ve `conf/public/` katmanına kurar (Kaynak: `docs/adr/0003-arayuz-yama-seti.md`).
 - **Türkçe yerelleştirme:** 4.3 arayüzünde kurulu kapsam %98,8'dir. Eksik kalan 117 anahtar, yama setinin kaldırdığı bir karta aittir ve ekranda görünmez. Çeviri yapay zekâyla yapılmış, anadil konuşuru tarafından gözden geçirilmemiştir (Kaynak: `NOTLAR.md` 10 Aralık maddesi).
 - **Kampüs Özeti panosu**, "Sor" ve "Ara" widget'ları (saf DOM/SVG) ve **haftalık kampüs raporu** (`ttyt-report.timer`, pazartesi 08:00). Raporun başına yalnızca rapordaki sayıları kullanan bir AI özeti eklenir; özette rapor tablosunda olmayan bir sayı geçerse özet atılır.
-- **Gözlemlenebilirlik:** ThingsBoard metrikleri Prometheus'a (`localhost:9090`) akar; ayrıca `platform_monitor.py` metrikleri platformun kendi panosuna yazar (Kaynak: `faz4/observability/`).
+- **Gözlemlenebilirlik:** Platform metrikleri Prometheus'a (`localhost:9090`) akar; ayrıca `platform_monitor.py` metrikleri platformun kendi panosuna yazar (Kaynak: `faz4/observability/`).
 
 ## 7. Mimari kararlar
 
-- **ADR-0001, çevrimdışı derleme:** ThingsBoard'un Maven sunucusuna erişilemediği için düğümler kurulu `thingsboard.jar` içinden çıkarılan bağımlılıklarla `javac` ile derlenir ve birim testleri JUnit konsol başlatıcısıyla koşulur (`build.sh`).
+- **ADR-0001, çevrimdışı derleme:** Taban projenin Maven sunucusuna erişilemediği için düğümler kurulu `thingsboard.jar` içinden çıkarılan bağımlılıklarla `javac` ile derlenir ve birim testleri JUnit konsol başlatıcısıyla koşulur (`build.sh`).
 - **ADR-0002, 4.3 tabanına geçiş:** Lisans nedeniyle taban CE 4.3.1.9'dur; resmi paket değiştirilmeden kurulur.
 - **ADR-0003, arayüz yama seti:** `ui-ngx` kaynağı (yaklaşık 384 bin satır) depoya konmaz; yalnız yamalar ve varlıklar tutulur.
 - **ADR-0004, yerel LLM ve ters vekil:** Servis ve model yalnız yerel adresi dinler, JWT modele verilmez, araçlar salt okunurdur, model ham sorgu yazmaz.
@@ -206,7 +208,7 @@ Kaynak: `docs/adr/`.
 - **Sentetik veri:** Bütün veriler aynı üreteç ailelerinden gelir. Gerçek bir kampüs ya da sensör verisiyle doğrulama yapılmamıştır; hafta sonu etkisi modellenmemiştir.
 - **Tekrar sayısı:** Tek cihaz sonuçları ve RQ2 ölçümleri tek koşudur, güven aralığı yoktur. Güven aralığı yalnız kampüs F1'i için verilmiştir (10 tohum).
 - **Ayar sızıntısı:** RQ2'nin 48 sorusu ve ek set 1 argüman düzeltmelerinde kullanılmıştır. Ayarda kullanılmamış küçük bir set (15 soru) vardır, ama aynı sahte veriden gelir.
-- **Ölçüm ortamı:** Yük üreteci, ThingsBoard ve PostgreSQL aynı makinede CPU paylaşır. WSL2 sanal makinesi yaklaşık her 35,5 sn'de ~3,1 sn donmaktadır; etkilenen bildirimler gecikme istatistiğinden çıkarılmıştır. Kesin sayılar için gerçek bir Linux makinede tekrar gerekir.
+- **Ölçüm ortamı:** Yük üreteci, platform ve PostgreSQL aynı makinede CPU paylaşır. WSL2 sanal makinesi yaklaşık her 35,5 sn'de ~3,1 sn donmaktadır; etkilenen bildirimler gecikme istatistiğinden çıkarılmıştır. Kesin sayılar için gerçek bir Linux makinede tekrar gerekir.
 - **Bulut modeli:** RQ2'nin bulut tarafı ölçülmemiştir (API anahtarı yok); kod sağlayıcıyı desteklemektedir.
 - **Ekran kartı belleği:** Makinede başka uygulamalar belleği tuttuğunda `gemma4:12b` boşaltılıp yeniden yüklenir; yanıt süresi bu sırada 50 sn'ye çıkabilir.
 - **Doğrulanmamış bileşenler:** Telegram düğümü gerçek bot anahtarıyla, alarm yorumu kalıcı bir servis hesabıyla denenmemiştir. Çeviri anadil gözden geçirmesinden geçmemiştir.
