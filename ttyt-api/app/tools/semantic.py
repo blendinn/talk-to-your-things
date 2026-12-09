@@ -31,6 +31,10 @@ from .series import AGGS, UNITS, series_result
 
 KEYS = Literal["temperature", "humidity", "co2", "occupancy", "power_kw", "energy_kwh", "flow_lpm", "volume_m3"]
 AGG_T = Literal["MAX", "MIN", "AVG", "SUM", "COUNT"]
+KEY_DOC = (
+    "power_kw = anlık güç (kW; 'ortalama/en yüksek güç', 'ne kadar enerji çekti'); energy_kwh = artan sayaç toplamı, "
+    "ortalaması anlamsızdır, yalnız sayaç okuması istenirse; flow_lpm = anlık su debisi; volume_m3 = artan su sayacı."
+)
 MAX_RANKING = 10
 T = TypeVar("T")
 R = TypeVar("R")
@@ -138,7 +142,7 @@ def _rank_alarms(ctx: ToolContext, a: RankAlarmsArgs) -> ToolResult:
 # ------------------------------------------------------------------ 3) aggregate_telemetry
 class AggregateArgs(TimeArgs):
     scope: str | None = Field(default=None, description="Bina ya da cihaz adı ('A Blok'); boşsa tüm kampüs.")
-    key: KEYS
+    key: KEYS = Field(description=KEY_DOC)
     agg: AGG_T
     device_type: str | None = Field(default=None, description="Yalnız kullanıcı tür söylediyse ver: 'env', 'energy' ya da 'water'.")
 
@@ -336,7 +340,7 @@ def _explain(ctx: ToolContext, a: ExplainArgs) -> ToolResult:
 # ------------------------------------------------------------------ 5) compare_entities
 class CompareArgs(TimeArgs):
     entities: list[str] = Field(min_length=2, max_length=5, description="Karşılaştırılacak bina ya da cihaz adları (2-5).")
-    key: KEYS
+    key: KEYS = Field(description=KEY_DOC)
     agg: AGG_T = "AVG"
 
 
@@ -367,7 +371,7 @@ def _compare(ctx: ToolContext, a: CompareArgs) -> ToolResult:
 # ------------------------------------------------------------------ 6) get_timeseries
 class TimeseriesArgs(TimeArgs):
     device: str = Field(description="Tek cihaz adı, ör. 'campus-a-101-env'.")
-    key: KEYS
+    key: KEYS = Field(description=KEY_DOC)
     agg: Literal["MIN", "MAX", "AVG", "SUM", "COUNT"] | None = Field(
         default=None,
         description="60'tan fazla ham örnek olan aralıklarda ZORUNLUDUR (ör. AVG, MAX).",

@@ -191,5 +191,196 @@
     "filter": "FilterError"
    }
   ]
+ },
+ {
+  "model": "gemma4:12b",
+  "exact": 14,
+  "same_result": 15,
+  "p50_s": 1.81,
+  "max_s": 4.91,
+  "rows": [
+   {
+    "query": "B Blok'taki sıcaklık sensörleri",
+    "exact": true,
+    "same_result": true,
+    "seconds": 4.91,
+    "filter": {
+     "profile": "campus-env-sensor",
+     "parent": "B Blok"
+    }
+   },
+   {
+    "query": "A Blok enerji sayacı",
+    "exact": true,
+    "same_result": true,
+    "seconds": 1.3,
+    "filter": {
+     "profile": "campus-energy-meter",
+     "parent": "A Blok"
+    }
+   },
+   {
+    "query": "Yurt'taki su sayaçları",
+    "exact": true,
+    "same_result": true,
+    "seconds": 1.3,
+    "filter": {
+     "profile": "campus-water-meter",
+     "parent": "Yurt"
+    }
+   },
+   {
+    "query": "tüm enerji sayaçları",
+    "exact": true,
+    "same_result": true,
+    "seconds": 1.07,
+    "filter": {
+     "profile": "campus-energy-meter"
+    }
+   },
+   {
+    "query": "bütün su sayaçlarını göster",
+    "exact": true,
+    "same_result": true,
+    "seconds": 2.0,
+    "filter": {
+     "profile": "campus-water-meter"
+    }
+   },
+   {
+    "query": "tüm ortam sensörleri",
+    "exact": true,
+    "same_result": true,
+    "seconds": 1.34,
+    "filter": {
+     "profile": "campus-env-sensor"
+    }
+   },
+   {
+    "query": "binaları listele",
+    "exact": true,
+    "same_result": true,
+    "seconds": 1.2,
+    "filter": {
+     "entity_type": "ASSET"
+    }
+   },
+   {
+    "query": "sıcaklığı 25 dereceden yüksek sensörler",
+    "exact": true,
+    "same_result": true,
+    "seconds": 1.5,
+    "filter": {
+     "profile": "campus-env-sensor",
+     "telemetry": [
+      {
+       "key": "temperature",
+       "op": "gt",
+       "value": 25.0
+      }
+     ]
+    }
+   },
+   {
+    "query": "CO2 değeri 600'ün üstünde olan A Blok sensörleri",
+    "exact": true,
+    "same_result": true,
+    "seconds": 1.68,
+    "filter": {
+     "profile": "campus-env-sensor",
+     "parent": "A Blok",
+     "telemetry": [
+      {
+       "key": "co2",
+       "op": "gt",
+       "value": 600.0
+      }
+     ]
+    }
+   },
+   {
+    "query": "nemi 40'ın altında olan odalar",
+    "exact": true,
+    "same_result": true,
+    "seconds": 1.81,
+    "filter": {
+     "profile": "campus-env-sensor",
+     "telemetry": [
+      {
+       "key": "humidity",
+       "op": "lt",
+       "value": 40.0
+      }
+     ]
+    }
+   },
+   {
+    "query": "gücü 50 kW'tan fazla olan sayaçlar",
+    "exact": true,
+    "same_result": true,
+    "seconds": 3.93,
+    "filter": {
+     "profile": "campus-energy-meter",
+     "telemetry": [
+      {
+       "key": "power_kw",
+       "op": "gt",
+       "value": 50.0
+      }
+     ]
+    }
+   },
+   {
+    "query": "Yurt'ta su akışı 10 litreden az olan sayaç",
+    "exact": true,
+    "same_result": true,
+    "seconds": 3.64,
+    "filter": {
+     "profile": "campus-water-meter",
+     "parent": "Yurt",
+     "telemetry": [
+      {
+       "key": "flow_lpm",
+       "op": "lt",
+       "value": 10.0
+      }
+     ]
+    }
+   },
+   {
+    "query": "B Blok'ta son 1 saatte alarmı olan sıcaklık sensörleri",
+    "exact": false,
+    "same_result": true,
+    "seconds": 4.15,
+    "filter": {
+     "profile": "campus-env-sensor",
+     "parent": "B Blok",
+     "alarm": {
+      "since_minutes": 60,
+      "active_only": true
+     }
+    }
+   },
+   {
+    "query": "şu an aktif alarmı olan cihazlar",
+    "exact": true,
+    "same_result": true,
+    "seconds": 3.82,
+    "filter": {
+     "alarm": {
+      "active_only": true
+     }
+    }
+   },
+   {
+    "query": "adında 101 geçen cihazlar",
+    "exact": true,
+    "same_result": true,
+    "seconds": 3.21,
+    "filter": {
+     "name_contains": "101"
+    }
+   }
+  ]
  }
 ]

@@ -19,7 +19,9 @@ import httpx
 
 DEFAULT_PROVIDER = "ollama"
 DEFAULT_OLLAMA_URL = "http://127.0.0.1:11434/v1"
-DEFAULT_OLLAMA_MODEL = "qwen2.5:7b"
+DEFAULT_OLLAMA_MODEL = "gemma4:12b"
+# Düşünme kapalı: araç çağrılı soru-cevapta düşünme doğruluğu artırmıyor, yalnız yavaşlatıyor (boş değer = istek alanını gönderme)
+DEFAULT_REASONING_EFFORT = "none"
 DEFAULT_ANTHROPIC_MODEL = "claude-sonnet-5-5"
 ANTHROPIC_URL = "https://api.anthropic.com/v1/messages"
 ANTHROPIC_VERSION = "2023-06-01"
@@ -84,7 +86,7 @@ def _chat_ollama(
     body: dict[str, Any] = {"model": model, "messages": messages, "stream": False, "temperature": temperature}
     if tools:
         body["tools"] = tools
-    effort = os.environ.get("OLLAMA_REASONING_EFFORT", "").strip()
+    effort = os.environ.get("OLLAMA_REASONING_EFFORT", DEFAULT_REASONING_EFFORT).strip()
     if effort:
         body["reasoning_effort"] = effort
     try:

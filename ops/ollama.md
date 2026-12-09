@@ -105,5 +105,5 @@ Test-NetConnection -ComputerName $lanIp -Port 11434
 10 soruluk Türkçe kampüs IoT araç çağırma mini karşılaştırması `ttyt-api/bench/model_secimi.py` ile koşturulmuş, ayrıntılı sonuçlar [`ttyt-api/bench/model-secimi.md`](../ttyt-api/bench/model-secimi.md) dosyasına kaydedilmiştir.
 
 - **Varsayılan sağlayıcı:** `LLM_PROVIDER=ollama`
-- **Varsayılan yerel model:** `OLLAMA_MODEL=qwen2.5:7b` (`http://127.0.0.1:11434/v1`)
+- **Varsayılan yerel model:** `OLLAMA_MODEL=gemma4:12b` (düşünme kapalı, `OLLAMA_REASONING_EFFORT=none` varsayılan; 101 soruluk ölçümde 101/101 — bkz. `ttyt-api/bench/model-deneme/`; eski varsayılan `qwen2.5:7b`: 95/101) (`http://127.0.0.1:11434/v1`)
 - **Bulut karşılaştırma modeli (RQ2 için):** `ANTHROPIC_MODEL=claude-sonnet-5-5` (`LLM_PROVIDER=anthropic` seçildiğinde)
