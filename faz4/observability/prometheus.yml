@@ -1,0 +1,16 @@
+# Faz 4 / Faz H -- ThingsBoard'u izleyen Prometheus yapılandırması. WSL'de Ubuntu paketiyle kurulu:
+#   apt-get install --no-install-recommends prometheus ; cp prometheus.yml /etc/prometheus/prometheus.yml
+#   arayüz: http://localhost:9090 (sorgular: promql-ornekleri.md)
+#
+# ThingsBoard tarafında gerekenler (thingsboard.conf; uç nokta kimlik doğrulamasız):
+#   export METRICS_ENABLED=true                                   # olmadan ruleEngine_* serileri hiç oluşmaz
+#   export METRICS_ENDPOINTS_EXPOSE=prometheus
+#   export TB_QUEUE_RULE_ENGINE_PROMETHEUS_STATS_ENABLED=true     # ruleEngine_* istatistikleri
+global:
+  scrape_interval: 5s
+
+scrape_configs:
+  - job_name: thingsboard
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ["127.0.0.1:8080"]   # Prometheus ThingsBoard ile aynı makinede değilse adresi değiştirin

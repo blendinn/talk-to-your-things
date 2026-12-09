@@ -1,0 +1,380 @@
+
+=================== AGENTS feature: modules / services / yml / locale intro
+server/agent/util/AgentProtoUtils.java
+-- service/agent:
+AgentAppArgumentResolver.java AgentAppProvisioner.java AgentAutoInstallService.java AgentContextComponent.java AgentEventRateLimiter.java AgentFinalizeClaimService.java AgentGrpcService.java AgentInboundMsgCtx.java AgentMetricsKeys.java AgentMetricsTimeseriesService.java AgentMsgConstructorUtils.java AgentProvisionService.java AgentRpcService.java AgentSessionNotFoundException.java AgentSessionService.java AgentStateService.java CommandFeedbackHandler.java DefaultAgentSessionService.java DefaultAgentStateService.java action bulk compose config event install log msg session template upgrade 
+-- yml agents:
+agents:
+  enabled: "${AGENTS_ENABLED:true}"
+  write_pool_size: "${AGENTS_WRITE_POOL_SIZE:8}"
+  max_pending_messages_per_session: "${AGENTS_MAX_PENDING_MESSAGES_PER_SESSION:10000}"
+  metrics:
+    ttl: "${TB_AGENT_METRICS_TTL_SECONDS:1800}"
+  inbound:
+    stripes: "${TB_AGENT_INBOUND_STRIPES:8}"
+    queueSizePerStripe: "${TB_AGENT_INBOUND_QUEUE_SIZE_PER_STRIPE:200}"
+  bulkOps:
+    previewThreads: "${TB_AGENT_BULK_OPS_PREVIEW_THREADS:4}"
+    previewQueueSize: "${TB_AGENT_BULK_OPS_PREVIEW_QUEUE_SIZE:16}"
+    previewTimeoutMs: "${TB_AGENT_BULK_OPS_PREVIEW_TIMEOUT_MS:30000}"
+  appTemplates:
+    updateServerBaseUrl: "${AGENT_APP_TEMPLATE_UPDATE_SERVER_BASE_URL:https://updates.thingsboard.io}"
+    minSupportedEdgeVersion: "${AGENT_APP_TEMPLATE_MIN_SUPPORTED_EDGE_VERSION:3.9}"
+    minSupportedGatewayVersion: "${AGENT_APP_TEMPLATE_MIN_SUPPORTED_GATEWAY_VERSION:3.3}"
+    sync:
+      enabled: "${AGENT_APP_TEMPLATE_SYNC_ENABLED:true}"
+      repoUri: "${AGENT_APP_TEMPLATE_SYNC_REPO_URI:https://github.com/thingsboard/agent-app-templates}"
+      branch: "${AGENT_APP_TEMPLATE_SYNC_BRANCH:main}"
+      basePath: "${AGENT_APP_TEMPLATE_SYNC_BASE_PATH:templates}"
+      fetchFrequencyMs: "${AGENT_APP_TEMPLATE_SYNC_FETCH_FREQUENCY_MS:3600000}"
+  event:
+    retry_send_delay_ms: "${AGENTS_EVENT_RETRY_SEND_DELAY_MS:1000}"
+    watchdog_initial_delay_ms: "${AGENTS_EVENT_WATCHDOG_INITIAL_DELAY_MS:30000}"
+    executor_pool_size: "${AGENTS_EVENT_EXECUTOR_POOL_SIZE:8}"
+    scheduler_pool_size: "${AGENTS_EVENT_SCHEDULER_POOL_SIZE:4}"
+    queue_capacity: "${AGENTS_EVENT_QUEUE_CAPACITY:10000}"
+    reconnect_resume_max_delay_ms: "${AGENTS_EVENT_RECONNECT_RESUME_MAX_DELAY_MS:5000}"
+-- en_US 'agent' locale section (first 40 lines):
+    "agent": {
+        "agents": "Agents",
+        "agent-profiles": "Agent profiles",
+        "app-profiles": "Application profiles",
+        "templates": "Templates",
+        "agent-templates": "Agent templates",
+        "add": "Add agent",
+        "add-agent-text": "Add new agent",
+        "auto-provision": "Auto-provision",
+        "auto-provision-title": "Auto-provision agent",
+        "auto-provision-step-select": "Agent profile",
+        "auto-provision-step-script": "Provisioning script",
+        "auto-provision-valid": "Ready to provision — '{{profile}}' has provisioning enabled.",
+        "auto-provision-info-title": "How it works",
+        "auto-provision-info-body": "Once an agent profile is created, a Docker run command is generated. When executed on a target machine, ThingsBoard automatically creates the agent using the credentials embedded in the command
+        "auto-provision-success-message": "The agent profile is ready. Run the command on any target machine to provision a new agent.",
+        "auto-provision-script-hint": "Run this command on each machine that should run an agent. Each run provisions one agent.",
+        "add-profile": "Add agent profile",
+        "add-app-profile": "Add application profile",
+        "add-application": "Add application",
+        "agent-details": "Agent details",
+        "profile-details": "Agent profile details",
+        "app-profile-details": "Application profile details",
+        "template-details": "Agent template details",
+        "application-details": "Application details",
+        "no-agents-text": "No agents found",
+        "no-agent-profiles-text": "No agent profiles found",
+        "no-app-profiles-text": "No application profiles found",
+        "no-templates-text": "No agent templates found",
+        "no-applications-text": "No applications found",
+        "no-events-text": "No events found",
+        "search": "Search agents",
+        "search-profiles": "Search agent profiles",
+        "search-app-profiles": "Search application profiles",
+        "search-templates": "Search templates",
+        "search-applications": "Search applications",
+        "search-events": "Search events",
+        "selected-agents": "{ count, plural, =1 {1 agent} other {# agents} } selected",
+        "selected-agent-profiles": "{ count, plural, =1 {1 agent profile} other {# agent profiles} } selected",
+        "selected-app-profiles": "{ count, plural, =1 {1 app profile} other {# app profiles} } selected",
+        "selected-applications": "{ count, plural, =1 {1 application} other {# applications} } selected",
+
+=================== AI wiring
+-- chat model configs + providers:
+common/data/src/main/java/org/thingsboard/server/common/data/ai/model/chat: AiChatModelConfig.java AmazonBedrockChatModelConfig.java AnthropicChatModelConfig.java AzureOpenAiChatModelConfig.java GitHubModelsChatModelConfig.java GoogleAiGeminiChatModelConfig.java GoogleVertexAiGeminiChatModelConfig.java Langchain4jChatModelConfigurer.java MistralAiChatModelConfig.java OllamaChatModelConfig.java OpenAiChatModelConfig.java  common/data/src/main/java/org/thingsboard/server/common/data/ai/provider: AiProvider.java AiProviderConfig.java AmazonBedrockProviderConfig.java AnthropicProviderConfig.java AzureOpenAiProviderConfig.java GitHubModelsProviderConfig.java GoogleAiGeminiProviderConfig.java GoogleVertexAiGeminiProviderConfig.java MistralAiProviderConfig.java OllamaProviderConfig.java OpenAiProviderConfig.java 
+-- yml ai:
+ai:
+  enabled: "${TB_AI_ENABLED:true}"
+  sse:
+    inactivity_timeout: "${TB_AI_SSE_INACTIVITY_TIMEOUT:600}"
+    log_max_data_length: "${TB_AI_SSE_LOG_MAX_DATA_LENGTH:150}"
+
+-- TbAiNode annotation:
+package org.thingsboard.rule.engine.ai;
+
+
+
+
+@Slf4j
+@RuleNode(
+        type = ComponentType.EXTERNAL,
+        name = "AI request",
+        nodeDescription = "Sends a request to an AI model using system and user prompts. Supports JSON mode.",
+        nodeDetails = """
+                Interact with large language models (LLMs) by sending dynamic requests from your rule chain.
+                You can select a specific <strong>AI model</strong> and define its behavior using a <strong>system prompt</strong> (optional context or role) and a <strong>user prompt</strong> (the main task).
+                Both prompts can be populated with data and metadata from the incoming message using patterns.
+                For example, the <code>$[*]</code> and <code>${*}</code> patterns allow you to access the all message body and all metadata, respectively.
+                <br><br>
+                After sending the request, the node waits for a response within a configured <strong>timeout</strong>.
+                You can specify the desired <strong>response format</strong> as <strong>Text</strong>, <strong>JSON</strong>, or provide a specific <strong>JSON Schema</strong> to structure the output.
+                The AI-generated content is forwarded as the body of the outgoing message; the originator, message type, and metadata from the incoming message remain unchanged.
+                <br><br>
+                Output connections: <code>Success</code>, <code>Failure</code>.
+                """,
+        configClazz = TbAiNodeConfiguration.class,
+        configDirective = "tbExternalNodeAiConfig",
+        iconUrl = "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDkiIGhlaWdodD0iNDgiIHZpZXdCb3g9IjAgMCA0OSA0OCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0zOC42MzExIDE3LjA3OTVDNDAuMTcwNSAxNy4wNzk2IDQxLjY1MTggMTcuNjg3MiA0Mi43NDc4IDE4Ljc3NjNDNDMuODQ0OCAxOS44NjYzIDQ0LjQ2NTkgMjEuMzUwMSA0NC40NjU5IDIyLjkwMjlWMzUuNDY1MkM0NC40NjU5IDM2LjM1MDkgNDQuMzU2NyAzNy4wNzY5IDQ0LjA5NzMgMzcuNzUxN0M0My44NDE0IDM4LjQxNjcgNDMuNDY1MSAzOC45NjE0IDQzLjA0NDggMzkuNTAyOEM0Mi40NjY3IDQwLjI0NzIgNDEuNjU2MyA0MC42ODU5IDQwLjg5MTkgNDAuOTM4OEM0MC4xMjExIDQxLjE5MzcgMzkuMzE0MyA0MS4yODg1IDM4LjYzMTEgNDEuMjg4NUgzMS4wMjU5TDIzLjM4MTIgNDUuODQ2NEMyMy4wNDMxIDQ2LjA0NzggMjIuNjI0MSA0Ni4wNTA3IDIyLjI4MzkgNDUuODUyOUMyMS45NDM3IDQ1LjY1NDcgMjEuNzMzOCA0NS4yODU5IDIxLjczMzcgNDQuODg3MlY0MS4yODg1SDE5LjY2NjNDMTguMTI2OSA0MS4yODg0IDE2LjY0NTUgNDAuNjgwOSAxNS41NDk2IDM5LjU5MThDMTQuNDUyNyAzOC41MDE5IDEzLjgzMTUgMzcuMDE3OSAxMy44MzE1IDM1LjQ2NTJWMjIuOTAyOUMxMy44MzE1IDIyLjMyMDIgMTMuOTE4NSAyMS43NDY4IDE0LjA4NTggMjEuMjAwN0wxNi4yODg5IDIxLjgxMDFMMTcuMjA5OSAyNS4yNTAyQzE3Ljk0MTYgMjcuOTg0NSAyMS43NTYyIDI3Ljk4NDQgMjIuNDg4IDI1LjI1MDJMMjMuNDA3OSAyMS44MTAxTDI2Ljc5MTcgMjAuODc0OUMyOC41NzkxIDIwLjM4MDUgMjkuMTc3IDE4LjUwMjYgMjguNTg4OCAxNy4wNzk1SDM4LjYzMTFaTTIyLjU4NDIgMzEuNTM5NUMyMS45OCAzMS41Mzk3IDIxLjQ5MDEgMzIuMDM3NiAyMS40OTAxIDMyLjY1MTlDMjEuNDkwMiAzMy4yNjYgMjEuOTgwMSAzMy43NjQgMjIuNTg0MiAzMy43NjQySDM0LjYxOTFDMzUuMjIzMyAzMy43NjQyIDM1LjcxMzEgMzMuMjY2MSAzNS43MTMyIDMyLjY1MTlDMzUuNzEzMiAzMi4wMzc1IDM1LjIyMzQgMzEuNTM5NSAzNC42MTkxIDMxLjUzOTVIMjIuNTg0MlpNMjQuNzcyMyAyNC44NjU3QzI0LjE2ODIgMjQuODY1OCAyMy42NzgzIDI1LjM2MzggMjMuNjc4MyAyNS45NzhDMjMuNjc4NCAyNi41OTIyIDI0LjE2ODMgMjcuMDkwMiAyNC43NzIzIDI3LjA5MDNIMzcuOTAxNEMzOC41MDU1IDI3LjA5MDMgMzguOTk1MyAyNi41OTIyIDM4Ljk5NTQgMjUuOTc4QzM4Ljk5NTQgMjUuMzYzNyAzOC41MDU2IDI0Ljg2NTcgMzcuOTAxNCAyNC44NjU3SDI0Ljc3MjNaIiBmaWxsPSJibGFjayIgZmlsbC1vcGFjaXR5PSIwLjc2Ii8+CjxwYXRoIGQ9Ik0xOC43ODkxIDExLjI5NzVDMTkuMDY5MSAxMC4xODA4IDIwLjYyOTkgMTAuMTgwOCAyMC45MDk5IDExLjI5NzVMMjEuOTE0MyAxNS4zMDM2QzIyLjAxMTYgMTUuNjkxOCAyMi4zMDY1IDE1Ljk5NzggMjIuNjg2NyAxNi4xMDNMMjYuMzYxMSAxNy4xMTg3QzI3LjQzNyAxNy40MTYyIDI3LjQzNyAxOC45Njc2IDI2LjM2MTEgMTkuMjY1MUwyMi42NzYxIDIwLjI4NEMyMi4zMDE4IDIwLjM4NzQgMjIuMDA4NyAyMC42ODQ1IDIxLjkwNjggMjEuMDY1TDIwLjkwNDYgMjQuODEyNUMyMC42MTE3IDI1LjkwNTggMTkuMDg2MSAyNS45MDU5IDE4Ljc5MzMgMjQuODEyNUwxNy43OTExIDIxLjA2NUMxNy42ODkzIDIwLjY4NDcgMTcuMzk3IDIwLjM4NzUgMTcuMDIyOSAyMC4yODRMMTMuMzM2OCAxOS4yNjUxQzEyLjI2MTQgMTguOTY3MyAxMi4yNjE1IDE3LjQxNjUgMTMuMzM2OCAxNy4xMTg3TDE3LjAxMTIgMTYuMTAzQzE3LjM5MTYgMTUuOTk3OCAxNy42ODc0IDE1LjY5MTkgMTcuNzg0NyAxNS4zMDM2TDE4Ljc4OTEgMTEuMjk3NVoiIGZpbGw9ImJsYWNrIiBmaWxsLW9wYWNpdHk9IjAuNzYiLz4KPHBhdGggZD0iTTEwLjAzNDMgNy4wMjQyNUMxMC4zMDY4IDUuODk0NDQgMTEuODg2OCA1Ljg5NDQ0IDEyLjE1OTQgNy4wMjQyNUwxMi42OTg5IDkuMjYyOThDMTIuNzkyNyA5LjY1MTc0IDEzLjA4NTEgOS45NTg4NyAxMy40NjQgMTAuMDY3OUwxNS41NzczIDEwLjY3NTFDMTYuNjM5MyAxMC45ODAzIDE2LjYzOTMgMTIuNTEwOSAxNS41NzczIDEyLjgxNjFMMTMuNDUzMyAxMy40MjY1QzEzLjA4MDIgMTMuNTMzOCAxMi43OTA4IDEzLjgzMzkgMTIuNjkyNSAxNC4yMTUxTDEyLjE1NTEgMTYuMzA0QzExLjg3IDE3LjQxMTYgMTAuMzIzNiAxNy40MTE2IDEwLjAzODUgMTYuMzA0TDkuNTAwMDMgMTQuMjE1MUM5LjQwMTczIDEzLjgzMzkgOS4xMTIzNSAxMy41MzM3IDguNzM5MyAxMy40MjY1TDYuNjE1MjQgMTIuODE2MUM1LjU1Mzc4IDEyLjUxMDYgNS41NTM2NCAxMC45ODA0IDYuNjE1MjQgMTAuNjc1MUw4LjcyODYyIDEwLjA2NzlDOS4xMDc2IDkuOTU4OTggOS4zOTk3OCA5LjY1MTg0IDkuNDkzNjIgOS4yNjI5OEwxMC4wMzQzIDcuMDI0MjVaIiBmaWxsPSJibGFjayIgZmlsbC1vcGFjaXR5PSIwLjc2Ii8+CjxwYXRoIGQ9Ik0yNS45MDI4IDYuNzMzMTNDMjYuMTg3OCA1LjYyNTQxIDI3LjczNDMgNS42MjU0MSAyOC4wMTkzIDYuNzMzMTNMMjguMjAzMSA3LjQ0Njc5QzI4LjMwMyA3LjgzNDMxIDI4LjYwMDEgOC4xMzcwNSAyOC45ODA5IDguMjM5NzVMMjkuNTM0NCA4LjM4OTY1QzMwLjYxOTIgOC42ODIxMiAzMC42MTkzIDEwLjI0NjkgMjkuNTM0NCAxMC41MzkzTDI4Ljk2OTIgMTAuNjkxNEMyOC41OTQ0IDEwLjc5MjUgMjguMjk5OSAxMS4wODgzIDI4LjE5NTYgMTEuNDY4TDI4LjAxNTEgMTIuMTI4NUMyNy43MTc0IDEzLjIxMjggMjYuMjA0NyAxMy4yMTI4IDI1LjkwNyAxMi4xMjg1TDI1LjcyNTQgMTEuNDY4QzI1LjYyMTEgMTEuMDg4MiAyNS4zMjY4IDEwLjc5MjQgMjQuOTUxOCAxMC42OTE0TDI0LjM4NzcgMTAuNTM5M0MyMy4zMDI2IDEwLjI0NyAyMy4zMDI2IDguNjgxOTggMjQuMzg3NyA4LjM4OTY1TDI0Ljk0MDEgOC4yMzk3NUMyNS4zMjExIDguMTM3MDkgMjUuNjE5MSA3LjgzNDQ2IDI1LjcxOSA3LjQ0Njc5TDI1LjkwMjggNi43MzMxM1oiIGZpbGw9ImJsYWNrIiBmaWxsLW9wYWNpdHk9IjAuNzYiLz4KPC9zdmc+Cg==",
+        docUrl = "https://thingsboard.io/docs/reference/rule-engine/nodes/external/ai-request/"
+)
+public final class TbAiNode extends TbAbstractExternalNode implements TbNode {
+
+    private String systemPrompt;
+    private String userPrompt;
+    private Set<TbResourceId> resourceIds;
+    private ResponseFormat responseFormat;
+    private int timeoutSeconds;
+    private AiModelId modelId;
+
+    @Override
+    public void init(TbContext ctx, TbNodeConfiguration configuration) throws TbNodeException {
+        super.init(ctx);
+
+-- TbAiNodeConfiguration:
+package org.thingsboard.rule.engine.ai;
+
+
+
+
+@Data
+public class TbAiNodeConfiguration implements NodeConfiguration<TbAiNodeConfiguration> {
+
+    @NotNull
+    private AiModelId modelId;
+
+    @Length(min = 1, max = 500_000)
+    private String systemPrompt;
+
+    @NotBlank
+    @Length(min = 1, max = 500_000)
+    private String userPrompt;
+
+    private Set<@NotNull(message = "references to resources cannot be null") UUID> resourceIds;
+
+    @NotNull
+    @Valid
+    private TbResponseFormat responseFormat;
+
+    @Min(value = 1, message = "must be at least 1 second")
+    @Max(value = 600, message = "cannot exceed 600 seconds (10 minutes)")
+    private int timeoutSeconds;
+
+    private boolean forceAck;
+
+    @Override
+    public TbAiNodeConfiguration defaultConfiguration() {
+        var configuration = new TbAiNodeConfiguration();
+        configuration.setSystemPrompt(
+                "You are a helpful AI assistant. Your primary function is to process the user's request and respond with a valid JSON object. " +
+                        "Do not include any text, explanations, or markdown formatting before or after the JSON output."
+        );
+        configuration.setResponseFormat(new TbJsonResponseFormat());
+        configuration.setTimeoutSeconds(60);
+        configuration.setForceAck(true);
+-- AI endpoints:
+AiChatController.java:48:    @PostMapping
+AiChatController.java:66:    @GetMapping
+AiChatController.java:74:    @GetMapping("/{chatId}/messages")
+AiChatController.java:82:    @DeleteMapping("/{chatId}")
+AiChatController.java:91:    @PostMapping(
+AiDeviceDashboardController.java:37:    @PostMapping("/{deviceId}/dashboard")
+AiModelController.java:67:    @PostMapping
+AiModelController.java:81:    @GetMapping("/{modelUuid}")
+AiModelController.java:99:    @GetMapping
+AiModelController.java:126:    @DeleteMapping("/{modelUuid}")
+AiModelController.java:153:    @PostMapping("/chat")
+AiSolutionController.java:38:    @PostMapping("/start")
+AiSolutionController.java:46:    @GetMapping("/{solutionId}")
+AiSolutionController.java:54:    @GetMapping("/infos")
+AiSolutionController.java:62:    @PostMapping("/{solutionId}/{step}/chat")
+AiSolutionController.java:72:    @PostMapping("/{solutionId}/create")
+AiSolutionController.java:80:    @PutMapping("/{solutionId}/{dataKey}")
+AiSolutionController.java:90:    @DeleteMapping("/{solutionId}/{step}/clear")
+AiSolutionController.java:98:    @PostMapping("/{solutionId}/install")
+AiSolutionController.java:107:    @DeleteMapping("/{solutionId}/uninstall")
+AiSolutionController.java:116:    @DeleteMapping("/{solutionId}")
+AiToolController.java:28:    @PostMapping("/resolve-approval")
+-- token providers (keywords):
+2:// SPDX-License-Identifier: BUSL-1.1
+7:import org.springframework.http.HttpHeaders;
+29:class OnPremiseTbAiTokenProvider implements TbAiTokenProvider {
+34:    private final String coreBaseUrl;
+36:    OnPremiseTbAiTokenProvider(SubscriptionService subscriptionService,
+39:                              @Value("${TB_CORE_BASE_URL:}") String coreBaseUrl) {
+43:        this.coreBaseUrl = coreBaseUrl;
+47:    public String getToken(SecurityUser user) {
+48:        return requireAiToken(() -> new ThingsboardRuntimeException("AI is not available for the current subscription plan", ThingsboardErrorCode.PERMISSION_DENIED));
+53:        String origin = StringUtils.isNotEmpty(coreBaseUrl) ? coreBaseUrl : resolveOrigin(user);
+58:    public boolean isTokenAvailable() {
+59:        return subscriptionService.getAiToken() != null;
+2:// SPDX-License-Identifier: BUSL-1.1
+13:import org.thingsboard.ai.common.client.TbAiTokenFactory;
+41:class LocalTbAiTokenProvider implements TbAiTokenProvider {
+43:    private final TbAiTokenFactory tokenFactory;
+46:    private final Cache<UUID, TokenInfo> tokenCache;
+50:    public LocalTbAiTokenProvider(@Value("${TB_AI_JWT_ISSUER:local}") String issuer,
+53:                                  @Value("${cache.tbAiAccessTokens.timeToLiveInMinutes:60}") int cacheTtlMinutes,
+54:                                  @Value("${cache.tbAiAccessTokens.maxSize:20000}") int cacheMaxSize,
+
+=================== Slack notification footprint (how big is adding a channel like Telegram?)
+      4 ./ui-ngx/src/app/shared/components
+      4 ./common/data/src/main/java/org/thingsboard/server/common/data/notification/targets/slack
+      3 ./ui-ngx/src/app/shared/models
+      3 ./ui-ngx/src/app/modules/home/components/rule-node/external
+      3 ./monitoring/src/main/java/org/thingsboard/monitoring/notification/channels/impl
+      3 ./application/src/main/java/org/thingsboard/server/controller
+      2 ./ui-ngx/src/app/modules/home/pages/notification/template/configuration
+      2 ./ui-ngx/src/app/modules/home/pages/notification/sent
+      2 ./ui-ngx/src/app/modules/home/pages/notification/recipient
+      2 ./ui-ngx/src/app/modules/home/pages/admin
+      2 ./ui-ngx/src/app/modules/home/components/widget/lib/home-page
+      2 ./rule-engine/rule-engine-components/src/main/java/org/thingsboard/rule/engine/notification
+      2 ./common/data/src/main/java/org/thingsboard/server/common/data/notification/template
+      2 ./common/data/src/main/java/org/thingsboard/server/common/data/notification/targets
+      2 ./common/data/src/main/java/org/thingsboard/server/common/data/notification/settings
+      1 ./ui-ngx/src/assets/metadata
+      1 ./ui-ngx/src/app/shared
+      1 ./ui-ngx/src/app/modules/home/pages/notification/template
+      1 ./ui-ngx/src/app/modules/home/pages/notification/settings
+      1 ./ui-ngx/src/app/modules/common
+      1 ./ui-ngx/src/app/core/http
+      1 ./rule-engine/rule-engine-api/src/main/java/org/thingsboard/rule/engine/api/notification
+      1 ./rule-engine/rule-engine-api/src/main/java/org/thingsboard/rule/engine/api
+      1 ./monitoring/src/main/resources
+      1 ./monitoring/src/main/java/org/thingsboard/monitoring/notification/incident
+-- mentions of telegram/discord/whatsapp/webhook (non-lock, non-node_modules):
+./ui-ngx/src/assets/metadata/material-icons.json
+(webhook) 7 files
+
+=================== Solution templates framework
+application/src/main/java/org/thingsboard/server/service/solutions: DefaultSolutionService.java SolutionService.java data  application/src/main/java/org/thingsboard/server/service/solutions/data: CreatedAlarmRuleInfo.java CreatedCalculatedFieldInfo.java CreatedEntityInfo.java CreatedRuleChainInfo.java DashboardLinkInfo.java DeviceCredentialsInfo.java EdgeLinkInfo.java HasAppliedToEntity.java SolutionInstallContext.java SolutionValidationResult.java UserCredentialsInfo.java definition emulator names solution values 
+application/src/main/data/json/solutions/water_metering/edge_instructions.md
+application/src/main/data/json/solutions/temperature_sensors/edge_instructions.md
+application/src/main/data/json/solutions/smart_retail/edge_instructions.md
+application/src/main/data/json/solutions/smart_office/edge_instructions.md
+application/src/main/data/json/solutions/air_quality_index/edge_instructions.md
+application/src/main/data/json/solutions/fleet_tracking_old/description.md
+application/src/main/data/json/solutions/fleet_tracking_old/instructions.md
+application/src/main/data/json/solutions/fleet_tracking_old/highlights.md
+application/src/main/data/json/solutions/fleet_tracking_old/edge_instructions.md
+application/src/main/data/json/solutions/smart_irrigation/edge_instructions.md
+application/src/main/data/json/solutions/assisted_living/edge_instructions.md
+-- solution definition files elsewhere:
+application/src/main/data/json/solutions
+application/src/main/java/org/thingsboard/server/service/sync/solution
+application/src/main/java/org/thingsboard/server/service/solutions
+application/src/main/java/org/thingsboard/server/service/solutions/data/solution
+application/src/main/java/org/thingsboard/server/service/ai/solution
+application/src/test/java/org/thingsboard/server/service/sync/solution
+application/src/test/java/org/thingsboard/server/service/solutions
+application/src/test/java/org/thingsboard/server/service/ai/solution
+-- smart_office layout:
+application/src/main/data/json/solutions/smart_office/device_profiles/water_meter.json
+application/src/main/data/json/solutions/smart_office/device_profiles/energy_meter.json
+application/src/main/data/json/solutions/smart_office/device_profiles/smart_sensor.json
+application/src/main/data/json/solutions/smart_office/device_profiles/hvac.json
+application/src/main/data/json/solutions/smart_office/alarm_rules/smart_sensor_high_temperature.json
+application/src/main/data/json/solutions/smart_office/edge_instructions.md
+-- telemetry generator strategies:
+package org.thingsboard.server.service.solutions.data.values;
+
+
+@Data
+@JsonIgnoreProperties(ignoreUnknown = true)
+public class EventValueStrategyDefinition implements ValueStrategyDefinition {
+    private Object normalValue;
+    private Object anomalyValue;
+    private double anomalyChance;
+
+    @Override
+    public ValueStrategyDefinitionType getStrategyType() {
+        return ValueStrategyDefinitionType.EVENT;
+    }
+
+}
+
+=================== Calculated field aggregation functions
+server/common/data/cf/configuration/aggregation/RelatedEntitiesAggregationCalculatedFieldConfiguration.java
+server/common/data/cf/configuration/aggregation/AggFunction.java
+server/common/data/cf/configuration/aggregation/AggInput.java
+server/common/data/cf/configuration/aggregation/single/EntityAggregationCalculatedFieldConfiguration.java
+server/common/data/cf/configuration/aggregation/single/interval/AggIntervalType.java
+server/common/data/cf/configuration/aggregation/single/interval/AggInterval.java
+server/common/data/cf/configuration/aggregation/single/interval/BaseAggInterval.java
+server/common/data/cf/configuration/aggregation/AggMetric.java
+server/common/data/cf/configuration/aggregation/AggKeyInput.java
+server/common/data/cf/configuration/aggregation/AggFunctionInput.java
+server/common/data/cf/configuration/aggregation/single/interval/AggIntervalTest.java
+server/common/data/cf/configuration/aggregation/single/EntityAggregationCalculatedFieldConfigurationTest.java
+server/common/data/cf/configuration/aggregation/RelatedEntitiesAggregationCalculatedFieldConfigurationTest.java
+## common/data/src/main/java/org/thingsboard/server/common/data/cf/configuration/aggregation/AggFunction.java
+package org.thingsboard.server.common.data.cf.configuration.aggregation;
+
+public enum AggFunction {
+    MIN, MAX, SUM, AVG, COUNT, COUNT_UNIQUE
+}
+## common/data/src/main/java/org/thingsboard/server/common/data/cf/configuration/aggregation/AggMetric.java
+package org.thingsboard.server.common.data.cf.configuration.aggregation;
+
+
+@Data
+@JsonInclude(JsonInclude.Include.NON_NULL)
+@JsonIgnoreProperties(ignoreUnknown = true)
+public class AggMetric {
+
+    private AggFunction function;
+    private String filter;
+    private AggInput input;
+    private Double defaultValue;
+
+}
+## common/data/src/main/java/org/thingsboard/server/common/data/cf/configuration/aggregation/AggFunctionInput.java
+package org.thingsboard.server.common.data.cf.configuration.aggregation;
+
+
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+public class AggFunctionInput implements AggInput {
+
+    private String function;
+
+    @Override
+    public String getType() {
+        return "function";
+    }
+
+}
+
+=================== Misc counts
+scada symbol files: 160
+bundled images: 19 ; js_modules: 1 ; js_extensions: 1
+python tools:
+  124 tools/src/main/python/check_yml_file.py
+   24 tools/src/main/python/mqtt-send-telemetry.py
+   45 tools/src/main/python/one-way-ssl-mqtt-client.py
+   40 tools/src/main/python/simple-mqtt-client.py
+   44 tools/src/main/python/two-way-ssl-mqtt-client.py
+  277 total
+hidden top-level:
+. .. .git .github .gitignore 
+build.sh head:
+set -e # exit on any error
+PROJECTS=""
+if [ "$1" ]; then
+  PROJECTS="--projects $1"
+fi
+echo "Building and pushing [amd64,arm64] projects '$PROJECTS' ..."
+echo "HELP: usage ./build.sh [projects]"
+echo "HELP: example ./build.sh msa/web-ui,msa/web-report"
+java -version
+MAVEN_OPTS="-Xmx1024m" NODE_OPTIONS="--max_old_space_size=4096" DOCKER_CLI_EXPERIMENTAL=enabled DOCKER_BUILDKIT=0 \
+mvn -T6 license:format clean install -DskipTests -Dpkg.skip=true \
+  $PROJECTS --also-make
+root pom maven version hints:
+191:        <allure-maven.version>2.12.0</allure-maven.version>
+315:                            <version>3.2.0</version>
+719:                    <version>3.11.0</version>
+740:                    <version>3.2.0</version>
+745:                    <version>3.2.1</version>
+767:                    <version>3.0.0</version>
+824:                    <artifactId>maven-enforcer-plugin</artifactId>
+825:                    <version>3.5.0</version>

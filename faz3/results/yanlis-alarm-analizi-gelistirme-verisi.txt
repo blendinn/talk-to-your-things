@@ -1,0 +1,16 @@
+== data: K1 (varsayılan kampüs ayarı, harmonics=3) yanlış alarm olayları
+toplam: 16 | gün bazında (0=ilk gün): {1: 1, 2: 3, 3: 12}
+yerel saat bazında: {0: 1, 1: 1, 3: 1, 8: 2, 9: 2, 11: 1, 12: 3, 13: 3, 19: 1, 22: 1}
+örnek (seri, başlangıç idx, uzunluk, yerel saat): [(('campus-a-energy', 'power_kw'), 245, 4, 12), (('campus-a-energy', 'power_kw'), 508, 26, 8), (('campus-a-energy', 'power_kw'), 539, 37, 13), (('campus-a-water', 'flow_lpm'), 389, 1, 12), (('campus-a-water', 'flow_lpm'), 511, 22, 8), (('campus-a-water', 'flow_lpm'), 536, 40, 13), (('campus-b-energy', 'power_kw'), 514, 62, 9), (('campus-b-water', 'flow_lpm'), 389, 3, 12), (('campus-b-water', 'flow_lpm'), 512, 8, 9), (('campus-b-water', 'flow_lpm'), 526, 7, 11), (('campus-b-water', 'flow_lpm'), 537, 39, 13), (('campus-yurt-energy', 'power_kw'), 461, 9, 0)]
+uzun yanlış alarmlar (>=12 örnek): [('a-energy', 'power_kw', 508, 26), ('a-energy', 'power_kw', 539, 37), ('a-water', 'flow_lpm', 511, 22), ('a-water', 'flow_lpm', 536, 40), ('b-energy', 'power_kw', 514, 62), ('b-water', 'flow_lpm', 537, 39), ('yurt-energy', 'power_kw', 476, 55), ('yurt-water', 'flow_lpm', 303, 17), ('yurt-water', 'flow_lpm', 464, 61)]
+
+== Harmonik sayısı taraması (yalnızca bu geliştirme veri setinde)
+harmonics | olay | kesinlik | duyarlılık |   F1 | yanlış alarm olayı
+        3 | 13/13 |     0.29 |       0.87 | 0.44 | 16
+        4 | 13/13 |     0.29 |       0.87 | 0.44 | 16
+        6 | 13/13 |     0.29 |       0.87 | 0.44 | 16
+== data: K1 (hat 24 düğüm, ısınma 144) yanlış alarm olayları
+toplam: 16 | gün bazında (0=ilk gün): {1: 1, 2: 3, 3: 12}
+yerel saat bazında: {0: 1, 1: 1, 3: 1, 8: 2, 9: 2, 11: 1, 12: 3, 13: 3, 19: 1, 22: 1}
+örnek (seri, başlangıç idx, uzunluk, yerel saat): [(('campus-a-energy', 'power_kw'), 245, 4, 12), (('campus-a-energy', 'power_kw'), 508, 26, 8), (('campus-a-energy', 'power_kw'), 539, 37, 13), (('campus-a-water', 'flow_lpm'), 389, 1, 12), (('campus-a-water', 'flow_lpm'), 511, 22, 8), (('campus-a-water', 'flow_lpm'), 536, 40, 13), (('campus-b-energy', 'power_kw'), 514, 62, 9), (('campus-b-water', 'flow_lpm'), 389, 3, 12), (('campus-b-water', 'flow_lpm'), 512, 8, 9), (('campus-b-water', 'flow_lpm'), 526, 7, 11), (('campus-b-water', 'flow_lpm'), 537, 39, 13), (('campus-yurt-energy', 'power_kw'), 461, 9, 0)]
+uzun yanlış alarmlar (>=12 örnek): [('a-energy', 'power_kw', 508, 26), ('a-energy', 'power_kw', 539, 37), ('a-water', 'flow_lpm', 511, 22), ('a-water', 'flow_lpm', 536, 40), ('b-energy', 'power_kw', 514, 62), ('b-water', 'flow_lpm', 537, 39), ('yurt-energy', 'power_kw', 476, 55), ('yurt-water', 'flow_lpm', 303, 17), ('yurt-water', 'flow_lpm', 464, 61)]

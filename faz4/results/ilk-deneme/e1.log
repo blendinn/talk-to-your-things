@@ -1,0 +1,39 @@
+ThingsBoard login sayfası: HTTP 200
+root  hedef=  200/sn (10.0/cihaz)  ham: kayıt 100.0% ws 100.0% p50=147.23 p99=3265.25 ms | temperature: kayıt 100.0% ws 100.0% p50=147.23 p99=3265.25 ms | TB=0.187 çekirdek, üreteç=0.061
+ThingsBoard login sayfası: HTTP 200
+min   hedef=   50/sn (2.5/cihaz)  ham: kayıt 100.0% ws 100.0% p50=71.67 p99=151.9 ms | temperature: kayıt 100.0% ws 100.0% p50=71.67 p99=151.9 ms | TB=0.141 çekirdek, üreteç=0.021
+min   hedef=  100/sn (5.0/cihaz)  ham: kayıt 100.0% ws 100.0% p50=92.81 p99=193.39 ms | temperature: kayıt 100.0% ws 100.0% p50=92.81 p99=193.39 ms | TB=0.18 çekirdek, üreteç=0.039
+min   hedef=  200/sn (10.0/cihaz)  ham: kayıt 100.0% ws 100.0% p50=141.86 p99=199.97 ms | temperature: kayıt 100.0% ws 100.0% p50=141.86 p99=199.97 ms | TB=0.193 çekirdek, üreteç=0.066
+min   hedef=  400/sn (20.0/cihaz)  ham: kayıt 100.0% ws 100.0% p50=143.42 p99=199.91 ms | temperature: kayıt 100.0% ws 100.0% p50=143.42 p99=199.91 ms | TB=0.276 çekirdek, üreteç=0.132
+min   hedef=  800/sn (40.0/cihaz)  ham: kayıt 100.0% ws 97.6% p50=139.93 p99=200.63 ms | temperature: kayıt 100.0% ws 97.6% p50=139.93 p99=200.63 ms | TB=0.324 çekirdek, üreteç=0.201
+min   hedef= 1600/sn (80.0/cihaz)  ham: kayıt 100.0% ws 98.5% p50=142.95 p99=201.06 ms | temperature: kayıt 100.0% ws 98.5% p50=142.95 p99=201.06 ms | TB=0.5 çekirdek, üreteç=0.411
+min   hedef= 3200/sn (160.0/cihaz)  ham: kayıt 100.0% ws 100.0% p50=144.92 p99=201.48 ms | temperature: kayıt 100.0% ws 100.0% p50=144.92 p99=201.48 ms | TB=0.753 çekirdek, üreteç=0.718
+min   hedef= 6400/sn (320.0/cihaz)  ham: kayıt 100.0% ws 88.8% p50=148.44 p99=203.0 ms | temperature: kayıt 100.0% ws 88.8% p50=148.44 p99=203.0 ms | TB=1.232 çekirdek, üreteç=1.451
+min   hedef=12800/sn (640.0/cihaz)  ham: kayıt 100.0% ws 97.8% p50=148.48 p99=224.7 ms | temperature: kayıt 100.0% ws 97.8% p50=148.48 p99=224.7 ms | TB=2.235 çekirdek, üreteç=3.016
+root  hedef=   50/sn (2.5/cihaz)  ham: kayıt 100.0% ws 100.0% p50=59.96 p99=181.78 ms | temperature: kayıt 100.0% ws 100.0% p50=59.96 p99=181.78 ms | TB=0.141 çekirdek, üreteç=0.021
+root  hedef=  100/sn (5.0/cihaz)  ham: kayıt 100.0% ws 100.0% p50=99.61 p99=200.35 ms | temperature: kayıt 100.0% ws 100.0% p50=99.61 p99=200.35 ms | TB=0.184 çekirdek, üreteç=0.038
+root  hedef=  200/sn (10.0/cihaz)  ham: kayıt 100.0% ws 100.0% p50=134.88 p99=198.85 ms | temperature: kayıt 100.0% ws 100.0% p50=134.88 p99=198.85 ms | TB=0.246 çekirdek, üreteç=0.081
+root  hedef=  400/sn (20.0/cihaz)  ham: kayıt 100.0% ws 98.7% p50=132.75 p99=199.51 ms | temperature: kayıt 100.0% ws 98.7% p50=132.75 p99=199.51 ms | TB=0.332 çekirdek, üreteç=0.154
+root  hedef=  800/sn (40.0/cihaz)  ham: kayıt 100.0% ws 97.4% p50=138.87 p99=201.15 ms | temperature: kayıt 100.0% ws 97.4% p50=138.87 p99=201.15 ms | TB=0.407 çekirdek, üreteç=0.278
+root  hedef= 1600/sn (80.0/cihaz)  ham: kayıt 100.0% ws 99.7% p50=147.91 p99=2169.95 ms | temperature: kayıt 100.0% ws 99.7% p50=147.91 p99=2169.95 ms | TB=0.559 çekirdek, üreteç=0.473
+root  hedef= 3200/sn (160.0/cihaz)  ham: kayıt 100.0% ws 100.0% p50=153.09 p99=206.13 ms | temperature: kayıt 100.0% ws 100.0% p50=153.09 p99=206.13 ms | TB=0.901 çekirdek, üreteç=0.982
+root  hedef= 6400/sn (320.0/cihaz)  ham: kayıt 100.0% ws 99.7% p50=148.76 p99=379.8 ms | temperature: kayıt 100.0% ws 99.7% p50=148.76 p99=379.8 ms | TB=1.558 çekirdek, üreteç=1.974
+root  hedef=12800/sn (640.0/cihaz)  ham: kayıt 100.0% ws 80.8% p50=150.54 p99=309.12 ms | temperature: kayıt 100.0% ws 80.8% p50=150.54 p99=309.12 ms | TB=2.716 çekirdek, üreteç=3.581
+k1    hedef=   50/sn (2.5/cihaz)  ham: kayıt 100.0% ws 100.0% p50=71.98 p99=183.42 ms | k1_zscore: kayıt 100.0% ws 100.0% p50=85.41 p99=183.59 ms | TB=0.233 çekirdek, üreteç=0.03
+k1    hedef=  100/sn (5.0/cihaz)  ham: kayıt 100.0% ws 100.0% p50=107.52 p99=200.63 ms | k1_zscore: kayıt 100.0% ws 100.0% p50=109.85 p99=200.98 ms | TB=0.283 çekirdek, üreteç=0.052
+k1    hedef=  200/sn (10.0/cihaz)  ham: kayıt 100.0% ws 100.0% p50=136.95 p99=300.66 ms | k1_zscore: kayıt 100.0% ws 100.0% p50=137.0 p99=301.14 ms | TB=0.323 çekirdek, üreteç=0.094
+k1    hedef=  400/sn (20.0/cihaz)  ham: kayıt 100.0% ws 99.8% p50=179.06 p99=292.47 ms | k1_zscore: kayıt 100.0% ws 98.8% p50=179.04 p99=292.77 ms | TB=0.413 çekirdek, üreteç=0.175
+k1    hedef=  800/sn (40.0/cihaz)  ham: kayıt 100.0% ws 90.9% p50=231.51 p99=302.57 ms | k1_zscore: kayıt 100.0% ws 88.6% p50=233.25 p99=303.14 ms | TB=0.53 çekirdek, üreteç=0.294
+k1    hedef= 1600/sn (80.0/cihaz)  ham: kayıt 100.0% ws 97.0% p50=241.92 p99=301.29 ms | k1_zscore: kayıt 100.0% ws 96.7% p50=242.95 p99=302.84 ms | TB=0.895 çekirdek, üreteç=0.655
+k1    hedef= 3200/sn (160.0/cihaz)  ham: kayıt 100.0% ws 99.5% p50=248.35 p99=331.34 ms | k1_zscore: kayıt 100.0% ws 99.4% p50=250.83 p99=334.62 ms | TB=1.263 çekirdek, üreteç=1.049
+k1    hedef= 6400/sn (320.0/cihaz)  ham: kayıt 100.0% ws 97.6% p50=257.17 p99=403.96 ms | k1_zscore: kayıt 100.0% ws 96.8% p50=263.17 p99=432.63 ms | TB=2.345 çekirdek, üreteç=2.191
+k1    hedef=12800/sn (640.0/cihaz)  ham: kayıt 100.0% ws 0.0% p50=None p99=None ms | k1_zscore: kayıt 100.0% ws 0.0% p50=None p99=None ms | TB=3.461 çekirdek, üreteç=3.081
+cf    hedef=   50/sn (2.5/cihaz)  ham: kayıt 100.0% ws 100.0% p50=67.18 p99=124.55 ms | zscore: kayıt 100.0% ws 90.2% p50=595.96 p99=4033.04 ms | TB=0.262 çekirdek, üreteç=0.028
+cf    hedef=  100/sn (5.0/cihaz)  ham: kayıt 100.0% ws 100.0% p50=119.08 p99=199.22 ms | zscore: kayıt 100.0% ws 88.3% p50=676.69 p99=4220.2 ms | TB=0.299 çekirdek, üreteç=0.048
+cf    hedef=  200/sn (10.0/cihaz)  ham: kayıt 100.0% ws 100.0% p50=116.35 p99=197.21 ms | zscore: kayıt 100.0% ws 96.5% p50=695.86 p99=4206.28 ms | TB=0.418 çekirdek, üreteç=0.092
+cf    hedef=  400/sn (20.0/cihaz)  ham: kayıt 100.0% ws 94.2% p50=130.56 p99=201.06 ms | zscore: kayıt 84.0% ws 77.6% p50=636.88 p99=4340.89 ms | TB=0.633 çekirdek, üreteç=0.161
+cf    hedef=  800/sn (40.0/cihaz)  ham: kayıt 100.0% ws 91.1% p50=138.39 p99=201.76 ms | zscore: kayıt 72.8% ws 70.1% p50=522.45 p99=3895.07 ms | TB=1.031 çekirdek, üreteç=0.303
+cf    hedef= 1600/sn (80.0/cihaz)  ham: kayıt 100.0% ws 92.8% p50=133.35 p99=200.12 ms | zscore: kayıt 72.8% ws 70.8% p50=35314.2 p99=98287.18 ms | TB=1.047 çekirdek, üreteç=0.622
+cf    hedef= 3200/sn (160.0/cihaz)  ham: kayıt 100.0% ws 93.0% p50=141.46 p99=202.5 ms | zscore: kayıt 75.0% ws 74.1% p50=57879.54 p99=96486.73 ms | TB=1.162 çekirdek, üreteç=0.895
+  -> cf yolu art arda iki hızda doydu, daha yüksek hızlar atlanıyor
+E1 bitti

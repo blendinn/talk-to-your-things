@@ -1,0 +1,51 @@
+{
+  "chain_id": "cf992010-eebb-11f1-ad6f-a13b9b46ea80",
+  "device_profiles": {
+    "campus-env-sensor": "cfab6f90-eebb-11f1-ad6f-a13b9b46ea80",
+    "campus-energy-meter": "cfb13bf0-eebb-11f1-ad6f-a13b9b46ea80",
+    "campus-water-meter": "cfb69320-eebb-11f1-ad6f-a13b9b46ea80"
+  },
+  "asset_profiles": {
+    "Campus": "cfc427b0-eebb-11f1-ad6f-a13b9b46ea80",
+    "Building": "cfc86d70-eebb-11f1-ad6f-a13b9b46ea80"
+  },
+  "campus_id": "cfcd0150-eebb-11f1-ad6f-a13b9b46ea80",
+  "building_ids": {
+    "A Blok": "cfd2cdb0-eebb-11f1-ad6f-a13b9b46ea80",
+    "B Blok": "cfd67730-eebb-11f1-ad6f-a13b9b46ea80",
+    "Yurt": "cfd9f9a0-eebb-11f1-ad6f-a13b9b46ea80"
+  },
+  "devices": {
+    "campus-a-101-env": "cfe6f1f0-eebb-11f1-ad6f-a13b9b46ea80",
+    "campus-a-201-env": "cfef0840-eebb-11f1-ad6f-a13b9b46ea80",
+    "campus-a-energy": "cff71e90-eebb-11f1-ad6f-a13b9b46ea80",
+    "campus-a-water": "cfff34e0-eebb-11f1-ad6f-a13b9b46ea80",
+    "campus-b-101-env": "d0074b30-eebb-11f1-ad6f-a13b9b46ea80",
+    "campus-b-201-env": "d00ffdc0-eebb-11f1-ad6f-a13b9b46ea80",
+    "campus-b-energy": "d0179ee0-eebb-11f1-ad6f-a13b9b46ea80",
+    "campus-b-water": "d01e55a0-eebb-11f1-ad6f-a13b9b46ea80",
+    "campus-yurt-101-env": "d02644e0-eebb-11f1-ad6f-a13b9b46ea80",
+    "campus-yurt-201-env": "d02d97e0-eebb-11f1-ad6f-a13b9b46ea80",
+    "campus-yurt-energy": "d03475b0-eebb-11f1-ad6f-a13b9b46ea80",
+    "campus-yurt-water": "d03a9030-eebb-11f1-ad6f-a13b9b46ea80"
+  },
+  "cf_ids": {
+    "env": [
+      "9f483250-f417-11f1-8ece-7d2e168e0b60",
+      "9f4aa350-f417-11f1-8ece-7d2e168e0b60"
+    ],
+    "energy": [
+      "9f52b9a0-f417-11f1-8ece-7d2e168e0b60"
+    ],
+    "water": [
+      "9f5a0ca0-f417-11f1-8ece-7d2e168e0b60"
+    ],
+    "building": [
+      "9f630d50-f417-11f1-8ece-7d2e168e0b60",
+      "9f653030-f417-11f1-8ece-7d2e168e0b60"
+    ],
+    "campus": [
+      "9f6d6d90-f417-11f1-8ece-7d2e168e0b60"
+    ]
+  }
+}

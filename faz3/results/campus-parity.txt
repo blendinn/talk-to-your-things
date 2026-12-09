@@ -1,0 +1,2 @@
+PARITY data: 12 seri, 6912 örnek, max|dz|=0.000e+00, flag_diff=0, rule_diff=0
+PARITY data_s2: 12 seri, 6912 örnek, max|dz|=0.000e+00, flag_diff=0, rule_diff=0

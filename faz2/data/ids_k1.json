@@ -1,0 +1,14 @@
+{
+  "chain_id": "cf3ea400-eebb-11f1-ad6f-a13b9b46ea80",
+  "profile_id": "cf5a6960-eebb-11f1-ad6f-a13b9b46ea80",
+  "devices": {
+    "anomaly-sensor-k1-a": {
+      "id": "cf5e6100-eebb-11f1-ad6f-a13b9b46ea80",
+      "token_file": "data/device_token_k1_a.local"
+    },
+    "anomaly-sensor-k1-b": {
+      "id": "cf6788c0-eebb-11f1-ad6f-a13b9b46ea80",
+      "token_file": "data_b/device_token_k1_b.local"
+    }
+  }
+}

@@ -1,0 +1,4 @@
+﻿# Yerel kimlik/erişim bilgileri ve türev dosyalar herkese açık depoya girmesin
+config.local.env
+data/device_token.local
+__pycache__/

@@ -1,0 +1,913 @@
+{
+  "completeness": [
+    6912,
+    6912
+  ],
+  "parity": {
+    "max_dz": 0.0,
+    "flag_diff": 0
+  },
+  "tüm seriler": [
+    {
+      "name": "K0 (z-skoru, çevrimdışı)",
+      "point": {
+        "tp": 15,
+        "fp": 465,
+        "fn": 189,
+        "tn": 5631,
+        "precision": 0.03125,
+        "recall": 0.07352941176470588,
+        "f1": 0.043859649122807015
+      },
+      "event": {
+        "detected": 10,
+        "total": 13,
+        "by_type": {
+          "spike": [
+            6,
+            6
+          ],
+          "level_shift": [
+            2,
+            4
+          ],
+          "drift": [
+            1,
+            2
+          ],
+          "stuck": [
+            1,
+            1
+          ]
+        },
+        "median_delay_min": 0,
+        "false_episodes": 85,
+        "false_episodes_per_day": 1.9428571428571428,
+        "detail": [
+          {
+            "id": 1,
+            "type": "drift",
+            "start": 239,
+            "length": 24,
+            "detected": false,
+            "delay_min": null
+          },
+          {
+            "id": 2,
+            "type": "stuck",
+            "start": 664,
+            "length": 12,
+            "detected": true,
+            "delay_min": 80
+          },
+          {
+            "id": 6,
+            "type": "spike",
+            "start": 1209,
+            "length": 1,
+            "detected": true,
+            "delay_min": 0
+          },
+          {
+            "id": 7,
+            "type": "level_shift",
+            "start": 1369,
+            "length": 18,
+            "detected": false,
+            "delay_min": null
+          },
+          {
+            "id": 10,
+            "type": "level_shift",
+            "start": 1664,
+            "length": 60,
+            "detected": true,
+            "delay_min": 600
+          },
+          {
+            "id": 3,
+            "type": "level_shift",
+            "start": 2389,
+            "length": 18,
+            "detected": true,
+            "delay_min": 0
+          },
+          {
+            "id": 8,
+            "type": "drift",
+            "start": 3419,
+            "length": 30,
+            "detected": true,
+            "delay_min": 290
+          },
+          {
+            "id": 11,
+            "type": "spike",
+            "start": 3894,
+            "length": 1,
+            "detected": true,
+            "delay_min": 0
+          },
+          {
+            "id": 12,
+            "type": "spike",
+            "start": 4134,
+            "length": 1,
+            "detected": true,
+            "delay_min": 0
+          },
+          {
+            "id": 4,
+            "type": "spike",
+            "start": 4389,
+            "length": 1,
+            "detected": true,
+            "delay_min": 0
+          },
+          {
+            "id": 5,
+            "type": "spike",
+            "start": 4639,
+            "length": 1,
+            "detected": true,
+            "delay_min": 0
+          },
+          {
+            "id": 9,
+            "type": "spike",
+            "start": 5659,
+            "length": 1,
+            "detected": true,
+            "delay_min": 0
+          },
+          {
+            "id": 13,
+            "type": "level_shift",
+            "start": 6114,
+            "length": 36,
+            "detected": false,
+            "delay_min": null
+          }
+        ]
+      },
+      "type_point_recall": {
+        "spike": [
+          6,
+          6
+        ],
+        "level_shift": [
+          4,
+          132
+        ],
+        "drift": [
+          1,
+          54
+        ],
+        "stuck": [
+          4,
+          12
+        ]
+      }
+    },
+    {
+      "name": "K1 (platform düğümü)",
+      "point": {
+        "tp": 178,
+        "fp": 427,
+        "fn": 26,
+        "tn": 5669,
+        "precision": 0.29421487603305785,
+        "recall": 0.8725490196078431,
+        "f1": 0.44004944375772564
+      },
+      "event": {
+        "detected": 13,
+        "total": 13,
+        "by_type": {
+          "spike": [
+            6,
+            6
+          ],
+          "level_shift": [
+            4,
+            4
+          ],
+          "drift": [
+            2,
+            2
+          ],
+          "stuck": [
+            1,
+            1
+          ]
+        },
+        "median_delay_min": 0,
+        "false_episodes": 16,
+        "false_episodes_per_day": 0.3657142857142857,
+        "detail": [
+          {
+            "id": 1,
+            "type": "drift",
+            "start": 239,
+            "length": 24,
+            "detected": true,
+            "delay_min": 40
+          },
+          {
+            "id": 2,
+            "type": "stuck",
+            "start": 664,
+            "length": 12,
+            "detected": true,
+            "delay_min": 40
+          },
+          {
+            "id": 6,
+            "type": "spike",
+            "start": 1209,
+            "length": 1,
+            "detected": true,
+            "delay_min": 0
+          },
+          {
+            "id": 7,
+            "type": "level_shift",
+            "start": 1369,
+            "length": 18,
+            "detected": true,
+            "delay_min": 0
+          },
+          {
+            "id": 10,
+            "type": "level_shift",
+            "start": 1664,
+            "length": 60,
+            "detected": true,
+            "delay_min": 120
+          },
+          {
+            "id": 3,
+            "type": "level_shift",
+            "start": 2389,
+            "length": 18,
+            "detected": true,
+            "delay_min": 0
+          },
+          {
+            "id": 8,
+            "type": "drift",
+            "start": 3419,
+            "length": 30,
+            "detected": true,
+            "delay_min": 60
+          },
+          {
+            "id": 11,
+            "type": "spike",
+            "start": 3894,
+            "length": 1,
+            "detected": true,
+            "delay_min": 0
+          },
+          {
+            "id": 12,
+            "type": "spike",
+            "start": 4134,
+            "length": 1,
+            "detected": true,
+            "delay_min": 0
+          },
+          {
+            "id": 4,
+            "type": "spike",
+            "start": 4389,
+            "length": 1,
+            "detected": true,
+            "delay_min": 0
+          },
+          {
+            "id": 5,
+            "type": "spike",
+            "start": 4639,
+            "length": 1,
+            "detected": true,
+            "delay_min": 0
+          },
+          {
+            "id": 9,
+            "type": "spike",
+            "start": 5659,
+            "length": 1,
+            "detected": true,
+            "delay_min": 0
+          },
+          {
+            "id": 13,
+            "type": "level_shift",
+            "start": 6114,
+            "length": 36,
+            "detected": true,
+            "delay_min": 0
+          }
+        ]
+      },
+      "type_point_recall": {
+        "spike": [
+          6,
+          6
+        ],
+        "level_shift": [
+          120,
+          132
+        ],
+        "drift": [
+          44,
+          54
+        ],
+        "stuck": [
+          8,
+          12
+        ]
+      }
+    }
+  ],
+  "yalnızca temperature": [
+    {
+      "name": "K0 (z-skoru, çevrimdışı)",
+      "point": {
+        "tp": 10,
+        "fp": 100,
+        "fn": 46,
+        "tn": 2994,
+        "precision": 0.09090909090909091,
+        "recall": 0.17857142857142858,
+        "f1": 0.12048192771084339
+      },
+      "event": {
+        "detected": 4,
+        "total": 5,
+        "by_type": {
+          "spike": [
+            2,
+            2
+          ],
+          "level_shift": [
+            1,
+            1
+          ],
+          "drift": [
+            0,
+            1
+          ],
+          "stuck": [
+            1,
+            1
+          ]
+        },
+        "median_delay_min": 0,
+        "false_episodes": 41,
+        "false_episodes_per_day": 1.8742857142857143,
+        "detail": [
+          {
+            "id": 1,
+            "type": "drift",
+            "start": 239,
+            "length": 24,
+            "detected": false,
+            "delay_min": null
+          },
+          {
+            "id": 2,
+            "type": "stuck",
+            "start": 664,
+            "length": 12,
+            "detected": true,
+            "delay_min": 80
+          },
+          {
+            "id": 3,
+            "type": "level_shift",
+            "start": 1339,
+            "length": 18,
+            "detected": true,
+            "delay_min": 0
+          },
+          {
+            "id": 4,
+            "type": "spike",
+            "start": 2289,
+            "length": 1,
+            "detected": true,
+            "delay_min": 0
+          },
+          {
+            "id": 5,
+            "type": "spike",
+            "start": 2539,
+            "length": 1,
+            "detected": true,
+            "delay_min": 0
+          }
+        ]
+      },
+      "type_point_recall": {
+        "spike": [
+          2,
+          2
+        ],
+        "level_shift": [
+          4,
+          18
+        ],
+        "drift": [
+          0,
+          24
+        ],
+        "stuck": [
+          4,
+          12
+        ]
+      }
+    },
+    {
+      "name": "K1 (platform düğümü)",
+      "point": {
+        "tp": 48,
+        "fp": 14,
+        "fn": 8,
+        "tn": 3080,
+        "precision": 0.7741935483870968,
+        "recall": 0.8571428571428571,
+        "f1": 0.8135593220338982
+      },
+      "event": {
+        "detected": 5,
+        "total": 5,
+        "by_type": {
+          "spike": [
+            2,
+            2
+          ],
+          "level_shift": [
+            1,
+            1
+          ],
+          "drift": [
+            1,
+            1
+          ],
+          "stuck": [
+            1,
+            1
+          ]
+        },
+        "median_delay_min": 0,
+        "false_episodes": 0,
+        "false_episodes_per_day": 0.0,
+        "detail": [
+          {
+            "id": 1,
+            "type": "drift",
+            "start": 239,
+            "length": 24,
+            "detected": true,
+            "delay_min": 40
+          },
+          {
+            "id": 2,
+            "type": "stuck",
+            "start": 664,
+            "length": 12,
+            "detected": true,
+            "delay_min": 40
+          },
+          {
+            "id": 3,
+            "type": "level_shift",
+            "start": 1339,
+            "length": 18,
+            "detected": true,
+            "delay_min": 0
+          },
+          {
+            "id": 4,
+            "type": "spike",
+            "start": 2289,
+            "length": 1,
+            "detected": true,
+            "delay_min": 0
+          },
+          {
+            "id": 5,
+            "type": "spike",
+            "start": 2539,
+            "length": 1,
+            "detected": true,
+            "delay_min": 0
+          }
+        ]
+      },
+      "type_point_recall": {
+        "spike": [
+          2,
+          2
+        ],
+        "level_shift": [
+          18,
+          18
+        ],
+        "drift": [
+          20,
+          24
+        ],
+        "stuck": [
+          8,
+          12
+        ]
+      }
+    }
+  ],
+  "yalnızca power_kw": [
+    {
+      "name": "K0 (z-skoru, çevrimdışı)",
+      "point": {
+        "tp": 3,
+        "fp": 179,
+        "fn": 47,
+        "tn": 1346,
+        "precision": 0.016483516483516484,
+        "recall": 0.06,
+        "f1": 0.025862068965517244
+      },
+      "event": {
+        "detected": 3,
+        "total": 4,
+        "by_type": {
+          "spike": [
+            2,
+            2
+          ],
+          "level_shift": [
+            0,
+            1
+          ],
+          "drift": [
+            1,
+            1
+          ],
+          "stuck": [
+            0,
+            0
+          ]
+        },
+        "median_delay_min": 0,
+        "false_episodes": 23,
+        "false_episodes_per_day": 2.1028571428571428,
+        "detail": [
+          {
+            "id": 6,
+            "type": "spike",
+            "start": 159,
+            "length": 1,
+            "detected": true,
+            "delay_min": 0
+          },
+          {
+            "id": 7,
+            "type": "level_shift",
+            "start": 319,
+            "length": 18,
+            "detected": false,
+            "delay_min": null
+          },
+          {
+            "id": 8,
+            "type": "drift",
+            "start": 794,
+            "length": 30,
+            "detected": true,
+            "delay_min": 290
+          },
+          {
+            "id": 9,
+            "type": "spike",
+            "start": 1459,
+            "length": 1,
+            "detected": true,
+            "delay_min": 0
+          }
+        ]
+      },
+      "type_point_recall": {
+        "spike": [
+          2,
+          2
+        ],
+        "level_shift": [
+          0,
+          18
+        ],
+        "drift": [
+          1,
+          30
+        ],
+        "stuck": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "K1 (platform düğümü)",
+      "point": {
+        "tp": 44,
+        "fp": 205,
+        "fn": 6,
+        "tn": 1320,
+        "precision": 0.17670682730923695,
+        "recall": 0.88,
+        "f1": 0.294314381270903
+      },
+      "event": {
+        "detected": 4,
+        "total": 4,
+        "by_type": {
+          "spike": [
+            2,
+            2
+          ],
+          "level_shift": [
+            1,
+            1
+          ],
+          "drift": [
+            1,
+            1
+          ],
+          "stuck": [
+            0,
+            0
+          ]
+        },
+        "median_delay_min": 0,
+        "false_episodes": 6,
+        "false_episodes_per_day": 0.5485714285714286,
+        "detail": [
+          {
+            "id": 6,
+            "type": "spike",
+            "start": 159,
+            "length": 1,
+            "detected": true,
+            "delay_min": 0
+          },
+          {
+            "id": 7,
+            "type": "level_shift",
+            "start": 319,
+            "length": 18,
+            "detected": true,
+            "delay_min": 0
+          },
+          {
+            "id": 8,
+            "type": "drift",
+            "start": 794,
+            "length": 30,
+            "detected": true,
+            "delay_min": 60
+          },
+          {
+            "id": 9,
+            "type": "spike",
+            "start": 1459,
+            "length": 1,
+            "detected": true,
+            "delay_min": 0
+          }
+        ]
+      },
+      "type_point_recall": {
+        "spike": [
+          2,
+          2
+        ],
+        "level_shift": [
+          18,
+          18
+        ],
+        "drift": [
+          24,
+          30
+        ],
+        "stuck": [
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "yalnızca flow_lpm": [
+    {
+      "name": "K0 (z-skoru, çevrimdışı)",
+      "point": {
+        "tp": 2,
+        "fp": 186,
+        "fn": 96,
+        "tn": 1291,
+        "precision": 0.010638297872340425,
+        "recall": 0.02040816326530612,
+        "f1": 0.013986013986013986
+      },
+      "event": {
+        "detected": 3,
+        "total": 4,
+        "by_type": {
+          "spike": [
+            2,
+            2
+          ],
+          "level_shift": [
+            1,
+            2
+          ],
+          "drift": [
+            0,
+            0
+          ],
+          "stuck": [
+            0,
+            0
+          ]
+        },
+        "median_delay_min": 0,
+        "false_episodes": 21,
+        "false_episodes_per_day": 1.92,
+        "detail": [
+          {
+            "id": 10,
+            "type": "level_shift",
+            "start": 89,
+            "length": 60,
+            "detected": true,
+            "delay_min": 600
+          },
+          {
+            "id": 11,
+            "type": "spike",
+            "start": 744,
+            "length": 1,
+            "detected": true,
+            "delay_min": 0
+          },
+          {
+            "id": 12,
+            "type": "spike",
+            "start": 984,
+            "length": 1,
+            "detected": true,
+            "delay_min": 0
+          },
+          {
+            "id": 13,
+            "type": "level_shift",
+            "start": 1389,
+            "length": 36,
+            "detected": false,
+            "delay_min": null
+          }
+        ]
+      },
+      "type_point_recall": {
+        "spike": [
+          2,
+          2
+        ],
+        "level_shift": [
+          0,
+          96
+        ],
+        "drift": [
+          0,
+          0
+        ],
+        "stuck": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "K1 (platform düğümü)",
+      "point": {
+        "tp": 86,
+        "fp": 208,
+        "fn": 12,
+        "tn": 1269,
+        "precision": 0.2925170068027211,
+        "recall": 0.8775510204081632,
+        "f1": 0.4387755102040817
+      },
+      "event": {
+        "detected": 4,
+        "total": 4,
+        "by_type": {
+          "spike": [
+            2,
+            2
+          ],
+          "level_shift": [
+            2,
+            2
+          ],
+          "drift": [
+            0,
+            0
+          ],
+          "stuck": [
+            0,
+            0
+          ]
+        },
+        "median_delay_min": 0,
+        "false_episodes": 10,
+        "false_episodes_per_day": 0.9142857142857143,
+        "detail": [
+          {
+            "id": 10,
+            "type": "level_shift",
+            "start": 89,
+            "length": 60,
+            "detected": true,
+            "delay_min": 120
+          },
+          {
+            "id": 11,
+            "type": "spike",
+            "start": 744,
+            "length": 1,
+            "detected": true,
+            "delay_min": 0
+          },
+          {
+            "id": 12,
+            "type": "spike",
+            "start": 984,
+            "length": 1,
+            "detected": true,
+            "delay_min": 0
+          },
+          {
+            "id": 13,
+            "type": "level_shift",
+            "start": 1389,
+            "length": 36,
+            "detected": true,
+            "delay_min": 0
+          }
+        ]
+      },
+      "type_point_recall": {
+        "spike": [
+          2,
+          2
+        ],
+        "level_shift": [
+          84,
+          96
+        ],
+        "drift": [
+          0,
+          0
+        ],
+        "stuck": [
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "alarms": {
+    "by_type": {
+      "High CO2": 16,
+      "Temperature anomaly (K1)": 5,
+      "Power anomaly (K1)": 8,
+      "Water flow anomaly (K1)": 16
+    },
+    "flag_runs": 29,
+    "runs_with_alarm": 29,
+    "events_covered_by_alarm": [
+      13,
+      13
+    ],
+    "events_alarm_start_in_window": [
+      11,
+      13
+    ]
+  },
+  "aggregation": {
+    "max_rel_building_vs_meter": 0.00015870496746556287,
+    "campus_points": 576,
+    "campus_vs_sum_max_abs": 5.684341886080802e-14
+  }
+}

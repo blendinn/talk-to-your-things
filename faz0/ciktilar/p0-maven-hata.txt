@@ -1,0 +1,47 @@
+### 1/4 apt: openjdk-25-jdk-headless (+git, curl)   (t+0s)
+javac 25.0.5.1
+### 2/4 Maven 3.9.16 official binary (sha512 from downloads.apache.org)   (t+33s)
+expected: 831a8591fe20c8243b1dbe7d71e3244f...
+actual  : 831a8591fe20c8243b1dbe7d71e3244f...
+Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)
+Maven home: /opt/maven
+Java version: 25.0.5.1, vendor: Ubuntu, runtime: /usr/lib/jvm/java-25-openjdk-amd64
+Default locale: en, platform encoding: UTF-8
+### 3/4 clone thingsboard/rule-node-examples @ release-4.4   (t+36s)
+Cloning into 'rule-node-examples'...
+e44434b 2026-10-30 Merge pull request #71 from thingsboard/release-4.4.0.2
+### 4/4 mvn clean install (unit tests + enforcer + license-header check)   (t+37s)
+!!! BUILD FAILED - last 80 log lines:
+[INFO] Scanning for projects...
+[ERROR] [ERROR] Some problems were encountered while processing the POMs:
+[ERROR] Non-resolvable import POM: The following artifacts could not be resolved: org.thingsboard:thingsboard:pom:4.4.0.2 (absent): Could not transfer artifact org.thingsboard:thingsboard:pom:4.4.0.2 from/to thingsboard-repo (https://repo.thingsboard.io/artifactory/libs-release-public): Connect to repo.thingsboard.io:443 [repo.thingsboard.io/54.69.119.201] failed: Connect timed out @ line 80, column 25
+[ERROR] 'dependencies.dependency.version' for org.thingsboard.common:data:jar is missing. @ line 35, column 21
+[ERROR] 'dependencies.dependency.version' for org.thingsboard.common:message:jar is missing. @ line 40, column 21
+[ERROR] 'dependencies.dependency.version' for org.thingsboard.common:util:jar is missing. @ line 45, column 21
+[ERROR] 'dependencies.dependency.version' for org.thingsboard.common:dao-api:jar is missing. @ line 50, column 21
+[ERROR] 'dependencies.dependency.version' for org.thingsboard.rule-engine:rule-engine-api:jar is missing. @ line 55, column 21
+[ERROR] 'dependencies.dependency.version' for org.projectlombok:lombok:jar is missing. @ line 60, column 21
+[ERROR] 'dependencies.dependency.version' for org.springframework.boot:spring-boot-starter-test:jar is missing. @ line 66, column 21
+[ERROR] 'dependencies.dependency.version' for io.netty:netty-transport:jar is missing. @ line 71, column 21
+ @ 
+[ERROR] The build could not read 1 project -> [Help 1]
+[ERROR]   
+[ERROR]   The project com.custom-nodes.tb:rule-engine:1.0.0 (/opt/tbsrc/rule-node-examples/pom.xml) has 9 errors
+[ERROR]     Non-resolvable import POM: The following artifacts could not be resolved: org.thingsboard:thingsboard:pom:4.4.0.2 (absent): Could not transfer artifact org.thingsboard:thingsboard:pom:4.4.0.2 from/to thingsboard-repo (https://repo.thingsboard.io/artifactory/libs-release-public): Connect to repo.thingsboard.io:443 [repo.thingsboard.io/54.69.119.201] failed: Connect timed out @ line 80, column 25 -> [Help 2]
+[ERROR]     'dependencies.dependency.version' for org.thingsboard.common:data:jar is missing. @ line 35, column 21
+[ERROR]     'dependencies.dependency.version' for org.thingsboard.common:message:jar is missing. @ line 40, column 21
+[ERROR]     'dependencies.dependency.version' for org.thingsboard.common:util:jar is missing. @ line 45, column 21
+[ERROR]     'dependencies.dependency.version' for org.thingsboard.common:dao-api:jar is missing. @ line 50, column 21
+[ERROR]     'dependencies.dependency.version' for org.thingsboard.rule-engine:rule-engine-api:jar is missing. @ line 55, column 21
+[ERROR]     'dependencies.dependency.version' for org.projectlombok:lombok:jar is missing. @ line 60, column 21
+[ERROR]     'dependencies.dependency.version' for org.springframework.boot:spring-boot-starter-test:jar is missing. @ line 66, column 21
+[ERROR]     'dependencies.dependency.version' for io.netty:netty-transport:jar is missing. @ line 71, column 21
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/ProjectBuildingException
+[ERROR] [Help 2] http://cwiki.apache.org/confluence/display/MAVEN/UnresolvableModelException
+
+[exited with code 1]

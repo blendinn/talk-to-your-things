@@ -1,0 +1,882 @@
+{
+  "tüm seriler": [
+    {
+      "name": "K0 (z-skoru)",
+      "point": {
+        "tp": 42,
+        "fp": 420,
+        "fn": 162,
+        "tn": 5676,
+        "precision": 0.09090909090909091,
+        "recall": 0.20588235294117646,
+        "f1": 0.12612612612612614
+      },
+      "event": {
+        "detected": 11,
+        "total": 13,
+        "by_type": {
+          "spike": [
+            5,
+            6
+          ],
+          "level_shift": [
+            3,
+            4
+          ],
+          "drift": [
+            2,
+            2
+          ],
+          "stuck": [
+            1,
+            1
+          ]
+        },
+        "median_delay_min": 0,
+        "false_episodes": 77,
+        "false_episodes_per_day": 1.76,
+        "detail": [
+          {
+            "id": 1,
+            "type": "drift",
+            "start": 262,
+            "length": 24,
+            "detected": true,
+            "delay_min": 200
+          },
+          {
+            "id": 2,
+            "type": "stuck",
+            "start": 687,
+            "length": 12,
+            "detected": true,
+            "delay_min": 80
+          },
+          {
+            "id": 6,
+            "type": "spike",
+            "start": 1232,
+            "length": 1,
+            "detected": false,
+            "delay_min": null
+          },
+          {
+            "id": 7,
+            "type": "level_shift",
+            "start": 1392,
+            "length": 18,
+            "detected": false,
+            "delay_min": null
+          },
+          {
+            "id": 10,
+            "type": "level_shift",
+            "start": 1687,
+            "length": 60,
+            "detected": true,
+            "delay_min": 430
+          },
+          {
+            "id": 3,
+            "type": "level_shift",
+            "start": 2412,
+            "length": 18,
+            "detected": true,
+            "delay_min": 0
+          },
+          {
+            "id": 8,
+            "type": "drift",
+            "start": 3442,
+            "length": 30,
+            "detected": true,
+            "delay_min": 40
+          },
+          {
+            "id": 11,
+            "type": "spike",
+            "start": 3917,
+            "length": 1,
+            "detected": true,
+            "delay_min": 0
+          },
+          {
+            "id": 12,
+            "type": "spike",
+            "start": 4157,
+            "length": 1,
+            "detected": true,
+            "delay_min": 0
+          },
+          {
+            "id": 4,
+            "type": "spike",
+            "start": 4412,
+            "length": 1,
+            "detected": true,
+            "delay_min": 0
+          },
+          {
+            "id": 5,
+            "type": "spike",
+            "start": 4662,
+            "length": 1,
+            "detected": true,
+            "delay_min": 0
+          },
+          {
+            "id": 9,
+            "type": "spike",
+            "start": 5682,
+            "length": 1,
+            "detected": true,
+            "delay_min": 0
+          },
+          {
+            "id": 13,
+            "type": "level_shift",
+            "start": 6137,
+            "length": 36,
+            "detected": true,
+            "delay_min": 0
+          }
+        ]
+      },
+      "type_point_recall": {
+        "spike": [
+          5,
+          6
+        ],
+        "level_shift": [
+          19,
+          132
+        ],
+        "drift": [
+          14,
+          54
+        ],
+        "stuck": [
+          4,
+          12
+        ]
+      }
+    },
+    {
+      "name": "K1 (düğüm)",
+      "point": {
+        "tp": 181,
+        "fp": 83,
+        "fn": 23,
+        "tn": 6013,
+        "precision": 0.6856060606060606,
+        "recall": 0.8872549019607843,
+        "f1": 0.7735042735042734
+      },
+      "event": {
+        "detected": 13,
+        "total": 13,
+        "by_type": {
+          "spike": [
+            6,
+            6
+          ],
+          "level_shift": [
+            4,
+            4
+          ],
+          "drift": [
+            2,
+            2
+          ],
+          "stuck": [
+            1,
+            1
+          ]
+        },
+        "median_delay_min": 0,
+        "false_episodes": 16,
+        "false_episodes_per_day": 0.3657142857142857,
+        "detail": [
+          {
+            "id": 1,
+            "type": "drift",
+            "start": 262,
+            "length": 24,
+            "detected": true,
+            "delay_min": 40
+          },
+          {
+            "id": 2,
+            "type": "stuck",
+            "start": 687,
+            "length": 12,
+            "detected": true,
+            "delay_min": 40
+          },
+          {
+            "id": 6,
+            "type": "spike",
+            "start": 1232,
+            "length": 1,
+            "detected": true,
+            "delay_min": 0
+          },
+          {
+            "id": 7,
+            "type": "level_shift",
+            "start": 1392,
+            "length": 18,
+            "detected": true,
+            "delay_min": 0
+          },
+          {
+            "id": 10,
+            "type": "level_shift",
+            "start": 1687,
+            "length": 60,
+            "detected": true,
+            "delay_min": 80
+          },
+          {
+            "id": 3,
+            "type": "level_shift",
+            "start": 2412,
+            "length": 18,
+            "detected": true,
+            "delay_min": 0
+          },
+          {
+            "id": 8,
+            "type": "drift",
+            "start": 3442,
+            "length": 30,
+            "detected": true,
+            "delay_min": 70
+          },
+          {
+            "id": 11,
+            "type": "spike",
+            "start": 3917,
+            "length": 1,
+            "detected": true,
+            "delay_min": 0
+          },
+          {
+            "id": 12,
+            "type": "spike",
+            "start": 4157,
+            "length": 1,
+            "detected": true,
+            "delay_min": 0
+          },
+          {
+            "id": 4,
+            "type": "spike",
+            "start": 4412,
+            "length": 1,
+            "detected": true,
+            "delay_min": 0
+          },
+          {
+            "id": 5,
+            "type": "spike",
+            "start": 4662,
+            "length": 1,
+            "detected": true,
+            "delay_min": 0
+          },
+          {
+            "id": 9,
+            "type": "spike",
+            "start": 5682,
+            "length": 1,
+            "detected": true,
+            "delay_min": 0
+          },
+          {
+            "id": 13,
+            "type": "level_shift",
+            "start": 6137,
+            "length": 36,
+            "detected": true,
+            "delay_min": 0
+          }
+        ]
+      },
+      "type_point_recall": {
+        "spike": [
+          6,
+          6
+        ],
+        "level_shift": [
+          124,
+          132
+        ],
+        "drift": [
+          43,
+          54
+        ],
+        "stuck": [
+          8,
+          12
+        ]
+      }
+    }
+  ],
+  "yalnızca temperature": [
+    {
+      "name": "K0 (z-skoru)",
+      "point": {
+        "tp": 11,
+        "fp": 97,
+        "fn": 45,
+        "tn": 2997,
+        "precision": 0.10185185185185185,
+        "recall": 0.19642857142857142,
+        "f1": 0.13414634146341461
+      },
+      "event": {
+        "detected": 5,
+        "total": 5,
+        "by_type": {
+          "spike": [
+            2,
+            2
+          ],
+          "level_shift": [
+            1,
+            1
+          ],
+          "drift": [
+            1,
+            1
+          ],
+          "stuck": [
+            1,
+            1
+          ]
+        },
+        "median_delay_min": 0,
+        "false_episodes": 36,
+        "false_episodes_per_day": 1.6457142857142857,
+        "detail": [
+          {
+            "id": 1,
+            "type": "drift",
+            "start": 262,
+            "length": 24,
+            "detected": true,
+            "delay_min": 200
+          },
+          {
+            "id": 2,
+            "type": "stuck",
+            "start": 687,
+            "length": 12,
+            "detected": true,
+            "delay_min": 80
+          },
+          {
+            "id": 3,
+            "type": "level_shift",
+            "start": 1362,
+            "length": 18,
+            "detected": true,
+            "delay_min": 0
+          },
+          {
+            "id": 4,
+            "type": "spike",
+            "start": 2312,
+            "length": 1,
+            "detected": true,
+            "delay_min": 0
+          },
+          {
+            "id": 5,
+            "type": "spike",
+            "start": 2562,
+            "length": 1,
+            "detected": true,
+            "delay_min": 0
+          }
+        ]
+      },
+      "type_point_recall": {
+        "spike": [
+          2,
+          2
+        ],
+        "level_shift": [
+          4,
+          18
+        ],
+        "drift": [
+          1,
+          24
+        ],
+        "stuck": [
+          4,
+          12
+        ]
+      }
+    },
+    {
+      "name": "K1 (düğüm)",
+      "point": {
+        "tp": 48,
+        "fp": 23,
+        "fn": 8,
+        "tn": 3071,
+        "precision": 0.676056338028169,
+        "recall": 0.8571428571428571,
+        "f1": 0.7559055118110235
+      },
+      "event": {
+        "detected": 5,
+        "total": 5,
+        "by_type": {
+          "spike": [
+            2,
+            2
+          ],
+          "level_shift": [
+            1,
+            1
+          ],
+          "drift": [
+            1,
+            1
+          ],
+          "stuck": [
+            1,
+            1
+          ]
+        },
+        "median_delay_min": 0,
+        "false_episodes": 3,
+        "false_episodes_per_day": 0.13714285714285715,
+        "detail": [
+          {
+            "id": 1,
+            "type": "drift",
+            "start": 262,
+            "length": 24,
+            "detected": true,
+            "delay_min": 40
+          },
+          {
+            "id": 2,
+            "type": "stuck",
+            "start": 687,
+            "length": 12,
+            "detected": true,
+            "delay_min": 40
+          },
+          {
+            "id": 3,
+            "type": "level_shift",
+            "start": 1362,
+            "length": 18,
+            "detected": true,
+            "delay_min": 0
+          },
+          {
+            "id": 4,
+            "type": "spike",
+            "start": 2312,
+            "length": 1,
+            "detected": true,
+            "delay_min": 0
+          },
+          {
+            "id": 5,
+            "type": "spike",
+            "start": 2562,
+            "length": 1,
+            "detected": true,
+            "delay_min": 0
+          }
+        ]
+      },
+      "type_point_recall": {
+        "spike": [
+          2,
+          2
+        ],
+        "level_shift": [
+          18,
+          18
+        ],
+        "drift": [
+          20,
+          24
+        ],
+        "stuck": [
+          8,
+          12
+        ]
+      }
+    }
+  ],
+  "yalnızca power_kw": [
+    {
+      "name": "K0 (z-skoru)",
+      "point": {
+        "tp": 14,
+        "fp": 159,
+        "fn": 36,
+        "tn": 1366,
+        "precision": 0.08092485549132948,
+        "recall": 0.28,
+        "f1": 0.12556053811659193
+      },
+      "event": {
+        "detected": 2,
+        "total": 4,
+        "by_type": {
+          "spike": [
+            1,
+            2
+          ],
+          "level_shift": [
+            0,
+            1
+          ],
+          "drift": [
+            1,
+            1
+          ],
+          "stuck": [
+            0,
+            0
+          ]
+        },
+        "median_delay_min": 40,
+        "false_episodes": 20,
+        "false_episodes_per_day": 1.8285714285714285,
+        "detail": [
+          {
+            "id": 6,
+            "type": "spike",
+            "start": 182,
+            "length": 1,
+            "detected": false,
+            "delay_min": null
+          },
+          {
+            "id": 7,
+            "type": "level_shift",
+            "start": 342,
+            "length": 18,
+            "detected": false,
+            "delay_min": null
+          },
+          {
+            "id": 8,
+            "type": "drift",
+            "start": 817,
+            "length": 30,
+            "detected": true,
+            "delay_min": 40
+          },
+          {
+            "id": 9,
+            "type": "spike",
+            "start": 1482,
+            "length": 1,
+            "detected": true,
+            "delay_min": 0
+          }
+        ]
+      },
+      "type_point_recall": {
+        "spike": [
+          1,
+          2
+        ],
+        "level_shift": [
+          0,
+          18
+        ],
+        "drift": [
+          13,
+          30
+        ],
+        "stuck": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "K1 (düğüm)",
+      "point": {
+        "tp": 43,
+        "fp": 30,
+        "fn": 7,
+        "tn": 1495,
+        "precision": 0.589041095890411,
+        "recall": 0.86,
+        "f1": 0.6991869918699187
+      },
+      "event": {
+        "detected": 4,
+        "total": 4,
+        "by_type": {
+          "spike": [
+            2,
+            2
+          ],
+          "level_shift": [
+            1,
+            1
+          ],
+          "drift": [
+            1,
+            1
+          ],
+          "stuck": [
+            0,
+            0
+          ]
+        },
+        "median_delay_min": 0,
+        "false_episodes": 6,
+        "false_episodes_per_day": 0.5485714285714286,
+        "detail": [
+          {
+            "id": 6,
+            "type": "spike",
+            "start": 182,
+            "length": 1,
+            "detected": true,
+            "delay_min": 0
+          },
+          {
+            "id": 7,
+            "type": "level_shift",
+            "start": 342,
+            "length": 18,
+            "detected": true,
+            "delay_min": 0
+          },
+          {
+            "id": 8,
+            "type": "drift",
+            "start": 817,
+            "length": 30,
+            "detected": true,
+            "delay_min": 70
+          },
+          {
+            "id": 9,
+            "type": "spike",
+            "start": 1482,
+            "length": 1,
+            "detected": true,
+            "delay_min": 0
+          }
+        ]
+      },
+      "type_point_recall": {
+        "spike": [
+          2,
+          2
+        ],
+        "level_shift": [
+          18,
+          18
+        ],
+        "drift": [
+          23,
+          30
+        ],
+        "stuck": [
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "yalnızca flow_lpm": [
+    {
+      "name": "K0 (z-skoru)",
+      "point": {
+        "tp": 17,
+        "fp": 164,
+        "fn": 81,
+        "tn": 1313,
+        "precision": 0.09392265193370165,
+        "recall": 0.17346938775510204,
+        "f1": 0.1218637992831541
+      },
+      "event": {
+        "detected": 4,
+        "total": 4,
+        "by_type": {
+          "spike": [
+            2,
+            2
+          ],
+          "level_shift": [
+            2,
+            2
+          ],
+          "drift": [
+            0,
+            0
+          ],
+          "stuck": [
+            0,
+            0
+          ]
+        },
+        "median_delay_min": 0,
+        "false_episodes": 21,
+        "false_episodes_per_day": 1.92,
+        "detail": [
+          {
+            "id": 10,
+            "type": "level_shift",
+            "start": 112,
+            "length": 60,
+            "detected": true,
+            "delay_min": 430
+          },
+          {
+            "id": 11,
+            "type": "spike",
+            "start": 767,
+            "length": 1,
+            "detected": true,
+            "delay_min": 0
+          },
+          {
+            "id": 12,
+            "type": "spike",
+            "start": 1007,
+            "length": 1,
+            "detected": true,
+            "delay_min": 0
+          },
+          {
+            "id": 13,
+            "type": "level_shift",
+            "start": 1412,
+            "length": 36,
+            "detected": true,
+            "delay_min": 0
+          }
+        ]
+      },
+      "type_point_recall": {
+        "spike": [
+          2,
+          2
+        ],
+        "level_shift": [
+          15,
+          96
+        ],
+        "drift": [
+          0,
+          0
+        ],
+        "stuck": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "K1 (düğüm)",
+      "point": {
+        "tp": 90,
+        "fp": 30,
+        "fn": 8,
+        "tn": 1447,
+        "precision": 0.75,
+        "recall": 0.9183673469387755,
+        "f1": 0.8256880733944955
+      },
+      "event": {
+        "detected": 4,
+        "total": 4,
+        "by_type": {
+          "spike": [
+            2,
+            2
+          ],
+          "level_shift": [
+            2,
+            2
+          ],
+          "drift": [
+            0,
+            0
+          ],
+          "stuck": [
+            0,
+            0
+          ]
+        },
+        "median_delay_min": 0,
+        "false_episodes": 7,
+        "false_episodes_per_day": 0.64,
+        "detail": [
+          {
+            "id": 10,
+            "type": "level_shift",
+            "start": 112,
+            "length": 60,
+            "detected": true,
+            "delay_min": 80
+          },
+          {
+            "id": 11,
+            "type": "spike",
+            "start": 767,
+            "length": 1,
+            "detected": true,
+            "delay_min": 0
+          },
+          {
+            "id": 12,
+            "type": "spike",
+            "start": 1007,
+            "length": 1,
+            "detected": true,
+            "delay_min": 0
+          },
+          {
+            "id": 13,
+            "type": "level_shift",
+            "start": 1412,
+            "length": 36,
+            "detected": true,
+            "delay_min": 0
+          }
+        ]
+      },
+      "type_point_recall": {
+        "spike": [
+          2,
+          2
+        ],
+        "level_shift": [
+          88,
+          96
+        ],
+        "drift": [
+          0,
+          0
+        ],
+        "stuck": [
+          0,
+          0
+        ]
+      }
+    }
+  ]
+}

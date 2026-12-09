@@ -1,0 +1,144 @@
+
+=================== CF argument types + rolling window
+## common/data/src/main/java/org/thingsboard/server/common/data/cf/configuration/ReferencedEntityKey.java
+package org.thingsboard.server.common.data.cf.configuration;
+
+
+@Schema
+@Data
+@AllArgsConstructor
+@JsonInclude(JsonInclude.Include.NON_NULL)
+public class ReferencedEntityKey {
+
+    private String key;
+    private ArgumentType type;
+    private AttributeScope scope;
+
+}
+## common/data/src/main/java/org/thingsboard/server/common/data/cf/configuration/ArgumentType.java
+package org.thingsboard.server.common.data.cf.configuration;
+
+public enum ArgumentType {
+
+    TS_LATEST, ATTRIBUTE, TS_ROLLING
+
+}
+
+=================== Emulator / value strategies (solution templates)
+application/src/main/java/org/thingsboard/server/service/solutions/data/definition: AssetDefinition.java AssetProfileDefinition.java BaseEntityDefinition.java CalculatedFieldDefinition.java CustomerDefinition.java CustomerEntityDefinition.java DashboardDefinition.java DashboardUserDetailsDefinition.java DeviceDefinition.java DeviceProfileDefinition.java EdgeDefinition.java EdgeEntityGroupDefinition.java EmulatorDefinition.java EntityDefinition.java EntitySearchKey.java GenericRoleDefinition.java GroupRoleDefinition.java ReferenceableEntityDefinition.java RelationDefinition.java RoleDefinition.java SchedulerEventDefinition.java TelemetryProfile.java TenantDefinition.java UserDefinition.java UserGroupDefinition.java  application/src/main/java/org/thingsboard/server/service/solutions/data/emulator: AbstractEmulatorLauncher.java AssetEmulatorLauncher.java BasicEmulator.java CustomEmulator.java DeviceEmulatorLauncher.java Emulator.java FieldIrrigationStateEmulator.java SimpleEmulator.java  application/src/main/java/org/thingsboard/server/service/solutions/data/values: CompositeValueStrategyDefinition.java CompositeValueStrategyGenerator.java ConstantTelemetryGenerator.java ConstantValueStrategyDefinition.java CounterTelemetryGenerator.java CounterValueStrategyDefinition.java DecrementTelemetryGenerator.java DecrementValueStrategyDefinition.java EventTelemetryGenerator.java EventValueStrategyDefinition.java GeneratorTools.java IncDecTelemetryGenerator.java IncDecValueStrategyDefinition.java IncrementTelemetryGenerator.java IncrementValueStrategyDefinition.java NaturalTelemetryGenerator.java NaturalValueStrategyDefinition.java ScheduleValueStrategyDefinition.java ScheduleValueStrategyGenerator.java SequenceValueStrategyDefinition.java SequenceValueStrategyGenerator.java TelemetryGenerator.java TelemetryGeneratorFactory.java ValueStrategyDefinition.java ValueStrategyDefinitionType.java ValueStrategySchedule.java 
+## application/src/main/java/org/thingsboard/server/service/solutions/data/values/ValueStrategyDefinitionType.java
+package org.thingsboard.server.service.solutions.data.values;
+
+public enum ValueStrategyDefinitionType {
+
+    COUNTER, NATURAL, EVENT, SEQUENCE, CONSTANT, COMPOSITE, SCHEDULE, INCREMENT, DECREMENT;
+
+}
+## sample entities json (water_metering) head:
+application/src/main/data/json/solutions/water_metering/entities/assets.json (1224 bytes)
+[
+  {
+    "name": "Location A",
+    "type": "Location",
+    "customer": "Water Metering Customer A",
+    "relations": [
+      {
+        "entityType": "CUSTOMER",
+        "entityName": "Water Metering Customer A",
+        "direction": "FROM",
+        "type": "Owns"
+      },
+      {
+        "entityType": "ASSET",
+        "entityName": "Los Angeles",
+        "direction": "FROM",
+        "type": "Contains"
+      }
+    ],
+    "jsonId": "feb03612-07de-4a38-ac2d-158b9592a89d"
+  },
+  {
+    "name": "Location B",
+    "type": "Location",
+    "customer": "Water Metering Customer B",
+    "relations": [
+      {
+        "entityType": "CUSTOMER",
+        "entityName": "Water Metering Customer B",
+        "direction": "FROM",
+        "type": "Owns"
+      },
+      {
+        "entityType": "ASSET",
+        "entityName": "Los Angeles",
+        "direction": "FROM",
+        "type": "Contains"
+      }
+    ],
+    "jsonId": "99c2376c-dfe9-49f7-99f9-e0c3f1dcbf72"
+  },
+  {
+    "name": "Los Angeles",
+    "type": "City",
+    "relations": [
+      {
+        "entityType": "TENANT",
+        "entityName": "Tenant",
+        "direction": "FROM",
+        "type": "Owns"
+      }
+    ],
+    "jsonId": "90bd76d0-e2a3-4f5b-b85e-cd59386f2f44"
+  }
+]
+
+## where is emulator config defined? grep 'anomalyChance' in data/json:
+
+=================== UI test infrastructure
+*.test.ts: 0 ; *.e2e*: 0
+msa/js-executor/package.json:10:    "test": "mkdir -p target/surefire-reports && node --require ts-node/register --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination=target/surefire-reports/TEST-js-executor.xml test/jsExecutor.test.ts test/oAuthBearerProvider.test.ts",
+msa/js-executor/package.json:31:      "test",
+msa/web-ui/package.json:10:    "test": "echo \"Error: no test specified\" && exit 1",
+msa/web-ui/package.json:28:      "test",
+
+=================== Time-series storage options
+149-    # Enable/Disable the cluster statistics. Calculates the number of messages sent between cluster nodes based on each type
+308-    type: "${DATABASE_TS_TYPE:sql}" # cassandra, sql, or timescale (for hybrid mode, DATABASE_TS_TYPE value should be cassandra, or timescale)
+310-    type: "${DATABASE_TS_LATEST_TYPE:sql}" # cassandra, sql, or timescale (for hybrid mode, DATABASE_TS_TYPE value should be cassandra, or timescale)
+312-    # Enable optional Citus (distributed PostgreSQL) support. Default: plain PostgreSQL.
+484-    # Maximum total size in bytes of a Cassandra query result set across all pages. Default is 50MB. 0 means unlimited
+485-    max_result_set_size_in_bytes: "${CASSANDRA_QUERY_MAX_RESULT_SET_SIZE_IN_BYTES:52428800}"
+487-      # Whether to print rate-limited tenant names when printing Cassandra query queue statistic
+488-      print_tenant_names: "${CASSANDRA_QUERY_TENANT_RATE_LIMITS_PRINT_TENANT_NAMES:false}"
+490-# SQL configuration parameters
+491-# Tunes batch sizes, threading, TTL policies, and partitioning for all SQL persistence subsystems including attributes, timeseries, events, relations, and edge events.
+492-sql:
+498-    batch_threads: "${SQL_ATTRIBUTES_BATCH_THREADS:3}" # batch thread count has to be a prime number like 3 or 5 to gain perfect hash distribution. When database.citus.enabled=true this is overridden by database.citus.shard_count (see that property for pool sizing)
+./common/dao-api/src/main/java/org/thingsboard/server/dao/util/SqlTsLatestAnyDaoCachedRedis.java
+./common/dao-api/src/main/java/org/thingsboard/server/dao/util/SqlTsOrTsLatestAnyDao.java
+./common/dao-api/src/main/java/org/thingsboard/server/dao/util/TimescaleDBTsDao.java
+./common/dao-api/src/main/java/org/thingsboard/server/dao/util/SqlTsLatestAnyDao.java
+./common/dao-api/src/main/java/org/thingsboard/server/dao/util/TimescaleDBTsOrTsLatestDao.java
+./common/dao-api/src/main/java/org/thingsboard/server/dao/util/TimescaleDBTsLatestDao.java
+./application/src/main/resources/thingsboard.yml
+./application/src/main/java/org/thingsboard/server/service/license/DefaultTbLicenseStatisticsService.java
+TS DAO impl dirs:
+dao/src/main/java/org/thingsboard/server/dao/sqlts: AbstractChunkedAggregationTimeseriesDao.java AbstractSqlTimeseriesDao.java AggregationTimeseriesDao.java BaseAbstractSqlTimeseriesDao.java CachedRedisSqlTimeseriesLatestDao.java EntityContainer.java SqlTimeseriesLatestDao.java TsKey.java dictionary insert latest sql timescale ts  dao/src/main/java/org/thingsboard/server/dao/timeseries: AbstractCassandraBaseTimeseriesDao.java AggregatePartitionsFunction.java BaseTimeseriesService.java CassandraBaseTimeseriesDao.java CassandraBaseTimeseriesLatestDao.java CassandraPartitionCacheKey.java CassandraTsPartitionsCache.java NoSqlTsPartitionDate.java QueryCursor.java SimpleListenableFuture.java SqlPartition.java SqlTsPartitionDate.java TimeseriesDao.java TimeseriesLatestDao.java TsInsertExecutorType.java TsKvQueryCursor.java TsLatestCacheKey.java TsLatestRedisCache.java 
+
+=================== TBEL math/stat functions available to scripts (names only)
+common/script/script-api/src/main/java/org/thingsboard/script/api/tbel/DefaultTbelInvokeService.java
+common/script/script-api/src/main/java/org/thingsboard/script/api/tbel/TbDate.java
+common/script/script-api/src/main/java/org/thingsboard/script/api/tbel/TbUtils.java
+common/script/script-api/src/main/java/org/thingsboard/script/api/tbel/TbUtils.java
+
+stat-like names present?
+
+=================== Existing rule-chain templates / default rule chains
+application/src/main/data/json/tenant/root_rule_chain
+application/src/main/data/json/tenant/root_rule_chain/root_rule_chain.json
+application/src/main/data/json/tenant/device_profile/rule_chain_template.json
+application/src/main/data/json/edge/rule_chains
+application/src/main/data/json/edge/rule_chains/edge_root_rule_chain.json
+rule node UI config dirs:
+action analytics common empty-config.component.ts enrichment external filter flow rule-node-config.models.ts rule-node-config.module.ts transformation 
+aggregate-incoming-config.component.html aggregate-incoming-config.component.scss aggregate-incoming-config.component.ts aggregate-latest-config.component.html aggregate-latest-config.component.scss aggregate-latest-config.component.ts aggregate-latest-mapping-dialog.component.html aggregate-latest-mapping-dialog.component.ts aggregate-latest-mapping-table.component.html aggregate-latest-mapping-table.component.scss aggregate-latest-mapping-table.component.ts aggregate-latest-mapping.models.ts aggregate-latest-v2-config.component.html aggregate-latest-v2-config.component.scss aggregate-latest-v2-config.component.ts alarms-count-config.component.html alarms-count-config.component.scss alarms-count-config.component.ts alarms-count-mapping-dialog.component.html alarms-count-mapping-dialog.component.ts alarms-count-mapping-table.component.html alarms-count-mapping-table.component.scss alarms-count-mapping-table.component.ts alarms-count-mapping.models.ts alarms-count-v2-config.component.html alarms-count-v2-config.component.scss alarms-count-v2-config.component.ts analytics-rule-node-config.module.ts 

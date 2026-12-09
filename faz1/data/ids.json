@@ -1,0 +1,15 @@
+{
+  "profile_id": "ce8ba7b0-eebb-11f1-ad6f-a13b9b46ea80",
+  "device_id": "cea37570-eebb-11f1-ad6f-a13b9b46ea80",
+  "device_name": "anomaly-sensor-01",
+  "cf_score_id": "6d679d90-eee3-11f1-a748-cfa7d5d136d7",
+  "cf_alarm_id": "6d6b6e20-eee3-11f1-a748-cfa7d5d136d7",
+  "params": {
+    "window": 61,
+    "short": 10,
+    "z_threshold": 3.0,
+    "min_count": 30,
+    "std_floor": 0.05,
+    "flat_std": 0.01
+  }
+}

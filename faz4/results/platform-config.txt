@@ -1,0 +1,131 @@
+# ThingsBoard thingsboard.jar
+# 2026-11-22T01:25:02+03:00
+
+## Makine
+mantıksal işlemci: 16
+bellek (WSL görünen): 15908 MB
+java: openjdk version "25.0.5.1" 2026-11-17
+your 131072x1 screen size is bogus. expect trouble
+-XX:+UseTLAB -XX:+UseCondCardMark -XX:+UseG1GC -XX:+UseStringDeduplication -Xms512M -Xmx1536M 
+
+## thingsboard.conf geçersiz kılmaları (parola gizli)
+export JAVA_OPTS="$JAVA_OPTS -Dplatform=deb -Dinstall.data_dir=/usr/share/thingsboard/data"
+export JAVA_OPTS="$JAVA_OPTS -Xlog:gc*,heap*,age*,safepoint=debug:file=/var/log/thingsboard/gc.log:time,uptime,level,tags:filecount=10,filesize=10M"
+export JAVA_OPTS="$JAVA_OPTS -XX:+IgnoreUnrecognizedVMOptions -XX:+HeapDumpOnOutOfMemoryError"
+export JAVA_OPTS="$JAVA_OPTS -XX:-UseBiasedLocking -XX:+UseTLAB -XX:+ResizeTLAB -XX:+PerfDisableSharedMem -XX:+UseCondCardMark"
+export JAVA_OPTS="$JAVA_OPTS -XX:+UseG1GC -XX:MaxGCPauseMillis=500 -XX:+UseStringDeduplication -XX:+ParallelRefProcEnabled -XX:MaxTenuringThreshold=10"
+export LOG_FILENAME=thingsboard.out
+export LOADER_PATH=/usr/share/thingsboard/conf,/usr/share/thingsboard/extensions
+export SQL_DATA_FOLDER=/usr/share/thingsboard/data/sql
+export DATABASE_TS_TYPE=sql
+export SPRING_DATASOURCE_URL=jdbc:postgresql://localhost:5432/thingsboard
+export SPRING_DATASOURCE_USERNAME=postgres
+export SQL_POSTGRES_TS_KV_PARTITIONING=MONTHS
+export JAVA_OPTS="$JAVA_OPTS -Xms512M -Xmx1536M"
+export NON_PRODUCTION_USE=true
+export TB_ANONYMOUS_USAGE_REPORTING=false
+export METRICS_ENDPOINTS_EXPOSE=prometheus
+export TB_QUEUE_RULE_ENGINE_PROMETHEUS_STATS_ENABLED=true
+
+## SQL zaman serisi toplu yazma (gecikme tabanını belirler)
+321:    # (one queue per shard, so each batch targets a single shard) INSTEAD OF sql.attributes.batch_threads / sql.ts_latest.batch_threads.
+456:    ts_key_value_partitioning: "${TS_KV_PARTITIONING:MONTHS}"
+458:    use_ts_key_value_partitioning_on_read: "${USE_TS_KV_PARTITIONING_ON_READ:true}"
+459:    # Safety trigger to fall back to use_ts_key_value_partitioning_on_read as true if estimated partitions count is greater than safety trigger value.
+461:    use_ts_key_value_partitioning_on_read_max_estimated_partition_count: "${USE_TS_KV_PARTITIONING_ON_READ_MAX_ESTIMATED_PARTITION_COUNT:40}"
+495:    batch_size: "${SQL_ATTRIBUTES_BATCH_SIZE:1000}" # Batch size for persisting attribute updates
+496:    batch_max_delay: "${SQL_ATTRIBUTES_BATCH_MAX_DELAY_MS:50}" # Max timeout for attributes entries queue polling. The value is set in milliseconds
+497:    stats_print_interval_ms: "${SQL_ATTRIBUTES_BATCH_STATS_PRINT_MS:10000}" # Interval in milliseconds for printing attributes updates statistic
+498:    batch_threads: "${SQL_ATTRIBUTES_BATCH_THREADS:3}" # batch thread count has to be a prime number like 3 or 5 to gain perfect hash distribution. When database.citus.enabled=true this is overridden by database.citus.shard_count (see that property for pool sizing)
+501:    batch_size: "${SQL_TS_BATCH_SIZE:10000}" # Batch size for persisting timeseries inserts
+502:    batch_max_delay: "${SQL_TS_BATCH_MAX_DELAY_MS:100}" # Max timeout for time-series entries queue polling. The value set in milliseconds
+503:    stats_print_interval_ms: "${SQL_TS_BATCH_STATS_PRINT_MS:10000}" # Interval in milliseconds for printing timeseries insert statistic
+504:    batch_threads: "${SQL_TS_BATCH_THREADS:3}" # batch thread count has to be a prime number like 3 or 5 to gain perfect hash distribution
+508:    batch_size: "${SQL_TS_LATEST_BATCH_SIZE:1000}" # Batch size for persisting latest telemetry updates
+509:    batch_max_delay: "${SQL_TS_LATEST_BATCH_MAX_DELAY_MS:50}" # Maximum timeout for latest telemetry entries queue polling. The value set in milliseconds
+510:    stats_print_interval_ms: "${SQL_TS_LATEST_BATCH_STATS_PRINT_MS:10000}" # Interval in milliseconds for printing latest telemetry updates statistic
+511:    batch_threads: "${SQL_TS_LATEST_BATCH_THREADS:3}" # batch thread count has to be a prime number like 3 or 5 to gain perfect hash distribution. When database.citus.enabled=true this is overridden by database.citus.shard_count (see that property for pool sizing)
+514:    batch_size: "${SQL_RPC_BATCH_SIZE:1000}" # Batch size for persisting RPC creates and status updates
+515:    batch_max_delay: "${SQL_RPC_BATCH_MAX_DELAY_MS:50}" # Max timeout for RPC entries queue polling, in milliseconds. Also the latency added before a newly created persistent RPC is delivered to the device, since delivery waits for its row to be durable
+516:    stats_print_interval_ms: "${SQL_RPC_BATCH_STATS_PRINT_MS:10000}" # Interval in milliseconds for printing RPC persistence statistic
+
+## Kural motoru kuyruğu 'Main' ve tüketici
+506:    callback_thread_pool_size: "${SQL_TS_CALLBACK_THREAD_POOL_SIZE:12}" # Thread pool size for telemetry callback executor
+651:    db_callback_thread_pool_size: "${ACTORS_RULE_DB_CALLBACK_THREAD_POOL_SIZE:50}"
+653:    mail_thread_pool_size: "${ACTORS_RULE_MAIL_THREAD_POOL_SIZE:40}"
+655:    mail_password_reset_thread_pool_size: "${ACTORS_RULE_MAIL_PASSWORD_RESET_THREAD_POOL_SIZE:10}"
+657:    sms_thread_pool_size: "${ACTORS_RULE_SMS_THREAD_POOL_SIZE:50}"
+663:    external_call_thread_pool_size: "${ACTORS_RULE_EXTERNAL_CALL_THREAD_POOL_SIZE:50}"
+1377:  thread_pool_size: "${TBEL_THREAD_POOL_SIZE:50}"
+1399:    js_thread_pool_size: "${LOCAL_JS_THREAD_POOL_SIZE:50}"
+1403:    monitor_thread_pool_size: "${LOCAL_JS_SANDBOX_MONITOR_THREAD_POOL_SIZE:4}"
+1422:    js_thread_pool_size: "${REMOTE_JS_THREAD_POOL_SIZE:50}"
+1467:  callback_thread_pool_size: "${TB_TRANSPORT_CALLBACK_THREAD_POOL_SIZE:20}"
+1726:    scheduler_thread_pool_size: "${SNMP_SCHEDULER_THREAD_POOL_SIZE:4}"
+2042:  grpc_callback_thread_pool_size: "${EDGES_GRPC_CALLBACK_POOL_SIZE:4}"
+2281:      rule-engine: "${TB_QUEUE_KAFKA_RE_TOPIC_PROPERTIES:retention.ms:604800000;segment.bytes:52428800;retention.bytes:1048576000;partitions:1;min.insync.replicas:1}"
+2352:    poll-interval: "${TB_QUEUE_CORE_POLL_INTERVAL_MS:25}"
+2356:    pack-processing-timeout: "${TB_QUEUE_CORE_PACK_PROCESSING_TIMEOUT_MS:2000}"
+2379:      poll-interval-ms: "${TB_HOUSEKEEPER_POLL_INTERVAL_MS:500}"
+2452:    poll-interval: "${TB_QUEUE_VC_INTERVAL_MS:25}"
+2454:    pack-processing-timeout: "${TB_QUEUE_VC_PACK_PROCESSING_TIMEOUT_MS:180000}"
+2474:  rule-engine:
+2480:    poll-interval: "${TB_QUEUE_RULE_ENGINE_POLL_INTERVAL_MS:25}"
+2482:    pack-processing-timeout: "${TB_QUEUE_RULE_ENGINE_PACK_PROCESSING_TIMEOUT_MS:2000}"
+2537:    poll-interval: "${TB_QUEUE_EDGE_POLL_INTERVAL_MS:25}"
+2539:    pack-processing-timeout: "${TB_QUEUE_EDGE_PACK_PROCESSING_TIMEOUT_MS:10000}"
+2564:    pack-processing-timeout: "${TB_QUEUE_INTEGRATION_PACK_PROCESSING_TIMEOUT_MS:10000}"
+2584:    poll-interval: "${TB_QUEUE_AGENT_NOTIFICATIONS_POLL_INTERVAL_MS:25}"
+2586:    pack-processing-timeout: "${TB_QUEUE_AGENT_NOTIFICATIONS_PACK_PROCESSING_TIMEOUT_MS:10000}"
+2590:    bulk-ops-poll-interval: "${TB_QUEUE_AGENT_BULK_OPS_POLL_INTERVAL_MS:1000}"
+2602:    bulk-ops-pack-processing-timeout-ms: "${TB_QUEUE_AGENT_BULK_OPS_PACK_PROCESSING_TIMEOUT_MS:240000}"
+2656:    assigned_tenant_profiles: "${TB_RULE_ENGINE_ASSIGNED_TENANT_PROFILES:}"
+
+## WebSocket
+64:    send_timeout: "${TB_SERVER_WS_SEND_TIMEOUT:5000}"
+66:    ping_timeout: "${TB_SERVER_WS_PING_TIMEOUT:30000}"
+77:    max_entities_per_data_subscription: "${TB_SERVER_WS_MAX_ENTITIES_PER_DATA_SUBSCRIPTION:10000}"
+79:    max_entities_per_alarm_subscription: "${TB_SERVER_WS_MAX_ENTITIES_PER_ALARM_SUBSCRIPTION:10000}"
+87:    auth_timeout_ms: "${TB_SERVER_WS_AUTH_TIMEOUT_MS:10000}"
+
+## MQTT taşıma
+47:    max_payload_size: "${HTTP_MAX_PAYLOAD_SIZE_LIMIT_CONFIGURATION:/api/image*/**=52428800;/api/resource/**=52428800;/api/**=16777216}"
+1489:    max_payload_size: "${HTTP_TRANSPORT_MAX_PAYLOAD_SIZE_LIMIT_CONFIGURATION:/api/v1/*/rpc/**=65536;/api/v1/**=52428800}"
+1497:    bind_port: "${MQTT_BIND_PORT:1883}"
+1508:    netty:
+1516:      max_payload_size: "${NETTY_MAX_PAYLOAD_SIZE:65536}"
+1518:      so_keep_alive: "${NETTY_SO_KEEPALIVE:false}"
+1522:      enabled: "${MQTT_SSL_ENABLED:false}"
+1526:      bind_port: "${MQTT_SSL_BIND_PORT:8883}"
+1590:      bind_port: "${LWM2M_BIND_PORT:5685}"
+1595:        bind_port: "${LWM2M_SECURITY_BIND_PORT:5686}"
+1632:      bind_port: "${LWM2M_BS_BIND_PORT:5687}"
+1637:        bind_port: "${LWM2M_BS_SECURITY_BIND_PORT:5688}"
+1712:    bind_port: "${SNMP_BIND_PORT:0}"
+1764:  bind_port: "${COAP_BIND_PORT:5683}"
+1773:    bind_port: "${COAP_DTLS_BIND_PORT:5684}"
+
+## Calculated field işleme
+745:  calculated_fields:
+2305:      calculated-field: "${TB_QUEUE_KAFKA_CF_TOPIC_PROPERTIES:retention.ms:604800000;segment.bytes:52428800;retention.bytes:1048576000;partitions:1;min.insync.replicas:1}"
+2307:      calculated-field-state: "${TB_QUEUE_KAFKA_CF_STATE_TOPIC_PROPERTIES:retention.ms:-1;segment.bytes:52428800;retention.bytes:104857600000;partitions:1;min.insync.replicas:1;cleanup.policy:compact}"
+2497:  calculated_fields:
+2499:    event_topic: "${TB_QUEUE_CF_EVENT_TOPIC:tb_cf_event}"
+2501:    state_topic: "${TB_QUEUE_CF_STATE_TOPIC:tb_cf_state}"
+2503:    notifications_topic: "${TB_QUEUE_CF_NOTIFICATIONS_TOPIC:calculated_field.notifications}"
+2505:    poll_interval: "${TB_QUEUE_CF_POLL_INTERVAL_MS:1000}"
+2507:    pack_processing_timeout: "${TB_QUEUE_CF_PACK_PROCESSING_TIMEOUT_MS:60000}"
+2509:    pool_size: "${TB_QUEUE_CF_POOL_SIZE:8}"
+2511:    rocks_db_path: "${TB_QUEUE_CF_ROCKS_DB_PATH:${user.home}/.rocksdb/cf_states}"
+2513:    init_fetch_pack_size: "${TB_QUEUE_CF_FETCH_PACK_SIZE:50000}"
+2515:    init_tenant_fetch_pack_size: "${TB_QUEUE_CF_TENANT_FETCH_PACK_SIZE:1000}"
+2517:    telemetry_fetch_pack_size: "${TB_QUEUE_CF_TELEMETRY_FETCH_PACK_SIZE:2000}"
+2519:    reprocessing_timeout: "${TB_QUEUE_CF_REPROCESSING_TIMEOUT_MS:300000}"
+2608:    # Custom partitions count for tasks queues per type. Format: 'TYPE1:24;TYPE2:36', e.g. 'CF_REPROCESSING:24;TENANT_EXPORT:6'
+
+## Veritabanı bağlantı havuzu
+323:    # per batch => one worker connection per flush). The default spring.datasource.hikari.maximumPoolSize of 16 is undersized for Citus and
+324:    # will stall writes: raise it via SPRING_DATASOURCE_MAXIMUM_POOL_SIZE. At peak all 2 * shard_count writer threads can flush at once, so to
+325:    # guarantee writers never wait, size maximumPoolSize >= 2 * shard_count + headroom for the rest of the app (entity DAO, rule engine, REST,
+328:    # workers' connection limits accommodate maximumPoolSize * worker_count.
+333:    # pools (smart_routing.worker_pool_size), so the coordinator maximumPoolSize pressure from the KV path is correspondingly reduced — but each

@@ -1,0 +1,4 @@
+﻿ThingsBoard login sayfası: HTTP 200
+başlangıç alarmları: [('Kural motoru yavaş', 'CRITICAL', 'ACTIVE_UNACK'), ('Platform heap yüksek', 'MAJOR', 'ACTIVE_UNACK')]
+eşik üstü değerden sonra: [('Kural motoru yavaş', 'CRITICAL', 'ACTIVE_UNACK'), ('Platform heap yüksek', 'MAJOR', 'ACTIVE_UNACK')]
+normal değerden sonra: [('Kural motoru yavaş', 'CRITICAL', 'CLEARED_UNACK'), ('Platform heap yüksek', 'MAJOR', 'CLEARED_UNACK')]

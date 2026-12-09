@@ -1,0 +1,3 @@
+﻿# Yerel erişim anahtarları ve türev dosyalar herkese açık depoya girmesin
+data/device_tokens.local.json
+__pycache__/

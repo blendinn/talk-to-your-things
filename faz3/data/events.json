@@ -1,0 +1,150 @@
+{
+  "step_min": 10,
+  "n": 576,
+  "seed": 20261122,
+  "events": [
+    {
+      "id": 1,
+      "device": "campus-a-101-env",
+      "key": "temperature",
+      "type": "drift",
+      "magnitude": 3.5,
+      "start_idx": 300,
+      "end_idx": 324,
+      "start_ts": 1795113600000,
+      "end_ts": 1795127400000
+    },
+    {
+      "id": 2,
+      "device": "campus-a-201-env",
+      "key": "temperature",
+      "type": "stuck",
+      "magnitude": 0.0,
+      "start_idx": 200,
+      "end_idx": 212,
+      "start_ts": 1795053600000,
+      "end_ts": 1795060200000
+    },
+    {
+      "id": 3,
+      "device": "campus-b-101-env",
+      "key": "temperature",
+      "type": "level_shift",
+      "magnitude": 2.5,
+      "start_idx": 350,
+      "end_idx": 368,
+      "start_ts": 1795143600000,
+      "end_ts": 1795153800000
+    },
+    {
+      "id": 4,
+      "device": "campus-yurt-101-env",
+      "key": "temperature",
+      "type": "spike",
+      "magnitude": 4.0,
+      "start_idx": 250,
+      "end_idx": 251,
+      "start_ts": 1795083600000,
+      "end_ts": 1795083600000
+    },
+    {
+      "id": 5,
+      "device": "campus-yurt-101-env",
+      "key": "temperature",
+      "type": "spike",
+      "magnitude": -3.5,
+      "start_idx": 500,
+      "end_idx": 501,
+      "start_ts": 1795233600000,
+      "end_ts": 1795233600000
+    },
+    {
+      "id": 6,
+      "device": "campus-a-energy",
+      "key": "power_kw",
+      "type": "spike",
+      "magnitude": 45.0,
+      "start_idx": 220,
+      "end_idx": 221,
+      "start_ts": 1795065600000,
+      "end_ts": 1795065600000
+    },
+    {
+      "id": 7,
+      "device": "campus-a-energy",
+      "key": "power_kw",
+      "type": "level_shift",
+      "magnitude": 20.0,
+      "start_idx": 380,
+      "end_idx": 398,
+      "start_ts": 1795161600000,
+      "end_ts": 1795171800000
+    },
+    {
+      "id": 8,
+      "device": "campus-b-energy",
+      "key": "power_kw",
+      "type": "drift",
+      "magnitude": 28.0,
+      "start_idx": 330,
+      "end_idx": 360,
+      "start_ts": 1795131600000,
+      "end_ts": 1795149000000
+    },
+    {
+      "id": 9,
+      "device": "campus-yurt-energy",
+      "key": "power_kw",
+      "type": "spike",
+      "magnitude": 40.0,
+      "start_idx": 470,
+      "end_idx": 471,
+      "start_ts": 1795215600000,
+      "end_ts": 1795215600000
+    },
+    {
+      "id": 10,
+      "device": "campus-a-water",
+      "key": "flow_lpm",
+      "type": "level_shift",
+      "magnitude": 4.0,
+      "start_idx": 150,
+      "end_idx": 210,
+      "start_ts": 1795023600000,
+      "end_ts": 1795059000000
+    },
+    {
+      "id": 11,
+      "device": "campus-b-water",
+      "key": "flow_lpm",
+      "type": "spike",
+      "magnitude": 25.0,
+      "start_idx": 280,
+      "end_idx": 281,
+      "start_ts": 1795101600000,
+      "end_ts": 1795101600000
+    },
+    {
+      "id": 12,
+      "device": "campus-b-water",
+      "key": "flow_lpm",
+      "type": "spike",
+      "magnitude": 30.0,
+      "start_idx": 520,
+      "end_idx": 521,
+      "start_ts": 1795245600000,
+      "end_ts": 1795245600000
+    },
+    {
+      "id": 13,
+      "device": "campus-yurt-water",
+      "key": "flow_lpm",
+      "type": "level_shift",
+      "magnitude": 6.0,
+      "start_idx": 400,
+      "end_idx": 436,
+      "start_ts": 1795173600000,
+      "end_ts": 1795194600000
+    }
+  ]
+}

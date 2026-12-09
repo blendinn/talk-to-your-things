@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" height="320" width="1543.4" version="1.1" viewBox="0 0 1543.4268 320.00026">
+  <!-- Talk to Your Things: koyu zeminler için açık renkli sürüm -->
+  <g>
+    <path d="M60 30h200a40 40 0 0 1 40 40v120a40 40 0 0 1-40 40H150l-62 58v-58H60a40 40 0 0 1-40-40V70a40 40 0 0 1 40-40z" fill="#ffffff"/>
+    <circle cx="100" cy="130" r="17" fill="#2b6fd6"/>
+    <circle cx="160" cy="130" r="17" fill="#2b6fd6"/>
+    <circle cx="220" cy="130" r="17" fill="#2b6fd6"/>
+    <text x="345" y="205" font-family="Roboto, 'Segoe UI', Arial, sans-serif" font-size="150" font-weight="700" fill="#ffffff" textLength="1170" lengthAdjust="spacingAndGlyphs">Talk to Your Things</text>
+  </g>
+</svg>

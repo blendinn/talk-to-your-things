@@ -1,0 +1,10 @@
+ThingsBoard login sayfası: HTTP 200
+cf    hedef=  100/sn (5.0/cihaz)  ham: kayıt 100.0% ws 100.0% p50=129.92 p99=198.42 ms | zscore: kayıt 100.0% ws 100.0% p50=240.25 p99=364.52 ms | TB=0.802 çekirdek, üreteç=0.058
+ThingsBoard login sayfası: HTTP 200
+cf    hedef=   50/sn (2.5/cihaz)  ham: kayıt 100.0% ws 100.0% p50=96.45 p99=168.9 ms | zscore: kayıt 100.0% ws 100.0% p50=201.71 p99=338.68 ms | TB=0.468 çekirdek, üreteç=0.031
+cf    hedef=  100/sn (5.0/cihaz)  ham: kayıt 100.0% ws 100.0% p50=124.76 p99=710.72 ms | zscore: kayıt 99.7% ws 99.7% p50=235.56 p99=876.28 ms | TB=0.56 çekirdek, üreteç=0.059
+cf    hedef=  200/sn (10.0/cihaz)  ham: kayıt 100.0% ws 100.0% p50=145.67 p99=199.97 ms | zscore: kayıt 99.7% ws 99.7% p50=254.52 p99=384.32 ms | TB=0.629 çekirdek, üreteç=0.113
+cf    hedef=  400/sn (20.0/cihaz)  ham: kayıt 100.0% ws 97.2% p50=146.34 p99=200.45 ms | zscore: kayıt 85.5% ws 82.0% p50=1001.08 p99=3650.24 ms | TB=0.926 çekirdek, üreteç=0.218
+cf    hedef=  800/sn (40.0/cihaz)  ham: kayıt 100.0% ws 100.0% p50=138.33 p99=200.38 ms | zscore: kayıt 79.9% ws 78.1% p50=10838.32 p99=30230.19 ms | TB=0.979 çekirdek, üreteç=0.374
+ayar geri alındı, TB yeniden başladı
+E3 bitti

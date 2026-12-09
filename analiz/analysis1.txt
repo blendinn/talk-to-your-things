@@ -1,0 +1,696 @@
+
+=================== LOC per module (java main / java test / ts)
+application  java_main=155824   java_test=173807   ts=0       
+common       java_main=167220   java_test=23325    ts=0       
+dao          java_main=98945    java_test=47867    ts=0       
+edqs         java_main=69       java_test=4182     ts=0       
+integration  java_main=2957     java_test=0        ts=0       
+migrator     java_main=1696     java_test=0        ts=0       
+monitoring   java_main=3680     java_test=290      ts=0       
+msa          java_main=70       java_test=29429    ts=2831    
+netty-mqtt   java_main=2644     java_test=591      ts=0       
+packaging    java_main=0        java_test=0        ts=0       
+report       java_main=44       java_test=0        ts=0       
+rest-client  java_main=6664     java_test=0        ts=0       
+rule-engine  java_main=23970    java_test=33670    ts=0       
+tools        java_main=159      java_test=0        ts=0       
+transport    java_main=183      java_test=0        ts=0       
+ui-ngx       java_main=0        java_test=0        ts=384426  
+
+=================== Test file counts
+application *Test.java : 614
+rule-engine *Test.java : 106
+dao *Test.java         : 248
+common *Test.java      : 141
+transport *Test.java   : 0
+ui-ngx *.spec.ts       : 0
+black-box tests        : 119
+
+=================== Rule engine node packages (count of *Node.java in rule-engine-components main)
+     15 metadata
+     15 action
+     12 transform
+     12 filter
+      4 telemetry
+      4 flow
+      4 analytics
+      3 geo
+      3 edge
+      3 aws
+      2 transaction
+      2 rpc
+      2 rest
+      2 report
+      2 pe
+      2 notification
+      2 mqtt
+      2 mail
+      1 sms
+      1 rabbitmq
+      1 profile
+      1 math
+      1 kafka
+      1 integration
+      1 gcp
+      1 external
+      1 delay
+      1 deduplication
+      1 debug
+      1 ai
+-- total Node classes: 103
+-- all node names:
+action/TbAbstractAlarmNode.java action/TbAbstractGroupActionNode.java action/TbAbstractRelationActionNode.java action/TbAddToGroupNode.java action/TbChangeOwnerNode.java action/TbClearAlarmNode.java action/TbCopyAttributesToEntityViewNode.java action/TbCreateAlarmNode.java action/TbCreateRelationNode.java action/TbDeleteRelationNode.java action/TbDeviceStateNode.java action/TbLogNode.java action/TbMsgCountNode.java action/TbRemoveFromGroupNode.java action/TbSaveToCustomCassandraTableNode.java ai/TbAiNode.java analytics/incoming/TbSimpleAggMsgNode.java analytics/latest/TbAbstractLatestNode.java analytics/latest/alarm/TbAlarmsCountNode.java analytics/latest/telemetry/TbAggLatestTelemetryNode.java aws/lambda/TbAwsLambdaNode.java aws/sns/TbSnsNode.java aws/sqs/TbSqsNode.java debug/TbMsgGeneratorNode.java deduplication/TbMsgDeduplicationNode.java delay/TbMsgDelayNode.java edge/AbstractTbMsgPushNode.java edge/TbMsgPushToCloudNode.java edge/TbMsgPushToEdgeNode.java external/TbAbstractExternalNode.java filter/TbAbstractTypeSwitchNode.java filter/TbAssetTypeSwitchNode.java filter/TbCheckAlarmStatusNode.java filter/TbCheckMessageNode.java filter/TbCheckRelationNode.java filter/TbDeviceTypeSwitchNode.java filter/TbJsFilterNode.java filter/TbJsSwitchNode.java filter/TbMsgTypeFilterNode.java filter/TbMsgTypeSwitchNode.java filter/TbOriginatorTypeFilterNode.java filter/TbOriginatorTypeSwitchNode.java flow/TbAckNode.java flow/TbCheckpointNode.java flow/TbRuleChainInputNode.java flow/TbRuleChainOutputNode.java gcp/pubsub/TbPubSubNode.java geo/AbstractGeofencingNode.java geo/TbGpsGeofencingActionNode.java geo/TbGpsGeofencingFilterNode.java integration/TbIntegrationDownlinkNode.java kafka/TbKafkaNode.java mail/TbMsgToEmailNode.java mail/TbSendEmailNode.java math/TbMathNode.java metadata/CalculateDeltaNode.java metadata/TbAbstractGetAttributesNode.java metadata/TbAbstractGetEntityDataNode.java metadata/TbAbstractGetEntityDetailsNode.java metadata/TbAbstractGetMappedDataNode.java metadata/TbFetchDeviceCredentialsNode.java metadata/TbGetAttributesNode.java metadata/TbGetCustomerAttributeNode.java metadata/TbGetCustomerDetailsNode.java metadata/TbGetDeviceAttrNode.java metadata/TbGetOriginatorFieldsNode.java metadata/TbGetRelatedAttributeNode.java metadata/TbGetTelemetryNode.java metadata/TbGetTenantAttributeNode.java metadata/TbGetTenantDetailsNode.java mqtt/TbMqttNode.java mqtt/azure/TbAzureIotHubNode.java notification/TbNotificationNode.java notification/TbSlackNode.java pe/twilio/TbTwilioSmsNode.java pe/twilio/voice/TbTwilioVoiceNode.java profile/TbDeviceProfileNode.java rabbitmq/TbRabbitMqNode.java report/TbGenerateReportNode.java report/TbGenerateReportV2Node.java rest/TbRestApiCallNode.java rest/TbSendRestApiCallReplyNode.java rpc/TbSendRPCReplyNode.java rpc/TbSendRPCRequestNode.java sms/TbSendSmsNode.java telemetry/TbCalculatedFieldsNode.java telemetry/TbMsgAttributesNode.java telemetry/TbMsgDeleteAttributesNode.java telemetry/TbMsgTimeseriesNode.java transaction/TbSynchronizationBeginNode.java transaction/TbSynchronizationEndNode.java transform/TbAbstractDuplicateMsgNode.java transform/TbAbstractTransformNode.java transform/TbChangeOriginatorNode.java transform/TbCopyKeysNode.java transform/TbDeleteKeysNode.java transform/TbDuplicateMsgToGroupByNameNode.java transform/TbDuplicateMsgToGroupNode.java transform/TbDuplicateMsgToRelatedNode.java transform/TbJsonPathNode.java transform/TbRenameKeysNode.java transform/TbSplitArrayMsgNode.java transform/TbTransformMsgNode.java 
+
+=================== Rule node API: RuleNode annotation + TbNode interface
+## rule-engine/rule-engine-api/src/main/java/org/thingsboard/rule/engine/api/RuleNode.java
+package org.thingsboard.rule.engine.api;
+
+import org.thingsboard.server.common.data.msg.TbNodeConnectionType;
+import org.thingsboard.server.common.data.plugin.ComponentClusteringMode;
+import org.thingsboard.server.common.data.plugin.ComponentScope;
+import org.thingsboard.server.common.data.plugin.ComponentType;
+import org.thingsboard.server.common.data.rule.RuleChainType;
+
+import java.lang.annotation.ElementType;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+import java.lang.annotation.Target;
+
+@Retention(RetentionPolicy.RUNTIME)
+@Target(ElementType.TYPE)
+public @interface RuleNode {
+
+    ComponentType type();
+
+    String name();
+
+    String nodeDescription();
+
+    String nodeDetails();
+
+    Class<? extends NodeConfiguration> configClazz();
+
+    ComponentClusteringMode clusteringMode() default ComponentClusteringMode.ENABLED;
+
+    boolean hasQueueName() default false;
+
+    boolean inEnabled() default true;
+
+    boolean outEnabled() default true;
+
+    ComponentScope scope() default ComponentScope.TENANT;
+
+    String[] relationTypes() default {TbNodeConnectionType.SUCCESS, TbNodeConnectionType.FAILURE};
+
+    String[] uiResources() default {};
+
+    String configDirective() default "";
+
+    String icon() default "";
+
+    String iconUrl() default "";
+
+    String docUrl() default "";
+
+    boolean customRelations() default false;
+
+    boolean ruleChainNode() default false;
+
+    RuleChainType[] ruleChainTypes() default {RuleChainType.CORE, RuleChainType.EDGE};
+
+    int version() default 0;
+
+    boolean hasSecrets() default false;
+
+}
+## rule-engine/rule-engine-api/src/main/java/org/thingsboard/rule/engine/api/TbNode.java
+package org.thingsboard.rule.engine.api;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import org.thingsboard.server.common.data.util.TbPair;
+import org.thingsboard.server.common.msg.TbMsg;
+import org.thingsboard.server.common.msg.queue.PartitionChangeMsg;
+
+import java.util.concurrent.ExecutionException;
+
+public interface TbNode {
+
+    void init(TbContext ctx, TbNodeConfiguration configuration) throws TbNodeException;
+
+    void onMsg(TbContext ctx, TbMsg msg) throws ExecutionException, InterruptedException, TbNodeException;
+
+    default void destroy() {
+    }
+
+    default void onPartitionChangeMsg(TbContext ctx, PartitionChangeMsg msg) {
+    }
+
+    default TbPair<Boolean, JsonNode> upgrade(int fromVersion, JsonNode oldConfiguration) throws TbNodeException {
+        return new TbPair<>(false, oldConfiguration);
+    }
+
+}
+
+=================== Example node (TbLogNode) - what a node needs
+rule-engine/rule-engine-components/src/main/java/org/thingsboard/rule/engine/action/TbLogNode.java
+package org.thingsboard.rule.engine.action;
+
+import com.google.common.util.concurrent.FutureCallback;
+import com.google.common.util.concurrent.Futures;
+import com.google.common.util.concurrent.MoreExecutors;
+import lombok.extern.slf4j.Slf4j;
+import org.checkerframework.checker.nullness.qual.NonNull;
+import org.checkerframework.checker.nullness.qual.Nullable;
+import org.thingsboard.common.util.JacksonUtil;
+import org.thingsboard.rule.engine.api.RuleNode;
+import org.thingsboard.rule.engine.api.ScriptEngine;
+import org.thingsboard.rule.engine.api.TbContext;
+import org.thingsboard.rule.engine.api.TbNode;
+import org.thingsboard.rule.engine.api.TbNodeConfiguration;
+import org.thingsboard.rule.engine.api.TbNodeException;
+import org.thingsboard.rule.engine.api.util.TbNodeUtils;
+import org.thingsboard.server.common.data.plugin.ComponentType;
+import org.thingsboard.server.common.data.script.ScriptLanguage;
+import org.thingsboard.server.common.msg.TbMsg;
+
+import java.util.Objects;
+
+@Slf4j
+@RuleNode(
+        type = ComponentType.ACTION,
+        name = "log",
+        configClazz = TbLogNodeConfiguration.class,
+        nodeDescription = "Log incoming messages using JS script for transformation Message into String",
+        nodeDetails = "Transform incoming Message with configured JS function to String and log final value into Thingsboard log file. " +
+                "Message payload can be accessed via <code>msg</code> property. For example <code>'temperature = ' + msg.temperature ;</code>. " +
+                "Message metadata can be accessed via <code>metadata</code> property. For example <code>'name = ' + metadata.customerName;</code>.",
+        configDirective = "tbActionNodeLogConfig",
+        icon = "menu",
+        docUrl = "https://thingsboard.io/docs/user-guide/rule-engine-2-0/nodes/action/log/"
+)
+public class TbLogNode implements TbNode {
+
+    private ScriptEngine scriptEngine;
+    private boolean standard;
+
+    @Override
+    public void init(TbContext ctx, TbNodeConfiguration configuration) throws TbNodeException {
+        var config = TbNodeUtils.convert(configuration, TbLogNodeConfiguration.class);
+        standard = isStandard(config);
+        scriptEngine = standard ? null : createScriptEngine(ctx, config);
+    }
+
+    ScriptEngine createScriptEngine(TbContext ctx, TbLogNodeConfiguration config) {
+        return ctx.createScriptEngine(config.getScriptLang(),
+                ScriptLanguage.TBEL.equals(config.getScriptLang()) ? config.getTbelScript() : config.getJsScript());
+    }
+
+    @Override
+    public void onMsg(TbContext ctx, TbMsg msg) {
+        if (standard) {
+            logStandard(ctx, msg);
+            return;
+        }
+
+        Futures.addCallback(scriptEngine.executeToStringAsync(msg), new FutureCallback<>() {
+            @Override
+            public void onSuccess(@Nullable String result) {
+                log.info(result);
+                ctx.tellSuccess(msg);
+            }
+
+            @Override
+            public void onFailure(@NonNull Throwable t) {
+                ctx.tellFailure(msg, t);
+            }
+
+=================== AI in the code base
+files mentioning AiModel/AiProvider per module:
+     25 application
+     30 common
+     10 dao
+      1 rest-client
+      6 rule-engine
+## common/data/src/main/java/org/thingsboard/server/common/data/ai/provider/AiProvider.java
+package org.thingsboard.server.common.data.ai.provider;
+
+public enum AiProvider {
+
+    OPENAI,
+    AZURE_OPENAI,
+    GOOGLE_AI_GEMINI,
+    GOOGLE_VERTEX_AI_GEMINI,
+    MISTRAL_AI,
+    ANTHROPIC,
+    AMAZON_BEDROCK,
+    GITHUB_MODELS,
+    OLLAMA
+
+}
+AI-related classes:
+rule/engine/ai/TbAiNode.java
+rule/engine/ai/TbAiNodeConfiguration.java
+rule/engine/api/RuleEngineAiChatModelService.java
+server/common/data/ai/AiModel.java
+server/common/data/ai/model/AiModelConfig.java
+server/common/data/ai/model/AiModelType.java
+server/common/data/ai/model/chat/AiChatModelConfig.java
+server/common/data/ai/model/chat/AzureOpenAiChatModelConfig.java
+server/common/data/ai/model/chat/GoogleAiGeminiChatModelConfig.java
+server/common/data/ai/model/chat/GoogleVertexAiGeminiChatModelConfig.java
+server/common/data/ai/model/chat/MistralAiChatModelConfig.java
+server/common/data/ai/model/chat/OpenAiChatModelConfig.java
+server/common/data/ai/provider/AiProvider.java
+server/common/data/ai/provider/AiProviderConfig.java
+server/common/data/ai/provider/AzureOpenAiProviderConfig.java
+server/common/data/ai/provider/GoogleAiGeminiProviderConfig.java
+server/common/data/ai/provider/GoogleVertexAiGeminiProviderConfig.java
+server/common/data/ai/provider/MistralAiProviderConfig.java
+server/common/data/ai/provider/OpenAiProviderConfig.java
+server/common/data/id/AiModelId.java
+server/controller/AiChatController.java
+server/controller/AiDeviceDashboardController.java
+server/controller/AiModelController.java
+server/controller/AiSolutionController.java
+server/controller/AiToolController.java
+server/dao/ai/AiModelCacheEvictEvent.java
+server/dao/ai/AiModelCacheKey.java
+server/dao/ai/AiModelCaffeineCache.java
+server/dao/ai/AiModelDao.java
+server/dao/ai/AiModelRedisCache.java
+server/dao/ai/AiModelService.java
+server/dao/ai/AiModelServiceImpl.java
+server/dao/model/sql/AiModelEntity.java
+server/dao/service/validator/AiModelDataValidator.java
+server/dao/sql/ai/AiModelRepository.java
+server/dao/sql/ai/JpaAiModelDao.java
+server/service/ai/AiChatModelService.java
+server/service/ai/AiChatModelServiceImpl.java
+server/service/ai/AiRequestsExecutor.java
+server/service/ai/DefaultAiRequestsExecutor.java
+server/service/ai/DefaultTbAiService.java
+server/service/ai/LocalTbAiTokenProvider.java
+server/service/ai/OnPremiseTbAiTokenProvider.java
+server/service/ai/TbAiConfiguration.java
+server/service/ai/TbAiService.java
+server/service/ai/TbAiSettings.java
+server/service/ai/TbAiTokenProvider.java
+server/service/ai/TbAiTokenProviderFactory.java
+server/service/ai/chat/AiChatService.java
+server/service/ai/chat/DefaultAiChatService.java
+server/service/ai/dashboard/AiDeviceDashboardService.java
+server/service/ai/dashboard/DefaultAiDeviceDashboardService.java
+server/service/ai/solution/AiSolutionService.java
+server/service/ai/solution/DefaultAiSolutionService.java
+server/service/ai/tool/AiToolService.java
+server/service/ai/tool/DefaultAiToolService.java
+server/service/edge/rpc/fetch/AiModelEdgeEventFetcher.java
+server/service/edge/rpc/processor/ai/AiModelEdgeProcessor.java
+server/service/edge/rpc/processor/ai/AiModelProcessor.java
+server/service/edge/rpc/processor/ai/BaseAiModelProcessor.java
+AI UI dirs:
+ui-ngx/src/app/modules/home/pages/ai-solution-creator
+ui-ngx/src/app/modules/home/pages/ai-model
+ui-ngx/src/app/modules/home/pages/admin/oauth2/domains
+ui-ngx/src/app/modules/home/pages/rulechain
+ui-ngx/src/app/modules/home/components/ai-model
+ui-ngx/src/app/modules/home/components/rule-chain
+ui-ngx/src/app/modules/home/components/ai
+ui-ngx/src/app/shared/components/rule-chain
+
+=================== anomaly / forecast / ML mentions in source (excluding locale + node_modules)
+./common/data/src/main/java/org/thingsboard/server/common/data/trendz/TrendzUsage.java
+./common/data/src/main/java/org/thingsboard/server/common/data/trendz/TrendzSummary.java
+./application/src/main/java/org/thingsboard/server/controller/RpcV2Controller.java
+./application/src/main/java/org/thingsboard/server/service/solutions/data/values/EventTelemetryGenerator.java
+./application/src/main/java/org/thingsboard/server/service/solutions/data/values/EventValueStrategyDefinition.java
+./application/src/test/java/org/thingsboard/server/controller/TrendzApiControllerTest.java
+./rule-engine/rule-engine-components/src/main/java/org/thingsboard/rule/engine/rest/TbHttpClient.java
+./ui-ngx/src/app/shared/models/trendz-analytics.models.ts
+-- in locale en_US only:
+14123:        "request-trendz-text": "Unlock powerful no-code IoT analytics with a unified AI-driven workspace that lets you explore telemetry, build logic, detect anomalies, generate predictions, and turn raw data into clear, actionable insights",
+14127:        "trendz-card-anomaly-title": "Anomaly Detection",
+14128:        "trendz-card-anomaly-text": "Automatically detect unusual behavior in your data",
+14131:        "trendz-card-prediction-title": "Prediction models",
+14132:        "trendz-card-prediction-text": "Forecast future values and detect trends using built-in ML models",
+14267:        "anomaly-detection": "Anomaly detection",
+14268:        "anomaly-detection-description": "Active anomaly detection models",
+14278:        "loading-anomaly-model": "Loading anomaly detection models...",
+14281:        "loading-prediction-model": "Loading prediction models...",
+14285:        "no-anomaly-models-found": "No anomaly detection models yet",
+
+=================== MCP / agent mentions
+./ui-ngx/yarn.lock
+
+=================== Trendz / solution creator / iot hub mentions (java+yml)
+Trendz files   : 59
+SolutionCreator: 24
+IoT Hub files  : 134
+
+=================== Notification enums
+## NotificationDeliveryMethod  (common/data/src/main/java/org/thingsboard/server/common/data/notification/NotificationDeliveryMethod.java)
+WEB EMAIL SMS SLACK MICROSOFT_TEAMS MOBILE_APP 
+## NotificationTargetType  (common/data/src/main/java/org/thingsboard/server/common/data/notification/targets/NotificationTargetType.java)
+PLATFORM_USERS SLACK MICROSOFT_TEAMS 
+## NotificationType  (common/data/src/main/java/org/thingsboard/server/common/data/notification/NotificationType.java)
+GENERAL ALARM DEVICE_ACTIVITY ENTITY_ACTION ALARM_COMMENT RULE_ENGINE_COMPONENT_LIFECYCLE_EVENT ALARM_ASSIGNMENT NEW_PLATFORM_VERSION ENTITIES_LIMIT ENTITIES_LIMIT_INCREASE_REQUEST ADDON_ACCESS_REQUEST ADDON_ACCESS_ERROR PLAN_UPGRADE_REQUEST API_USAGE_LIMIT RULE_NODE INTEGRATION_LIFECYCLE_EVENT RATE_LIMITS EDGE_CONNECTION EDGE_COMMUNICATION_FAILURE TASK_PROCESSING_FAILURE RESOURCES_SHORTAGE USER_ACTIVATED USER_REGISTERED REPORT_GENERATED 
+
+=================== Calculated fields
+## type enum: common/data/src/main/java/org/thingsboard/server/common/data/cf/CalculatedFieldType.java
+SIMPLE("Simple") SCRIPT("Script") GEOFENCING("Geofencing") ALARM("Alarm") PROPAGATION("Propagation") RELATED_ENTITIES_AGGREGATION("Relatedentitiesaggregation") ENTITY_AGGREGATION("Timeseriesdataaggregation") 
+## config subtypes:
+9:import com.fasterxml.jackson.annotation.JsonSubTypes.Type;
+45:        @Type(value = SimpleCalculatedFieldConfiguration.class, name = "SIMPLE"),
+46:        @Type(value = ScriptCalculatedFieldConfiguration.class, name = "SCRIPT"),
+47:        @Type(value = GeofencingCalculatedFieldConfiguration.class, name = "GEOFENCING"),
+48:        @Type(value = AlarmCalculatedFieldConfiguration.class, name = "ALARM"),
+49:        @Type(value = PropagationCalculatedFieldConfiguration.class, name = "PROPAGATION"),
+50:        @Type(value = RelatedEntitiesAggregationCalculatedFieldConfiguration.class, name = "RELATED_ENTITIES_AGGREGATION"),
+51:        @Type(value = EntityAggregationCalculatedFieldConfiguration.class, name = "ENTITY_AGGREGATION")
+
+=================== EntityType enum
+common/data/src/main/java/org/thingsboard/server/common/data/EntityType.java
+TENANT CUSTOMER USER DASHBOARD ASSET DEVICE ALARM ENTITY_GROUP CONVERTER INTEGRATION RULE_CHAIN RULE_NODE SCHEDULER_EVENT BLOB_ENTITY REPORT_TEMPLATE REPORT ENTITY_VIEW WIDGETS_BUNDLE WIDGET_TYPE ROLE GROUP_PERMISSION TENANT_PROFILE DEVICE_PROFILE ASSET_PROFILE API_USAGE_STATE TB_RESOURCE OTA_PACKAGE EDGE RPC QUEUE NOTIFICATION_TARGET NOTIFICATION_TEMPLATE NOTIFICATION_REQUEST NOTIFICATION NOTIFICATION_RULE QUEUE_STATS OAUTH2_CLIENT DOMAIN MOBILE_APP MOBILE_APP_BUNDLE CALCULATED_FIELD JOB SECRET ADMIN_SETTINGS AI_MODEL API_KEY AGENT AGENT_APPLICATION AGENT_APP_EVENT AGENT_APP_UNIT AGENT_APP_PROFILE AGENT_PROFILE AGENT_BULK_ACTION 
+
+=================== Transports
+coap
+http
+lwm2m
+mqtt
+pom.xml
+snmp
+[mqtt] java_main_lines=37
+[http] java_main_lines=35
+[coap] java_main_lines=37
+[lwm2m] java_main_lines=37
+[snmp] java_main_lines=37
+## device transport types:
+DEFAULT MQTT COAP LWM2M SNMP 
+
+=================== msa structure
+[msa/black-box-tests/] README.md pom.xml src 
+[msa/edqs/] docker pom.xml 
+[msa/integration/] apache-pulsar aws azure coap executor http kafka mqtt opc-ua pom.xml pubsub rabbitmq tcp-udp tuya 
+[msa/js-executor/] api config docker install.js package.json pom.xml queue server.ts test tsconfig.json yarn.lock 
+[msa/migrator/] README.md docker pom.xml 
+[msa/monitoring/] docker pom.xml 
+[msa/report/] README.md docker pom.xml 
+[msa/tb-node/] docker pom.xml 
+[msa/transport/] coap http lwm2m mqtt pom.xml snmp 
+[msa/vc-executor-docker/] docker pom.xml 
+[msa/vc-executor/] pom.xml src 
+[msa/web-report/] README.md api config docker install.js package.json patches pom.xml server.ts tsconfig.json yarn.lock 
+[msa/web-ui/] config docker install.js package.json pom.xml server.ts tsconfig.json yarn.lock 
+
+=================== Python files
+./tools/src/main/python/check_yml_file.py
+./tools/src/main/python/mqtt-send-telemetry.py
+./tools/src/main/python/license-headers/check_license_headers.py
+./tools/src/main/python/license-headers/test_check_license_headers.py
+./tools/src/main/python/one-way-ssl-mqtt-client.py
+./tools/src/main/python/two-way-ssl-mqtt-client.py
+./tools/src/main/python/simple-mqtt-client.py
+./common/integration/opcua-integrations/src/test/resources/local_opcua_server.py
+
+=================== Bundled data (widgets, bundles, scada, demo)
+application/src/main/data
+application/src/main/data/upgrade
+application/src/main/data/upgrade/basic
+application/src/main/data/upgrade/lts
+application/src/main/data/upgrade/lts/4.3.1.3
+application/src/main/data/upgrade/lts/4.3.1.2
+application/src/main/data/upgrade/lts/4.4.0.0
+application/src/main/data/upgrade/lts/4.3.1.6
+application/src/main/data/upgrade/lts/4.2.2.3
+application/src/main/data/upgrade/lts/4.3.1.4
+application/src/main/data/upgrade/pe
+application/src/main/data/resources
+application/src/main/data/resources/js_modules
+application/src/main/data/resources/js_extensions
+application/src/main/data/resources/images
+application/src/main/data/resources/dashboards
+application/src/main/data/json
+application/src/main/data/json/tenant
+application/src/main/data/json/tenant/root_rule_chain
+application/src/main/data/json/tenant/device_profile
+application/src/main/data/json/demo
+application/src/main/data/json/demo/dashboards
+application/src/main/data/json/system
+application/src/main/data/json/system/scada_symbols
+application/src/main/data/json/system/widget_bundles
+application/src/main/data/json/system/widget_types
+application/src/main/data/json/system/oauth2_config_templates
+application/src/main/data/json/system/notifications
+application/src/main/data/json/system/mail_templates
+application/src/main/data/json/edge
+application/src/main/data/json/edge/rule_chains
+application/src/main/data/json/edge/instructions
+application/src/main/data/json/solutions
+application/src/main/data/json/solutions/waste_monitoring
+application/src/main/data/json/solutions/water_metering
+application/src/main/data/json/solutions/fuel_level_monitoring
+application/src/main/data/json/solutions/temperature_sensors
+application/src/main/data/json/solutions/smart_retail
+application/src/main/data/json/solutions/smart_office
+application/src/main/data/json/solutions/air_quality_index
+application/src/main/data/json/tenant/root_rule_chain : 1 json
+application/src/main/data/json/tenant/device_profile : 1 json
+application/src/main/data/json/demo/dashboards : 4 json
+application/src/main/data/json/system/widget_bundles : 31 json
+application/src/main/data/json/system/widget_types : 531 json
+application/src/main/data/json/system/oauth2_config_templates : 4 json
+application/src/main/data/json/system/notifications : 2 json
+application/src/main/data/json/system/mail_templates : 1 json
+application/src/main/data/json/edge/rule_chains : 1 json
+application/src/main/data/json/solutions/waste_monitoring/alarm_rules : 2 json
+application/src/main/data/json/solutions/water_metering/calculated_fields : 11 json
+application/src/main/data/json/solutions/water_metering/device_profiles : 1 json
+application/src/main/data/json/solutions/water_metering/alarm_rules : 9 json
+application/src/main/data/json/solutions/water_metering/entities : 1 json
+application/src/main/data/json/solutions/water_metering/asset_profiles : 2 json
+application/src/main/data/json/solutions/fuel_level_monitoring/alarm_rules : 4 json
+application/src/main/data/json/solutions/temperature_sensors/device_profiles : 1 json
+application/src/main/data/json/solutions/temperature_sensors/alarm_rules : 2 json
+application/src/main/data/json/solutions/smart_retail/alarm_rules : 18 json
+application/src/main/data/json/solutions/smart_office/device_profiles : 4 json
+application/src/main/data/json/solutions/smart_office/alarm_rules : 1 json
+application/src/main/data/json/solutions/air_quality_index/calculated_fields : 4 json
+application/src/main/data/json/solutions/air_quality_index/alarm_rules : 2 json
+application/src/main/data/json/solutions/fleet_tracking_old/device_profiles : 1 json
+application/src/main/data/json/solutions/fleet_tracking_old/alarm_rules : 3 json
+application/src/main/data/json/solutions/fleet_tracking_old/entities : 6 json
+application/src/main/data/json/solutions/scada_energy_management/alarm_rules : 28 json
+application/src/main/data/json/solutions/scada_drilling_system/alarm_rules : 18 json
+application/src/main/data/json/solutions/fleet_tracking/calculated_fields : 12 json
+application/src/main/data/json/solutions/fleet_tracking/device_profiles : 2 json
+application/src/main/data/json/solutions/fleet_tracking/alarm_rules : 10 json
+application/src/main/data/json/solutions/fleet_tracking/entities : 1 json
+application/src/main/data/json/solutions/fleet_tracking/asset_profiles : 2 json
+application/src/main/data/json/solutions/fleet_tracking/dashboards : 1 json
+application/src/main/data/json/solutions/smart_irrigation/calculated_fields : 7 json
+application/src/main/data/json/solutions/smart_irrigation/alarm_rules : 5 json
+application/src/main/data/json/solutions/swimming_pool_scada_system/alarm_rules : 12 json
+application/src/main/data/json/solutions/assisted_living/alarm_rules : 17 json
+
+=================== ui-ngx structure.md (head)
+# ThingsBoard Frontend — Navigation & Architecture Guide
+
+## 1. Quick Reference
+
+| Key | Value |
+|-----|-------|
+| Angular | 20 |
+| Angular Material | 20 |
+| Component prefix | `tb` |
+| TypeScript | 5.9 |
+| RxJS | 7.8 |
+
+**Path Aliases** (from `tsconfig.json`):
+
+| Alias | Maps to |
+|-------|---------|
+| `@app/*` | `src/app/*` |
+| `@env/*` | `src/environments/*` |
+| `@core/*` | `src/app/core/*` |
+| `@modules/*` | `src/app/modules/*` |
+| `@home/*` | `src/app/modules/home/*` |
+| `@shared/*` | `src/app/shared/*` |
+
+**Key Directories:**
+
+```
+src/app/
+├── core/
+│   ├── http/                  # HTTP services (one per entity type, 61 total)
+│   └── services/              # Menu, auth, utils
+├── modules/
+│   ├── home/
+│   │   ├── components/        # Reusable home components (entity table, details panel, alarm, dashboard)
+│   │   │   ├── entity/        # EntitiesTableComponent, EntityDetailsPageComponent, EntityComponent base
+│   │   │   ├── group/         # GroupEntitiesTableComponent, entity group forms
+│   │   │   ├── converter/     # Converter forms, dialogs, library browser
+│   │   │   ├── integration/   # Integration type select, credentials
+│   │   │   ├── role/          # Role dialogs, permission lists
+│   │   │   └── scheduler/     # Scheduler event forms, config panels
+│   │   └── pages/             # Page modules (one directory per page/feature)
+│   └── login/                 # Login, reset password, 2FA
+└── shared/
+    ├── components/            # Shared components (autocompletes, dialogs, time, image)
+    │   ├── group/             # Entity group autocomplete, select, list, owner, share
+    │   ├── role/              # Group permissions
+    │   └── report/            # Report template autocomplete
+    └── models/                # TypeScript interfaces/enums
+```
+
+---
+
+## 2. Platform Concepts
+
+### Entity Groups
+
+Most entity types are organized into **groups**: All, Groups, Shared. Entity table pages have three tabs (e.g., `/entities/devices/all`, `/entities/devices/groups`, `/entities/devices/shared`). The Groups tab lists `EntityGroup` objects; clicking one opens `GroupEntitiesTableComponent` showing entities within that group.
+
+**Entity types with group tabs:** Device, Asset, Entity View, Customer, User, Dashboard, Edge.
+
+**Key components:**
+- `GroupEntitiesTableComponent` (`@home/components/group/`) — table of entities within a specific group
+- `EntityGroupResolver` (`@home/pages/group/entity-group.shared.ts`) — resolves group info for routes
+- `EntityGroupsTableConfigResolver` — configures the groups-list table
+
+### Roles & Permissions
+
+Access control is fine-grained RBAC. Roles can be `GENERIC` (resource-level) or `GROUP` (entity-group-level). Permissions are checked via `UserPermissionsService` and template pipes (`hasGenericPermission`, `hasEntityGroupPermission`, `hasGroupEntityPermission`).
+
+### White Labeling
+
+Full UI customization: app branding, login page, email templates, custom translations, custom menus. Managed by `WhiteLabelingService`. Available to SYS_ADMIN, TENANT_ADMIN, and CUSTOMER_USER.
+
+---
+
+## 3. Route-to-Source Mapping
+
+All page source paths are relative to `src/app/modules/home/pages/`.
+Page types: `entity-table` = EntitiesTableComponent + resolver, `entity-details` = EntityDetailsPageComponent, `settings-form` = standalone form with ConfirmOnExitGuard, `dashboard-view` = DashboardViewComponent with resolver, `custom` = unique component, `group-table` = GroupEntitiesTableComponent.
+
+### Login (unauthenticated)
+
+Source paths below are relative to `src/app/modules/` (not `home/pages/`).
+
+| URL | Source | Type |
+|-----|--------|------|
+| `/login` | `login/pages/login/` | custom (LoginComponent) |
+| `/login/resetPasswordRequest` | `login/pages/login/` | custom (ResetPasswordRequestComponent) |
+| `/login/resetPassword` | `login/pages/login/` | custom (ResetPasswordComponent) |
+| `/login/createPassword` | `login/pages/login/` | custom (CreatePasswordComponent) |
+| `/login/mfa` | `login/pages/login/` | custom (TwoFactorAuthLoginComponent) |
+
+=================== UI pages and widget libs
+account admin agent ai-model ai-solution-creator alarm api-usage asset asset-profile audit-log calculated-fields converter custom-menu custom-translation customer dashboard device device-profile edge entities entity-view features gateways group home-links home-pages.models.ts home-pages.module.ts iframe integration iot-hub mobile notification ota-update profile profiles public-api.ts reporting role rulechain scada-symbol scheduler secret-storage security task-manager tenant tenant-profile trendz-analytics trendz-settings user vc widget 
+action alarm analogue-compass.models.ts analogue-compass.ts analogue-gauge.models.ts analogue-linear-gauge.models.ts analogue-linear-gauge.ts analogue-radial-gauge.models.ts analogue-radial-gauge.ts button canvas-digital-gauge.ts cards chart count date-range-navigator digital-gauge.models.ts digital-gauge.ts display-columns-panel.component.html display-columns-panel.component.scss display-columns-panel.component.ts edges-overview-widget.component.html edges-overview-widget.component.scss edges-overview-widget.component.ts edges-overview-widget.models.ts entity flot-widget.component.html flot-widget.component.ts flot-widget.models.ts flot-widget.ts home-page html indicator json-input-widget.component.html json-input-widget.component.scss json-input-widget.component.ts legend.component.html legend.component.scss legend.component.ts maps maps-legacy markdown-widget.component.html markdown-widget.component.ts mobile-app-qrcode-widget.component.html mobile-app-qrcode-widget.component.scss mobile-app-qrcode-widget.component.ts multiple-input-widget.component.html multiple-input-widget.component.scss multiple-input-widget.component.ts navigation-card-widget.component.html navigation-card-widget.component.scss navigation-card-widget.component.ts navigation-cards-widget.component.html navigation-cards-widget.component.scss navigation-cards-widget.component.ts photo-camera-input.component.html photo-camera-input.component.scss photo-camera-input.component.ts qrcode-widget.component.html qrcode-widget.component.ts rpc scada settings settings.models.ts table-widget.models.ts table-widget.scss timeseries-table-widget.component.html timeseries-table-widget.component.scss timeseries-table-widget.component.ts trip-animation weather 
+components *.component.ts: 1336
+rule-node-config components: 106
+
+=================== UI key deps
+    "@angular/cdk": "20.2.14",
+    "@angular/material": "20.2.14",
+    "@flowjs/flow.js": "^2.14.1",
+    "@geoman-io/leaflet-geoman-free": "2.19.3",
+    "@mdi/svg": "^7.4.47",
+    "@ngrx/store": "^20.1.0",
+    "@ngx-translate/core": "^17.0.0",
+    "ace-builds": "1.43.6",
+    "canvas-gauges": "^2.1.7",
+    "dayjs": "1.11.20",
+    "echarts": "https://github.com/thingsboard/echarts/archive/5.5.2-TB.tar.gz",
+    "flot": "https://github.com/thingsboard/flot.git#0.9-work",
+    "jquery": "^3.7.1",
+    "jstree": "^3.3.17",
+    "leaflet": "1.9.4",
+    "maplibre-gl": "6.11.2",
+    "moment": "^2.31.0",
+    "ngx-flowchart": "https://github.com/thingsboard/ngx-flowchart.git#release/4.1.0",
+    "rxjs": "~7.8.2",
+    "tinycolor2": "^1.6.0",
+    "tslib": "^2.8.1",
+    "zone.js": "~0.15.1"
+    "tailwindcss": "^3.4.19",
+
+=================== thingsboard.yml top-level sections
+server app zk cluster plugins security mail usage ui database cassandra sql actors debug integrations reports cache redis updates spring audit-log state tbel js transport coap device agents edges license trendz springdoc swagger queue event service metrics vc notification_system management mobileApp mqtt ai iot-hub 
+-- metrics/prometheus:
+2490:    prometheus-stats:
+2491:      # Enable/disable Prometheus statistics for individual Rule Engine message processing (records time in ms for success/failure).
+2492:      enabled: "${TB_QUEUE_RULE_ENGINE_PROMETHEUS_STATS_ENABLED:false}"
+2701:        # Expose metrics endpoint (use value 'prometheus' to enable prometheus metrics).
+
+=================== monitoring module
+README.md
+dashboard_cloud_monitoring.json
+integration
+logback.xml
+lwm2m
+rule_chain.json
+tb-monitoring.yml
+
+monitoring:
+  domain: "${DOMAIN:localhost}"
+  rest:
+    base_url: '${REST_BASE_URL:https://${monitoring.domain}}'
+    username: '${REST_AUTH_USERNAME:tenant@thingsboard.org}'
+    password: '${REST_AUTH_PASSWORD:tenant}'
+    request_timeout_ms: '${REST_REQUEST_TIMEOUT_MS:5000}'
+  ws:
+    base_url: '${WS_BASE_URL:wss://${monitoring.domain}}'
+    request_timeout_ms: '${WS_REQUEST_TIMEOUT_MS:3000}'
+
+  monitoring_rate_ms: '${MONITORING_RATE_MS:10000}'
+  check_timeout_ms: '${CHECK_TIMEOUT_MS:5000}'
+
+  failures_threshold: '${FAILURES_THRESHOLD:1}'
+  repeated_failure_notification: '${REPEATED_FAILURE_NOTIFICATION:4}'
+
+  transports:
+    mqtt:
+      enabled: '${MQTT_TRANSPORT_MONITORING_ENABLED:true}'
+      request_timeout_ms: '${MQTT_REQUEST_TIMEOUT_MS:4000}'
+      qos: '${MQTT_QOS_LEVEL:1}'
+      targets:
+        - base_url: '${MQTT_TRANSPORT_BASE_URL:tcp://${monitoring.domain}:1883}'
+          queue: '${MQTT_TRANSPORT_USED_QUEUE:Main}'
+          check_domain_ips: '${MQTT_TRANSPORT_CHECK_DOMAIN_IPS:false}'
+          name_prefix: '${MQTT_TRANSPORT_TARGET_NAME_PREFIX:}'
+
+    coap:
+      enabled: '${COAP_TRANSPORT_MONITORING_ENABLED:true}'
+      request_timeout_ms: '${COAP_REQUEST_TIMEOUT_MS:4000}'
+      targets:
+        - base_url: '${COAP_TRANSPORT_BASE_URL:coap://${monitoring.domain}}'
+          queue: '${COAP_TRANSPORT_USED_QUEUE:Main}'
+          check_domain_ips: '${COAP_TRANSPORT_CHECK_DOMAIN_IPS:false}'
+          name_prefix: '${COAP_TRANSPORT_TARGET_NAME_PREFIX:}'
+
+    http:
+      enabled: '${HTTP_TRANSPORT_MONITORING_ENABLED:true}'
+      request_timeout_ms: '${HTTP_REQUEST_TIMEOUT_MS:4000}'
+      targets:
+        - base_url: '${HTTP_TRANSPORT_BASE_URL:http://${monitoring.domain}}'
+          queue: '${HTTP_TRANSPORT_USED_QUEUE:Main}'
+          check_domain_ips: '${HTTP_TRANSPORT_CHECK_DOMAIN_IPS:false}'
+          name_prefix: '${HTTP_TRANSPORT_TARGET_NAME_PREFIX:}'
+
+    lwm2m:
+      enabled: '${LWM2M_TRANSPORT_MONITORING_ENABLED:true}'
+      request_timeout_ms: '${LWM2M_REQUEST_TIMEOUT_MS:4000}'
+
+=================== tools module
+client/tools/i18n/TranslationPruner.java
+client/tools/MqttSslClient.java
+
+=================== rest-client
+java files: 2
+6549 rest-client/src/main/java/org/thingsboard/rest/client/RestClient.java
+
+=================== Main application class + packaging of modules
+application/src/main/java/org/thingsboard/server/ThingsboardServerApplication.java
+ThingsboardInstallApplication.java ThingsboardServerApplication.java actors config controller data exception install service utils 
+action agent ai apiusage asset cf component converter custommenu device edge edqs entitiy executors gateway_device housekeeper install integration iot_hub job license log lwm2m mail mobile notification ota partition profile query queue report resource rpc rule ruleengine scheduler script secret security session setup sms solutions state stats subscription sync system telemetry translation transport trendz ttl update user ws 

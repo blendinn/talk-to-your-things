@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18">
+  <!-- Talk to Your Things: daraltılmış kenar çubuğu simgesi (konuşma balonu) -->
+  <path d="M3 1.5h12a1.8 1.8 0 0 1 1.8 1.8v7.2a1.8 1.8 0 0 1-1.8 1.8H7.5L4.2 15.6v-3.3H3a1.8 1.8 0 0 1-1.8-1.8V3.3A1.8 1.8 0 0 1 3 1.5z" fill="#2b6fd6"/>
+  <circle cx="5.7" cy="6.9" r="1" fill="#fff"/><circle cx="9" cy="6.9" r="1" fill="#fff"/><circle cx="12.3" cy="6.9" r="1" fill="#fff"/>
+</svg>

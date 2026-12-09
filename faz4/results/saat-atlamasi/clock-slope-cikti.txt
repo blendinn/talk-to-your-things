@@ -1,0 +1,11 @@
+# clock-slope.py çıktısından seçmeler (boşta WSL, 2026-11-22 02:09-02:11)
+# Duvar saati ile tekdüze saat arasındaki fark ~35-37 sn'de bir ~3,06 sn artıyor; arada sabit kalıyor (eğim yok).
+# Yorum: sanal makine periyodik olarak ~3 sn donuyor (tekdüze saat ilerlemiyor), sonra duvar saati ana bilgisayara eşitleniyor.
+02:09:38 monoton=15.00 duvar=15.00  fark(duvar-monoton)=+0.000
+02:09:47 monoton=20.00 duvar=23.06  fark(duvar-monoton)=+3.062
+02:10:12 monoton=45.00 duvar=48.06  fark(duvar-monoton)=+3.062
+02:10:20 monoton=50.00 duvar=56.12  fark(duvar-monoton)=+6.119
+02:10:50 monoton=80.00 duvar=86.12  fark(duvar-monoton)=+6.119
+02:10:58 monoton=85.00 duvar=94.19  fark(duvar-monoton)=+9.183
+02:11:23 monoton=110.00 duvar=119.19  fark(duvar-monoton)=+9.183
+02:11:31 monoton=115.00 duvar=127.26  fark(duvar-monoton)=+12.253

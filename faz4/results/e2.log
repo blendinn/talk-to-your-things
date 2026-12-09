@@ -1,0 +1,15 @@
+ThingsBoard login sayfası: HTTP 200
+min   hedef=  100/sn (20.0/cihaz)  ham: kayıt 100.0% ws 100.0% p50=151.32 p99=201.42 ms | temperature: kayıt 100.0% ws 100.0% p50=151.32 p99=201.42 ms | TB=0.191 çekirdek, üreteç=0.045
+min   hedef=  400/sn (80.0/cihaz)  ham: kayıt 100.0% ws 100.0% p50=151.36 p99=200.05 ms | temperature: kayıt 100.0% ws 100.0% p50=151.36 p99=200.05 ms | TB=0.297 çekirdek, üreteç=0.125
+k1    hedef=  100/sn (20.0/cihaz)  ham: kayıt 100.0% ws 100.0% p50=200.44 p99=300.06 ms | k1_zscore: kayıt 100.0% ws 100.0% p50=200.73 p99=300.2 ms | TB=0.221 çekirdek, üreteç=0.049
+k1    hedef=  400/sn (80.0/cihaz)  ham: kayıt 100.0% ws 99.2% p50=249.0 p99=393.32 ms | k1_zscore: kayıt 100.0% ws 99.7% p50=249.57 p99=411.64 ms | TB=0.397 çekirdek, üreteç=0.167
+cf    hedef=  100/sn (20.0/cihaz)  ham: kayıt 100.0% ws 100.0% p50=151.08 p99=199.28 ms | zscore: kayıt 92.5% ws 85.3% p50=748.33 p99=1197.99 ms | TB=0.288 çekirdek, üreteç=0.053
+cf    hedef=  400/sn (80.0/cihaz)  ham: kayıt 100.0% ws 100.0% p50=151.39 p99=200.51 ms | zscore: kayıt 70.9% ws 68.5% p50=565.96 p99=1228.15 ms | TB=0.658 çekirdek, üreteç=0.165
+ThingsBoard login sayfası: HTTP 200
+min   hedef=  100/sn (2.0/cihaz)  ham: kayıt 100.0% ws 100.0% p50=91.28 p99=181.06 ms | temperature: kayıt 100.0% ws 100.0% p50=91.28 p99=181.06 ms | TB=0.233 çekirdek, üreteç=0.051
+min   hedef=  400/sn (8.0/cihaz)  ham: kayıt 100.0% ws 100.0% p50=127.76 p99=198.76 ms | temperature: kayıt 100.0% ws 100.0% p50=127.76 p99=198.76 ms | TB=0.314 çekirdek, üreteç=0.144
+k1    hedef=  100/sn (2.0/cihaz)  ham: kayıt 100.0% ws 100.0% p50=74.07 p99=183.96 ms | k1_zscore: kayıt 100.0% ws 100.0% p50=77.01 p99=184.26 ms | TB=0.28 çekirdek, üreteç=0.055
+k1    hedef=  400/sn (8.0/cihaz)  ham: kayıt 100.0% ws 100.0% p50=215.05 p99=299.53 ms | k1_zscore: kayıt 100.0% ws 100.0% p50=215.34 p99=299.77 ms | TB=0.394 çekirdek, üreteç=0.183
+cf    hedef=  100/sn (2.0/cihaz)  ham: kayıt 100.0% ws 100.0% p50=92.39 p99=191.33 ms | zscore: kayıt 100.0% ws 86.7% p50=580.19 p99=1163.83 ms | TB=0.37 çekirdek, üreteç=0.057
+cf    hedef=  400/sn (8.0/cihaz)  ham: kayıt 100.0% ws 100.0% p50=127.89 p99=199.66 ms | zscore: kayıt 100.0% ws 92.2% p50=640.67 p99=1277.08 ms | TB=0.741 çekirdek, üreteç=0.189
+E2 bitti

@@ -1,0 +1,840 @@
+{
+  "min": {
+    "profile": "capstone-load-min",
+    "profile_id": "9462f960-eebd-11f1-8538-bd52afe4142b",
+    "keys": [
+      "temperature"
+    ],
+    "devices": [
+      {
+        "name": "load-min-01",
+        "id": "9470dc10-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-min-02",
+        "id": "948611c0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-min-03",
+        "id": "948f6090-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-min-04",
+        "id": "949701b0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-min-05",
+        "id": "949ec9e0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-min-06",
+        "id": "94a53280-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-min-07",
+        "id": "94acac90-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-min-08",
+        "id": "94b474c0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-min-09",
+        "id": "94bb2b80-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-min-10",
+        "id": "94c11ef0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-min-11",
+        "id": "94c67620-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-min-12",
+        "id": "94cb0a00-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-min-13",
+        "id": "94d06130-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-min-14",
+        "id": "94d73f00-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-min-15",
+        "id": "94dbf9f0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-min-16",
+        "id": "94e12a10-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-min-17",
+        "id": "94e63320-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-min-18",
+        "id": "94eb6340-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-min-19",
+        "id": "94f12fa0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-min-20",
+        "id": "94f5ea90-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-min-21",
+        "id": "94fb1ab0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-min-22",
+        "id": "94ff8780-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-min-23",
+        "id": "95049090-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-min-24",
+        "id": "950ad220-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-min-25",
+        "id": "951113b0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-min-26",
+        "id": "951643d0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-min-27",
+        "id": "951afec0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-min-28",
+        "id": "95207d00-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-min-29",
+        "id": "95258610-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-min-30",
+        "id": "952b2b60-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-min-31",
+        "id": "952efbf0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-min-32",
+        "id": "953341b0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-min-33",
+        "id": "95378770-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-min-34",
+        "id": "953ba620-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-min-35",
+        "id": "953fc4d0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-min-36",
+        "id": "95439560-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-min-37",
+        "id": "954717d0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-min-38",
+        "id": "954b84a0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-min-39",
+        "id": "954f2e20-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-min-40",
+        "id": "95534cd0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-min-41",
+        "id": "9557b9a0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-min-42",
+        "id": "955bd850-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-min-43",
+        "id": "95606c30-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-min-44",
+        "id": "95648ae0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-min-45",
+        "id": "9568d0a0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-min-46",
+        "id": "956dd9b0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-min-47",
+        "id": "95718330-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-min-48",
+        "id": "957505a0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-min-49",
+        "id": "9578d630-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-min-50",
+        "id": "957cf4e0-eebd-11f1-8538-bd52afe4142b"
+      }
+    ]
+  },
+  "root": {
+    "profile": "default",
+    "profile_id": "e245d0b0-eeba-11f1-9b00-7130a3f0ae98",
+    "keys": [
+      "temperature"
+    ],
+    "devices": [
+      {
+        "name": "load-root-01",
+        "id": "95830f60-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-root-02",
+        "id": "95866ac0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-root-03",
+        "id": "958a6260-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-root-04",
+        "id": "958e0be0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-root-05",
+        "id": "95920380-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-root-06",
+        "id": "95962230-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-root-07",
+        "id": "959a8f00-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-root-08",
+        "id": "959e86a0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-root-09",
+        "id": "95a25730-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-root-10",
+        "id": "95a64ed0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-root-11",
+        "id": "95a9f850-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-root-12",
+        "id": "95ae6520-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-root-13",
+        "id": "95b235b0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-root-14",
+        "id": "95b5b820-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-root-15",
+        "id": "95b9d6d0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-root-16",
+        "id": "95bda760-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-root-17",
+        "id": "95c21430-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-root-18",
+        "id": "95c5bdb0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-root-19",
+        "id": "95ca5190-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-root-20",
+        "id": "95ce7040-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-root-21",
+        "id": "95d1f2b0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-root-22",
+        "id": "95d5ea50-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-root-23",
+        "id": "95d9bae0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-root-24",
+        "id": "95df3920-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-root-25",
+        "id": "95e357d0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-root-26",
+        "id": "95e7c4a0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-root-27",
+        "id": "95eb6e20-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-root-28",
+        "id": "95ef3eb0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-root-29",
+        "id": "95f2c120-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-root-30",
+        "id": "95f61c80-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-root-31",
+        "id": "95fa1420-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-root-32",
+        "id": "95fecf10-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-root-33",
+        "id": "960362f0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-root-34",
+        "id": "96075a90-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-root-35",
+        "id": "960b0410-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-root-36",
+        "id": "960e8680-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-root-37",
+        "id": "961208f0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-root-38",
+        "id": "96158b60-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-root-39",
+        "id": "9618e6c0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-root-40",
+        "id": "961cde60-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-root-41",
+        "id": "9620aef0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-root-42",
+        "id": "96247f80-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-root-43",
+        "id": "9627b3d0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-root-44",
+        "id": "962ae820-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-root-45",
+        "id": "962e1c70-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-root-46",
+        "id": "9631c5f0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-root-47",
+        "id": "96356f70-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-root-48",
+        "id": "96387cb0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-root-49",
+        "id": "963b89f0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-root-50",
+        "id": "963ee550-eebd-11f1-8538-bd52afe4142b"
+      }
+    ]
+  },
+  "k1": {
+    "profile": "capstone-anomaly-k1",
+    "profile_id": "cf5a6960-eebb-11f1-ad6f-a13b9b46ea80",
+    "keys": [
+      "temperature",
+      "k1_zscore"
+    ],
+    "devices": [
+      {
+        "name": "load-k1-01",
+        "id": "96443c80-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-k1-02",
+        "id": "9647bef0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-k1-03",
+        "id": "964af340-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-k1-04",
+        "id": "964ec3d0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-k1-05",
+        "id": "96526d50-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-k1-06",
+        "id": "9655c8b0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-k1-07",
+        "id": "9658d5f0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-k1-08",
+        "id": "965c7f70-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-k1-09",
+        "id": "966028f0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-k1-10",
+        "id": "9663d270-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-k1-11",
+        "id": "96683f40-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-k1-12",
+        "id": "966bc1b0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-k1-13",
+        "id": "966ef600-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-k1-14",
+        "id": "9671dc30-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-k1-15",
+        "id": "96749b50-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-k1-16",
+        "id": "96775a70-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-k1-17",
+        "id": "967a8ec0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-k1-18",
+        "id": "967d74f0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-k1-19",
+        "id": "96808230-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-k1-20",
+        "id": "96838f70-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-k1-21",
+        "id": "9686c3c0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-k1-22",
+        "id": "9689f810-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-k1-23",
+        "id": "968d2c60-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-k1-24",
+        "id": "96901290-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-k1-25",
+        "id": "969346e0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-k1-26",
+        "id": "96967b30-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-k1-27",
+        "id": "96996160-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-k1-28",
+        "id": "969d0ae0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-k1-29",
+        "id": "96a0b460-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-k1-30",
+        "id": "96a3c1a0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-k1-31",
+        "id": "96a680c0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-k1-32",
+        "id": "96a93fe0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-k1-33",
+        "id": "96ac2610-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-k1-34",
+        "id": "96aee530-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-k1-35",
+        "id": "96b1f270-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-k1-36",
+        "id": "96b4d8a0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-k1-37",
+        "id": "96b7bed0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-k1-38",
+        "id": "96bb1a30-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-k1-39",
+        "id": "96be9ca0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-k1-40",
+        "id": "96c21f10-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-k1-41",
+        "id": "96c55360-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-k1-42",
+        "id": "96c8fce0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-k1-43",
+        "id": "96cccd70-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-k1-44",
+        "id": "96d0c510-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-k1-45",
+        "id": "96d44780-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-k1-46",
+        "id": "96d81810-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-k1-47",
+        "id": "96dcabf0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-k1-48",
+        "id": "96e0a390-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-k1-49",
+        "id": "96e3fef0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-k1-50",
+        "id": "96e78160-eebd-11f1-8538-bd52afe4142b"
+      }
+    ]
+  },
+  "cf": {
+    "profile": "capstone-anomaly",
+    "profile_id": "ce8ba7b0-eebb-11f1-ad6f-a13b9b46ea80",
+    "keys": [
+      "temperature",
+      "zscore"
+    ],
+    "devices": [
+      {
+        "name": "load-cf-01",
+        "id": "96ed9be0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-cf-02",
+        "id": "96f2f310-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-cf-03",
+        "id": "96f8bf70-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-cf-04",
+        "id": "96fcb710-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-cf-05",
+        "id": "97006090-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-cf-06",
+        "id": "97036dd0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-cf-07",
+        "id": "9706c930-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-cf-08",
+        "id": "970ac0d0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-cf-09",
+        "id": "970fa2d0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-cf-10",
+        "id": "97145dc0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-cf-11",
+        "id": "971918b0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-cf-12",
+        "id": "971d8580-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-cf-13",
+        "id": "9721cb40-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-cf-14",
+        "id": "97254db0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-cf-15",
+        "id": "9728f730-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-cf-16",
+        "id": "972c5290-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-cf-17",
+        "id": "972fd500-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-cf-18",
+        "id": "97337e80-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-cf-19",
+        "id": "97377620-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-cf-20",
+        "id": "973b94d0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-cf-21",
+        "id": "973f6560-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-cf-22",
+        "id": "974335f0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-cf-23",
+        "id": "9746df70-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-cf-24",
+        "id": "974a3ad0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-cf-25",
+        "id": "974d4810-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-cf-26",
+        "id": "9750ca80-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-cf-27",
+        "id": "975425e1-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-cf-28",
+        "id": "97578140-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-cf-29",
+        "id": "975b51d0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-cf-30",
+        "id": "975f4970-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-cf-31",
+        "id": "97631a00-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-cf-32",
+        "id": "97669c70-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-cf-33",
+        "id": "976a9410-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-cf-34",
+        "id": "976eb2c0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-cf-35",
+        "id": "97723530-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-cf-36",
+        "id": "97771730-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-cf-37",
+        "id": "977ae7c1-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-cf-38",
+        "id": "977e9140-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-cf-39",
+        "id": "9781eca0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-cf-40",
+        "id": "97859620-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-cf-41",
+        "id": "9788ca70-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-cf-42",
+        "id": "978bb0a0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-cf-43",
+        "id": "978ebde0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-cf-44",
+        "id": "97924051-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-cf-45",
+        "id": "97959bb0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-cf-46",
+        "id": "97999350-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-cf-47",
+        "id": "979d15c0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-cf-48",
+        "id": "97a0bf40-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-cf-49",
+        "id": "97a441b0-eebd-11f1-8538-bd52afe4142b"
+      },
+      {
+        "name": "load-cf-50",
+        "id": "97a700d0-eebd-11f1-8538-bd52afe4142b"
+      }
+    ]
+  }
+}

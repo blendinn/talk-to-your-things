@@ -1,0 +1,27 @@
+[
+  {
+    "test": "A eşik altı ileti göndermez",
+    "ok": true,
+    "detail": "mock'a gelen: 0"
+  },
+  {
+    "test": "B eşik üstü ileti doğru metinle gider",
+    "ok": true,
+    "detail": "text='🔥 telegram-demo-01: sıcaklık 35 °C'"
+  },
+  {
+    "test": "C dakikalık sınır: 3 ileti gider, fazlası fallback'e düşer",
+    "ok": true,
+    "detail": "ALERT=3 FALLBACK=2 örnek='⚠ Telegram gönderimi başarısız (dakikadaki ileti sınırı aşıldı (3)): telegram-demo-01 40 °C'"
+  },
+  {
+    "test": "D API hatası fallback'e düşer ve hata metnini taşır",
+    "ok": true,
+    "detail": "FAIL istekleri=1 fallback='⚠ Telegram gönderimi başarısız (Bad Request: chat not found): telegram-demo-01 41 °C'"
+  },
+  {
+    "test": "E zaman aşımı fallback'e düşer",
+    "ok": true,
+    "detail": "fallback='⚠ Telegram gönderimi başarısız (zaman aşımı (1000 ms)): telegram-demo-01 42 °C'"
+  }
+]

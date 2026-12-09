@@ -1,0 +1,34 @@
+en_US leaf keys: 13493
+locale     keys  missing  same_as_en(len>3)  coverage%
+ar_AE      7542     6078                 93      55.0
+ca_ES      5433     8183                171      39.4
+cs_CZ      2864    10659                102      21.0
+da_DK     11869     1666                696      87.7
+de_DE     13193      309                713      97.7
+el_GR     11869     1666                229      87.7
+en_US     13493        0              13207     100.0
+es_ES     11869     1666                379      87.7
+fa_IR      1530    11974                 35      11.3
+fr_FR     13193      309                691      97.7
+hi_IN     11870     1666                226      87.7
+it_IT     11869     1666                531      87.7
+ja_JP     11869     1666                170      87.7
+ka_GE      2694    10899                 34      19.2
+ko_KR      9545     3976                 91      70.5
+lt_LT     11114     2438                262      81.9
+lv_LV      2412    11117                 36      17.6
+nl_BE      6703     7004                332      48.1
+nl_NL     11869     1666                732      87.7
+no_NO     11869     1666                517      87.7
+pl_PL      7286     6356                784      52.9
+pt_BR     11869     1666                545      87.7
+ro_RO      1685    11821                 31      12.4
+sl_SI      2247    11267                365      16.5
+tr_TR     11869     1666                271      87.7
+uk_UA     13193      309                232      97.7
+zh_CN     11869     1666                227      87.7
+zh_TW      4269     9264                 91      31.3
+
+tr_TR missing keys by top-level section: [('agent', 616), ('iot-hub', 235), ('subscription', 130), ('solution-creator', 121), ('setup', 79), ('widget-action', 78), ('platform-feature', 45), ('widgets', 32), ('gateway', 29), ('language', 28), ('edge', 27), ('white-labeling', 27), ('entity', 25), ('tenant-profile', 23), ('item-data', 22)]
+tr_TR same-as-English by top-level section: [('unit', 75), ('integration', 30), ('widgets', 30), ('admin', 29), ('rule-node-config', 16), ('ai-models', 15), ('device-profile', 14), ('white-labeling', 6), ('notification', 5), ('api-usage', 4), ('dynamic-form', 4), ('extension', 4), ('widget', 4), ('rulenode', 3), ('timewindow', 3)]
+sample tr_TR missing: ['setup.activate-platform', 'setup.initial.welcome', 'setup.initial.title', 'setup.initial.desc', 'setup.initial.open-license-portal', 'setup.initial.already-have-license', 'setup.initial.free-no-credit-card', 'setup.initial.source-available']

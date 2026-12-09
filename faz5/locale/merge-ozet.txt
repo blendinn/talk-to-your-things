@@ -1,0 +1,2 @@
+çeviri dosyası: 5, çevrilen anahtar: 1050, beklenen: 1050, çevrilmemiş: 0
+birleşik tr_TR: 12919 anahtar; en_US: 13493; kapsam: 95.43%; hâlâ eksik: 616

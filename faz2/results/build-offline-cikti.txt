@@ -1,0 +1,57 @@
+### 1/6 JUnit konsol başlatıcısı (Maven Central'dan, sha1 doğrulamalı, kararlı sürüm)   (t+0s)
+junit 6.1.3  sha1 beklenen=bb65bef57072d36433e8a863016163858c926113  gerçek=bb65bef57072d36433e8a863016163858c926113
+### 2/6 ana kodu derle (javac --release 25, Lombok)   (t+1s)
+warning: [path] bad path element "/opt/tbsrc/tb-libs/BOOT-INF/lib/slf4j-api-2.0.17.jar": no such file or directory
+warning: [processing] No processor claimed any of these annotations: /org.thingsboard.rule.engine.api.RuleNode
+2 warnings
+AnomalyDetector$Params.class
+AnomalyDetector$Result.class
+AnomalyDetector.class
+TbAnomalyDetectionNode.class
+TbAnomalyDetectionNodeConfiguration.class
+### 3/6 testleri derle ve çalıştır (JUnit)   (t+6s)
+╷
+├─ JUnit Platform Suite ✔
+├─ JUnit Jupiter ✔
+│  └─ AnomalyDetectorTest ✔
+│     ├─ levelShiftStaysFlaggedForItsDurationAndClearsAfterwards() ✔
+│     ├─ noStatisticalFlagsDuringWarmup() ✔
+│     ├─ frozenSensorIsFlaggedByFlatRule() ✔
+│     ├─ spikeIsFlaggedByPointRule() ✔
+│     ├─ hatBasisStillDetectsLevelShift() ✔
+│     ├─ cleanSeasonalSeriesHasVeryFewFalseAlarms() ✔
+│     ├─ invalidParametersAreRejected() ✔
+│     ├─ slowDriftIsCaughtByCusum() ✔
+│     ├─ sameInputGivesIdenticalOutput() ✔
+│     ├─ learningResumesWhenFlaggingLastsLongerThanMaxFlagRun() ✔
+│     └─ hatBasisFollowsPlateauProfileBetterThanOneHarmonic() ✔
+└─ JUnit Vintage ✔
+
+Test run finished after 154 ms
+[         4 containers found      ]
+[         0 containers skipped    ]
+[         4 containers started    ]
+[         0 containers aborted    ]
+[         4 containers successful ]
+[         0 containers failed     ]
+[        11 tests found           ]
+[         0 tests skipped         ]
+[        11 tests started         ]
+[         0 tests aborted         ]
+[        11 tests successful      ]
+[         0 tests failed          ]
+
+### 4/6 parite testi: Java dedektörü ↔ Python referansı   (t+8s)
+A (harmonics=1): PARITY n=4320 max|dz|=4.391e-13 max|dbaseline|=3.233e-13 max|dsigma|=1.926e-14 flag_diff=0 rule_diff=0 first_flag_diff_idx=None
+B (harmonics=1): PARITY n=4320 max|dz|=4.174e-13 max|dbaseline|=3.340e-13 max|dsigma|=6.373e-14 flag_diff=0 rule_diff=0 first_flag_diff_idx=None
+C1 (harmonics=1): PARITY n=4320 max|dz|=4.476e-13 max|dbaseline|=2.096e-13 max|dsigma|=2.964e-14 flag_diff=0 rule_diff=0 first_flag_diff_idx=None
+C2 (harmonics=2): PARITY n=4320 max|dz|=6.304e-12 max|dbaseline|=2.672e-12 max|dsigma|=2.013e-13 flag_diff=0 rule_diff=0 first_flag_diff_idx=None
+### 5/6 JAR (yalnızca derlenmiş sınıflar; yapılandırma formu yok, düğüm JSON editörüyle ayarlanır)   (t+9s)
+-rw-r--r-- 1 root root 13711 Nov 21 19:52 /opt/tbsrc/k1-build/anomaly-node.jar
+META-INF/MANIFEST.MF
+org/thingsboard/rule/engine/node/analytics/AnomalyDetector$Params.class
+org/thingsboard/rule/engine/node/analytics/AnomalyDetector$Result.class
+org/thingsboard/rule/engine/node/analytics/AnomalyDetector.class
+org/thingsboard/rule/engine/node/analytics/TbAnomalyDetectionNode.class
+org/thingsboard/rule/engine/node/analytics/TbAnomalyDetectionNodeConfiguration.class
+### 6/6 bitti   (t+9s)
