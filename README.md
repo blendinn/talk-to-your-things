@@ -1,137 +1,40 @@
-# Talk to Your Things — Doğal Dilde Konuşulan IoT Platformu (Capstone Projesi)
+# Talk to Your Things — Doğal Dilde Konuşulan IoT Platformu
 
-**Talk to Your Things**, açık kaynaklı (Apache 2.0) bir IoT tabanı üzerine anomali tespiti, çok cihazlı akıllı kampüs yönetimi, öz-gözlemlenebilirlik, ürünleştirme katmanı ve yerel yapay zekâyla doğal dilde sorgu ekleyen bir üniversite bitirme (capstone) çalışmasıdır. Çekirdek paket değiştirilmeden kurulur; özelleştirmeler kendi kural düğümlerimiz (`com.ttyt` paketi), arayüz yama seti, yapılandırma ve `ttyt-api` servisiyle yapılır. Platform içi kodsuz istatistiksel taban çizgisi **Kademe 0** (`calculated field` + TBEL z-skoru ve donma kuralı) ile özel Java kural düğümü **Kademe 1** (RLS mevsimsel harmonik/`hat` tabanı + CUSUM) aynı etiketli veri setleri ve uçtan uca yük deneyleriyle (`50` koşu, `~2,25 milyon` ileti) karşılaştırılmıştır: kampüs verisinde 10 tohumda K1 F1 `0,55` (%95 GA `[0,43; 0,66]`) ↔ K0 `0,11`; yük testinde K1 `6.400 ileti/sn` eksiksiz akış ve `264 ms` ortanca gecikme ↔ K0 `200 ileti/sn` sınır. Yapay zekâ katmanı (`ttyt-api` + yerel Ollama `gemma4:12b`, ekran kartında) panoya gömülü **"Sor"** (doğal dil soru-cevap, salt okunur araçlar; 101 soruda 101 doğru, ortanca `3,3 sn`), **"Ara"** (doğal dil → doğrulanmış varlık süzgeci; 15 cümlede 14 birebir, ortanca `1,8 sn`), K1 alarmlarına **AI açıklaması** (alarm yorumu + Telegram) ve haftalık rapora **AI özeti** sağlar. Veriler sentetiktir; ayrıntılı bulgular ve sınırlar [`docs/bitirme-raporu.md`](docs/bitirme-raporu.md) dosyasındadır.
+Cihazlarınızla Türkçe konuşabildiğiniz bir akıllı kampüs IoT platformu (AGÜ bitirme projesi). Açık kaynaklı bir IoT tabanına (ThingsBoard CE 4.3) çekirdeği değiştirmeden şunları ekler:
 
-> **Atıf:** Bu ürün ThingsBoard CE 4.3 (Apache 2.0) tabanlıdır. Ayrıntı için aşağıdaki [Lisans ve Atıf](#lisans-ve-atıf) bölümüne, [`LICENSE`](LICENSE) ve [`NOTICE`](NOTICE) dosyalarına bakın.
+- **Sor / Ara:** panodan doğal dilde soru sorma (salt okunur) ve varlık arama, yerel yapay zekâ ile (Ollama, yoksa Gemini).
+- **Anomali tespiti:** mevsimselliği hesaba katan kendi Java kural düğümümüz; alarmlara yapay zekâ açıklaması ve Telegram bildirimi.
+- **Akıllı kampüs:** çok cihazlı panolar, haftalık rapor ve platformun kendini izlemesi.
+- **Türkçe arayüz** ve proje markası.
 
----
-
-## Mimari Şema
-
-```mermaid
-flowchart TB
-    subgraph Kampus["Akıllı Kampüs Kiti (Faz 3)"]
-        Cihazlar["12 Kampüs Cihazı + Yük/Test Cihazları (MQTT / HTTP Telemetri)"]
-        Varliklar["Varlık Hiyerarşisi: Kampüs -> A Blok, B Blok, Yurt"]
-        Pano["Akıllı Kampüs ve Platform İzleme Panoları + Özel Widget (anomaly_timeline.js)"]
-    end
-
-    subgraph TBCore["TTYT Platform Çekirdeği (WSL2 Ubuntu, PostgreSQL, OpenJDK 17)"]
-        Ingest["Aktarım Katmanı (HTTP / MQTT / WebSocket)"]
-        RuleEngine["Kural Motoru (Rule Engine)"]
-        CF["Calculated Fields Motoru — K0 (TBEL Z-Skoru + Donma, Toplam ve Alarm Kuralları)"]
-        REST["REST API ve WebSocket Abonelikleri"]
-        Actuator["Metrik Ucu (/actuator/prometheus)"]
-    end
-
-    subgraph Extensions["extensions/ Kendi Kural Düğümlerimiz (JAR, com.ttyt)"]
-        K1Node["anomaly-node.jar — com.ttyt.rule.analytics.AnomalyDetectionNode (RLS Harmonik / Hat + CUSUM)"]
-        TgNode["telegram-node.jar — com.ttyt.rule.notification.TelegramNode (Bot API sendMessage + Hız Sınırı)"]
-    end
-
-    subgraph PublicOverlay["conf/public/ Arayüz Katmanı (Faz 5)"]
-        Branding["Marka Katmanı: Talk to Your Things Başlığı ve SVG Logolar"]
-        LocaleTR["Türkçe Yerelleştirme ve Arayüz Yama Seti (ui/patches; kurulu kapsam %98,8)"]
-    end
-
-    subgraph Obs["Gözlemlenebilirlik Hattı (Faz 4)"]
-        PromMon["Prometheus İzleyici (platform_monitor.py, 5 sn aralık)"]
-        PromSrv["Prometheus Sunucusu (localhost:9090)"]
-    end
-
-    subgraph AIPanel["Yapay Zekâ Katmanı (ttyt-api, nginx /ai/ arkasında)"]
-        SorWidget["Panoya Gömülü Sor ve Ara Widget'ları (Saf DOM/SVG)"]
-        FastAPI["FastAPI ttyt-api (JWT İletimi, Salt Okunur Araçlar, Süzgeç Doğrulama, Alarm Açıklaması, Rapor Özeti)"]
-        Ollama["Ollama (Windows, ekran kartı): gemma4:12b; bge-m3 gömme (işlemci, isteğe bağlı); yoksa Gemini yedeği"]
-    end
-
-    Cihazlar --> |"Telemetri"| Ingest
-    Ingest --> RuleEngine
-    Ingest --> CF
-    RuleEngine <--> K1Node
-    RuleEngine --> TgNode
-    K1Node --> |"k1_zscore, anomali bayrakları"| CF
-    Varliklar --- CF
-    PublicOverlay --> |"LOADER_PATH statik ve çeviri katmanı"| REST
-    REST --> Pano
-    Actuator --> |"JVM, GC, Hikari, Rule Engine serileri"| PromMon
-    PromMon --> |"tb-platform-monitor telemetrisi"| Ingest
-    Actuator --> PromSrv
-
-    Pano --> |"Kullanıcı sorusu + JWT"| SorWidget
-    SorWidget --> |"HTTP (ters vekil)"| FastAPI
-    FastAPI --> |"Salt okunur çağrılar (kullanıcı JWT ile)"| REST
-    FastAPI <--> Ollama
-    RuleEngine --> |"K1 alarmı: /internal/explain"| FastAPI
-```
-
----
+Veriler sentetiktir. Ölçümler, mimari ve sınırlar: [bitirme raporu](docs/bitirme-raporu.md).
 
 ## Hızlı Başlangıç
 
 WSL içinde, depo kökünde:
 
 ```bash
-bash ui/build-ui.sh --install                                  # arayüz paketi
-python3 provision.py                                          # panolar ("Kampüs Özeti" ana pano)
-make verify                                                    # derleme, birim, parite, ttyt-api testleri
+bash ui/build-ui.sh --install   # arayüz paketi
+python3 provision.py            # panolar
+make verify                     # derleme ve testler
 ```
 
-Adres: `http://localhost/`. Kullanım rehberi: `http://localhost/ttyt-docs/`. "Sor" ve "Ara" panelleri ana panodadır. Mimari kararlar: [`docs/adr/`](docs/adr/).
+Adres: `http://localhost/` · Kullanım rehberi: `http://localhost/ttyt-docs/`
 
----
-
-## Klasör Haritası
+## Klasörler
 
 | Klasör | İçerik |
 |---|---|
-| [`ttyt-api/`](ttyt-api/) | Yapay zekâ servisi (FastAPI): "Sor", "Ara", alarm açıklaması, haftalık rapor |
-| [`anomali-dugumu/`](anomali-dugumu/) | Mevsimselliği hesaba katan anomali tespit kural düğümü (Java) |
+| [`ttyt-api/`](ttyt-api/) | Yapay zekâ servisi (FastAPI) |
+| [`anomali-dugumu/`](anomali-dugumu/) | Anomali tespit kural düğümü (Java) |
 | [`telegram-dugumu/`](telegram-dugumu/) | Telegram bildirim kural düğümü (Java) |
-| [`kampus/`](kampus/) | Akıllı kampüs kurulumu, simülatör, panolar ve widget'lar |
-| [`izleme/`](izleme/) | Platformun kendini izlemesi (Prometheus → pano) |
-| [`ui/`](ui/) | Arayüz yama seti, marka ve Türkçe çeviri |
-| [`ops/`](ops/) | Servis birimleri, ters vekil, ortam değişkeni şablonu |
+| [`kampus/`](kampus/) | Kampüs kurulumu, simülatör, panolar |
+| [`izleme/`](izleme/) | Platform izleme |
+| [`ui/`](ui/) | Arayüz yamaları, marka, Türkçe çeviri |
+| [`ops/`](ops/) | Servis birimleri, ters vekil, ortam değişkenleri |
 | [`docs/`](docs/) | Bitirme raporu, mimari kararlar, demo betiği |
-| [`arsiv/`](arsiv/) | Geliştirme aşamaları, deneyler, ölçüm sonuçları ve notlar (uygulama bunlara bağlı değil) |
-
-## Ölçülen Başlıca Sonuçlar Özeti
-
-Tüm sayılar doğrudan deney kayıtlarından ([`arsiv/NOTLAR.md`](arsiv/NOTLAR.md)) alınmıştır. **Not:** Aşağıdaki sonuçlar proje 4.3 tabanına geçmeden önce 4.4 üzerinde alınmış "4.4 ölçümü"dür ve kanıt dosyaları olduğu gibi korunur; 4.3'te yeniden koşulan deneyler yeni dosyalara yazılır.
-
-- **Tek Cihaz Anomali Tespiti (Faz 1–2, `4.320` örnek, `16` olay):**
-  - *Veri seti A (tasarım):* K0 F1 `0,33` (`14/16` olay, `6,1` yanlış alarm/gün) ↔ **K1 F1 `0,90`** (`16/16` olay, `1,4` yanlış alarm/gün).
-  - *Veri seti B (held-out):* K0 F1 `0,32` (`15/16` olay, `5,7` yanlış alarm/gün) ↔ **K1 F1 `0,68`** (`15/16` olay, `2,4` yanlış alarm/gün; ilk günden sonra `0,85`).
-  - *Veri seti C (2. harmonik model uyumsuzluğu):* K0 F1 `0,27` ↔ K1 (`1` harmonik) F1 `0,41` ↔ **K1 (`2` harmonik) F1 `0,92`**.
-- **Akıllı Kampüs Çok Cihazlı Senaryo (Faz 3, `12` cihaz, `6.912` mesaj, `13` olay):**
-  - *S1 (geliştirme):* K0 F1 `0,04` (`10/13` olay, `85` yanlış alarm) ↔ **K1 (`hat` tabanı, `24` düğüm) F1 `0,44`** (`13/13` olay, `16` yanlış alarm).
-  - *S2 (held-out):* K0 F1 `0,13` (`11/13` olay, `77` yanlış alarm) ↔ **K1 (`hat` tabanı) F1 `0,77`** (`13/13` olay, `16` yanlış alarm).
-  - *10 tohum (10 Aralık 2026, 4.3):* K0 F1 `0,11` (%95 GA `[0,10; 0,13]`) ↔ **K1 F1 `0,55`** (`[0,43; 0,66]`, aralık `0,40–0,82`; duyarlılık `0,87`, kesinlik `0,42`). S2'deki `0,77` iyimser bir çekiliştir; K1 her tohumda K0'dan yüksektir ([`arsiv/faz3/results/seed-ci.md`](arsiv/faz3/results/seed-ci.md)).
-- **Doğal Dil Sorgu (RQ2, sahte kampüs, her sayı tek koşu):**
-  - *Araç seti:* anlamsal araçlar `44/48` ↔ ince REST sarmalayıcı `4/48` (`qwen2.5:7b`, işlemci); ince setin doğruları neredeyse yalnız yazma reddi.
-  - *Varsayılan model `gemma4:12b` (ekran kartı):* 101 soruda `101` doğru (`qwen2.5:7b` `95`, `qwen3:8b` `98`), ortanca `3,3 sn`; ek 26 zor soruda `26/26`. "Ara": 15 cümlede `14` birebir süzgeç, `15/15` doğru sonuç, ortanca `1,8 sn`.
-  - *AI alarm açıklaması:* kampüs zincirinde K1 alarmından AI açıklamalı Telegram iletisine `10,1 sn`; açıklama gerçek K1 verisiyle (z-skor, kural, taban çizgisi) yazılır, veride olmayan sayı içerirse atılır.
-- **Yük ve Uçtan Uca Gecikme (Faz 4, `20` cihaz ana merdiven, MQTT QoS 1 → WebSocket):**
-  - *Yalnızca kaydet (`min`):* `12.800 ileti/sn`'ye kadar `%100` kayıt; `50/sn`'de `74 ms`, `12.800/sn`'de `148 ms` ortanca gecikme (`0,19 ms` CPU/ileti).
-  - *K1 Java düğümü (`k1`):* `6.400 ileti/sn` eksiksiz ve ölçülü (`12.800/sn`'de `%100` kayıt); `50/sn`'de `86 ms`, `6.400/sn`'de `264 ms` ortanca gecikme (`0,33 ms` CPU/ileti).
-  - *K0 Calculated Field (`cf`):* `200 ileti/sn` sınır (`%99,9` tamlık, `691 ms` ortanca gecikme; `400/sn`'de `%87,6` tamlık). Kuyruk yoklama aralığını `1000 ms → 100 ms` indirmek `50–200/sn` ortanca gecikmesini `~0,65 sn → ~0,23 sn` düzeyine çekerken verim sınırını değiştirmemiştir.
-
----
-
-## Temel Proje Belgeleri
-
-- **[`docs/bitirme-raporu.md`](docs/bitirme-raporu.md):** Bitirme raporu: problem, araştırma soruları, mimari, yöntem, bulgular, sınırlar.
-- **[`arsiv/NOTLAR.md`](arsiv/NOTLAR.md):** Kurulumdan bugüne tüm mühendislik kararları, karşılaşılan sorunlar, deney tabloları, açık sınırlamalar, dosya/konum envanteri ve sunum notları.
-- **[`LICENSE`](LICENSE) ve [`NOTICE`](NOTICE):** Kendi kodumuzun Apache 2.0 lisansı ve taban platform atfı.
-- **[`arsiv/PLAN-AI-PANEL.md`](arsiv/PLAN-AI-PANEL.md):** Capstone araştırma soruları (**RQ1** ve **RQ2**), doğal dilde sorgu paneli mimarisi ("Sor" widget'ı, FastAPI JWT iletimi, anlamsal ve ince araç setleri, `~48` soruluk benchmark) ve 6 haftalık uygulama planı.
-
----
+| [`arsiv/`](arsiv/) | Deneyler, ölçüm sonuçları, notlar |
 
 ## Lisans ve Atıf
 
-- **Kendi kodumuz — Apache License 2.0:** Bu depodaki bize ait kod ve belgeler (kural düğümleri, kurulum/ölçüm betikleri, `ttyt-api`, belgeler) [`LICENSE`](LICENSE) dosyasındaki Apache License 2.0 koşullarıyla sunulur. Java paket öneki: `com.ttyt`.
-- **Taban:** Apache 2.0 lisanslı bir IoT platformu üzerine kuruludur; özgün telif ve atıf metni [`NOTICE`](NOTICE) dosyasındadır. Yamalanan dosyalar özgün telif başlığını korur. Ürün adı **Talk to Your Things**'tir.
-- **Lisans anahtarı gerekmez:** 4.3 CE tabanında lisans anahtarı, süre sınırı ya da geliştirme modu filigranı yoktur.
-- **Neden 4.3?** Tabanın 4.4 ve sonraki sürümleri Apache 2.0 dışında, kaynağı açık bir lisansla sunulduğundan proje 4.3 sürümüne taşınmıştır. 4.4 kaynak kodundan hiçbir şey kopyalanmamıştır; 4.3 güvenlik güncellemeleri 20 Temmuz 2027'ye kadar sürmektedir. Geçiş adımları [`ops/README.md`](ops/README.md) dosyasındadır.
-
-*(Bu özet bilgilendirme amaçlıdır, hukuki tavsiye niteliği taşımaz.)*
+Kendi kodumuz [Apache 2.0](LICENSE) lisanslıdır. Bu ürün ThingsBoard CE 4.3 (Apache 2.0) tabanlıdır; telif ve atıf metni [`NOTICE`](NOTICE) dosyasındadır.
