@@ -18,7 +18,6 @@ import uuid
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-sys.path.insert(0, HERE)
 from tb_client import TB, load_env  # noqa: E402
 import campus_common as cc  # noqa: E402
 
@@ -92,10 +91,16 @@ def setup_home_dashboard(tb, widgets, base_configuration, aliases, ara_full_fqn)
 
     by_title = {w["config"]["title"]: w for w in widgets.values()}
 
+    # Üst şerit: pano başlığı + AI arama çubuğu (sonuçlar açılır pencerede)
+    put({"typeFullFqn": ara_full_fqn, "type": "static", "config": {
+        "datasources": [], "timewindow": {}, "settings": {}, "title": "Ara — AI arama", "showTitle": False,
+        "dropShadow": False, "enableFullscreen": False, "backgroundColor": "transparent",
+        "color": "rgba(0, 0, 0, 0.87)", "padding": "0px"}}, 0, 0, 24, 2)
+
     _, cfg_count = get_type(tb, "system.alarm_count")
     cfg_count["datasources"] = [{"type": "alarmCount", "name": "", "alarmFilterConfig": {"statusList": ["ACTIVE"]},
                                  "dataKeys": [{"name": "count", "type": "count", "label": "Açık alarm", "color": COLORS[2], "settings": {}, "_hash": 0.5}]}]
-    add_new("latest", "system.alarm_count", "Açık alarm sayısı", 0, 0, 5, 6, cfg_count)
+    add_new("latest", "system.alarm_count", "Açık alarm sayısı", 2, 0, 5, 6, cfg_count)
 
     _, cfg_tbl = get_type(tb, "system.cards.entities_table")
     cfg_tbl["datasources"] = [entity_ds(aliases["devices"]["id"], [
@@ -103,24 +108,22 @@ def setup_home_dashboard(tb, widgets, base_configuration, aliases, ara_full_fqn)
         data_key("flow_lpm", "Su (L/dk)", COLORS[5])])]
     cfg_tbl.setdefault("settings", {}).update({"entitiesTitle": "Cihazların son değerleri", "displayEntityName": True,
                                                "entityNameColumnTitle": "Cihaz", "displayEntityType": False})
-    add_new("latest", "system.cards.entities_table", "Cihazların son değerleri", 0, 5, 9, 6, cfg_tbl)
+    add_new("latest", "system.cards.entities_table", "Cihazların son değerleri", 2, 5, 9, 6, cfg_tbl)
 
     # shortcut: bina toplam CF'leri yalnızca canlı veride güncellenir; dondurulmuş kampüs verisinde sayaçlar doğrudan çizilir.
     _, cfg_pw = get_type(tb, "system.charts.basic_timeseries")
     cfg_pw["datasources"] = [entity_ds(aliases["meters"]["id"], [data_key("power_kw", "${entityName}", COLORS[0])])]
-    add_new("timeseries", "system.charts.basic_timeseries", "Enerji sayaçları: güç (kW)", 0, 14, 10, 6, cfg_pw)
+    add_new("timeseries", "system.charts.basic_timeseries", "Enerji sayaçları: güç (kW)", 2, 14, 10, 6, cfg_pw)
 
-    put(by_title["Sor — Doğal Dil Sorgu Paneli"], 6, 0, 14, 8)
-    add_new("static", ara_full_fqn, "Ara — AI arama", 6, 14, 10, 8,
-            {"datasources": [], "timewindow": {}, "backgroundColor": "rgb(255, 255, 255)",
-             "color": "rgba(0, 0, 0, 0.87)", "padding": "4px", "settings": {}})
+    put(by_title["Sor — Doğal Dil Sorgu Paneli"], 8, 0, 24, 8)
 
     for col, title in enumerate(["A-101: sıcaklık ve anomali (K1)", "A Blok: güç ve anomali (K1)", "A Blok: su akışı ve anomali (K1)"]):
-        put(by_title[title], 14, col * 8, 8, 6)
+        put(by_title[title], 16, col * 8, 8, 6)
 
     configuration = copy.deepcopy(base_configuration)
     configuration["description"] = "Talk to Your Things ana panosu"
     configuration["widgets"] = picked
+    configuration["settings"]["showTitle"] = False  # başlık üst şeritte, aramanın yanında
     state = configuration["states"]["default"]
     state["name"] = D1_DASHBOARD_TITLE
     state["layouts"]["main"]["widgets"] = layout
