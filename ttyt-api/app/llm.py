@@ -5,6 +5,8 @@ Sağlayıcı `LLM_PROVIDER` ile seçilir:
   Adres `OLLAMA_BASE_URL` (varsayılan `http://127.0.0.1:11434/v1`), model `OLLAMA_MODEL`.
 - `anthropic`: bulut modeli (RQ2 karşılaştırması için). Varsayılan model `claude-sonnet-5-5`
   (`ANTHROPIC_MODEL`). Anahtar yalnızca `ANTHROPIC_API_KEY` ortam değişkeninden okunur.
+- `gemini`: bulut modeli, Google'ın OpenAI uyumlu ucu (`GEMINI_BASE_URL`), model `GEMINI_MODEL`.
+  Anahtar yalnızca `GEMINI_API_KEY` ortam değişkeninden okunur.
 
 `messages` ve `tools` OpenAI biçimindedir; sağlayıcıya göre burada çevrilir.
 """
@@ -25,6 +27,9 @@ DEFAULT_REASONING_EFFORT = "none"
 DEFAULT_ANTHROPIC_MODEL = "claude-sonnet-5-5"
 ANTHROPIC_URL = "https://api.anthropic.com/v1/messages"
 ANTHROPIC_VERSION = "2023-06-01"
+DEFAULT_GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/openai"
+DEFAULT_GEMINI_MODEL = "gemini-3.8-flash"
+PROVIDERS = ("ollama", "anthropic", "gemini")
 
 
 @dataclass
@@ -32,6 +37,8 @@ class ToolCall:
     name: str
     arguments: dict[str, Any]
     id: str = ""
+    # Sağlayıcının sonraki turda geri istediği ek alan (Gemini: thought_signature)
+    extra_content: dict[str, Any] | None = None
 
 
 @dataclass
@@ -48,8 +55,8 @@ class LlmError(Exception):
 
 def provider_name() -> str:
     name = os.environ.get("LLM_PROVIDER", DEFAULT_PROVIDER).strip().lower() or DEFAULT_PROVIDER
-    if name not in ("ollama", "anthropic"):
-        raise LlmError(f"bilinmeyen LLM_PROVIDER: {name!r} (ollama|anthropic)")
+    if name not in PROVIDERS:
+        raise LlmError(f"bilinmeyen LLM_PROVIDER: {name!r} ({'|'.join(PROVIDERS)})")
     return name
 
 
@@ -57,6 +64,8 @@ def model_name(provider: str | None = None) -> str:
     provider = provider or provider_name()
     if provider == "ollama":
         return os.environ.get("OLLAMA_MODEL", DEFAULT_OLLAMA_MODEL)
+    if provider == "gemini":
+        return os.environ.get("GEMINI_MODEL", DEFAULT_GEMINI_MODEL)
     return os.environ.get("ANTHROPIC_MODEL", DEFAULT_ANTHROPIC_MODEL)
 
 
@@ -74,40 +83,53 @@ def _parse_args(raw: Any) -> dict[str, Any]:
     return value
 
 
-# ---------------------------------------------------------------- Ollama (OpenAI uyumlu)
-def _chat_ollama(
+# ---------------------------------------------------------------- OpenAI uyumlu uçlar (Ollama, Gemini)
+def _chat_openai(
     messages: list[dict[str, Any]],
     tools: list[dict[str, Any]] | None,
     client: httpx.Client,
     temperature: float,
+    provider: str,
 ) -> LlmReply:
-    base = os.environ.get("OLLAMA_BASE_URL", DEFAULT_OLLAMA_URL).rstrip("/")
-    model = model_name("ollama")
+    if provider == "gemini":
+        label = "Gemini"
+        base = os.environ.get("GEMINI_BASE_URL", DEFAULT_GEMINI_URL).rstrip("/")
+        key = os.environ.get("GEMINI_API_KEY", "")
+        if not key:
+            raise LlmError("GEMINI_API_KEY tanımlı değil")
+        headers = {"Authorization": f"Bearer {key}"}
+        effort = os.environ.get("GEMINI_REASONING_EFFORT", "").strip()
+    else:
+        label = "Ollama"
+        base = os.environ.get("OLLAMA_BASE_URL", DEFAULT_OLLAMA_URL).rstrip("/")
+        headers = {}
+        effort = os.environ.get("OLLAMA_REASONING_EFFORT", DEFAULT_REASONING_EFFORT).strip()
+    model = model_name(provider)
     body: dict[str, Any] = {"model": model, "messages": messages, "stream": False, "temperature": temperature}
     if tools:
         body["tools"] = tools
-    effort = os.environ.get("OLLAMA_REASONING_EFFORT", DEFAULT_REASONING_EFFORT).strip()
     if effort:
         body["reasoning_effort"] = effort
     try:
-        resp = client.post(f"{base}/chat/completions", json=body)
+        resp = client.post(f"{base}/chat/completions", json=body, headers=headers)
     except httpx.HTTPError as exc:
-        raise LlmError(f"Ollama erişilemedi: {type(exc).__name__}") from None
+        raise LlmError(f"{label} erişilemedi: {type(exc).__name__}") from None
     if resp.status_code != 200:
-        raise LlmError(f"Ollama {resp.status_code}: {resp.text[:200]}")
+        raise LlmError(f"{label} {resp.status_code}: {resp.text[:200]}")
     try:
         msg = resp.json()["choices"][0]["message"]
     except (KeyError, IndexError, ValueError):
-        raise LlmError("Ollama yanıtı beklenen biçimde değil") from None
+        raise LlmError(f"{label} yanıtı beklenen biçimde değil") from None
     calls = [
         ToolCall(
             name=c["function"]["name"],
             arguments=_parse_args(c["function"].get("arguments")),
             id=c.get("id", ""),
+            extra_content=c.get("extra_content"),
         )
         for c in (msg.get("tool_calls") or [])
     ]
-    return LlmReply(content=msg.get("content") or "", tool_calls=calls, model=model, provider="ollama")
+    return LlmReply(content=msg.get("content") or "", tool_calls=calls, model=model, provider=provider)
 
 
 # ---------------------------------------------------------------- Anthropic
@@ -207,8 +229,8 @@ def chat(
     owns = client is None
     client = client or httpx.Client(timeout=timeout)
     try:
-        if provider == "ollama":
-            return _chat_ollama(messages, tools, client, temperature)
+        if provider in ("ollama", "gemini"):
+            return _chat_openai(messages, tools, client, temperature, provider)
         return _chat_anthropic(messages, tools, client, temperature)
     finally:
         if owns:

@@ -200,6 +200,7 @@ def run_ask(
                         "name": tc.name,
                         "arguments": json.dumps(args_dict, ensure_ascii=False),
                     },
+                    **({"extra_content": tc.extra_content} if tc.extra_content else {}),
                 }
             )
 

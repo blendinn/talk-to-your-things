@@ -25,7 +25,7 @@ def fake_tb(handler):
 
 @pytest.fixture(autouse=True)
 def _env(monkeypatch):
-    for k in ("LLM_PROVIDER", "OLLAMA_MODEL", "OLLAMA_BASE_URL", "ANTHROPIC_API_KEY", "ANTHROPIC_MODEL"):
+    for k in ("LLM_PROVIDER", "OLLAMA_MODEL", "OLLAMA_BASE_URL", "ANTHROPIC_API_KEY", "ANTHROPIC_MODEL", "GEMINI_API_KEY", "GEMINI_MODEL"):
         monkeypatch.delenv(k, raising=False)
 
 
@@ -262,3 +262,30 @@ def test_llm_anthropic_coklu_arac_sonucu_tek_user_mesajinda_birlesir(monkeypatch
     assert len(conv[2]["content"]) == 2
     assert [b["tool_use_id"] for b in conv[2]["content"]] == ["t1", "t2"]
     assert reply.content == "tamam"
+
+
+def test_llm_gemini_openai_uyumlu_uc_anahtar_ve_imza(monkeypatch):
+    monkeypatch.setenv("LLM_PROVIDER", "gemini")
+    monkeypatch.setenv("GEMINI_API_KEY", "test-anahtar")
+    captured = {}
+
+    def handler(request):
+        captured["url"] = str(request.url)
+        captured["auth"] = request.headers.get("authorization")
+        captured["body"] = json.loads(request.content)
+        call = {"id": "c1", "type": "function", "function": {"name": "list_alarms", "arguments": "{\"limit\": 3}"},
+                "extra_content": {"google": {"thought_signature": "imza"}}}
+        return httpx.Response(200, json={"choices": [{"message": {"content": "", "tool_calls": [call]}}]})
+
+    reply = llm.chat([{"role": "user", "content": "alarmlar?"}], TOOLS, client=httpx.Client(transport=httpx.MockTransport(handler)))
+    assert captured["url"] == "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+    assert captured["auth"] == "Bearer test-anahtar"
+    assert captured["body"]["model"] == llm.DEFAULT_GEMINI_MODEL and "reasoning_effort" not in captured["body"]
+    assert reply.provider == "gemini" and reply.tool_calls[0].arguments == {"limit": 3}
+    assert reply.tool_calls[0].extra_content == {"google": {"thought_signature": "imza"}}
+
+
+def test_llm_gemini_anahtarsiz_hata(monkeypatch):
+    monkeypatch.setenv("LLM_PROVIDER", "gemini")
+    with pytest.raises(llm.LlmError):
+        llm.chat([{"role": "user", "content": "x"}], client=httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(200))))
