@@ -7,7 +7,7 @@ import java.util.function.Function;
  *
  * Bulunma sırası: önce düğüm yapılandırmasındaki {@code botToken}; boşsa {@code TTYT_TELEGRAM_BOT_TOKEN} ortam değişkeni.
  * Böylece anahtar kural zinciri JSON'una (tenant yöneticileri görür, dışa aktarımda çıkar) yazılmak zorunda kalmaz;
- * ThingsBoard sürecine {@code EnvironmentFile} ile (kip 600, depoya girmez) verilir.
+ * TTYT sürecine {@code EnvironmentFile} ile (kip 600, depoya girmez) verilir.
  *
  * Rule engine sınıflarına bağlı değildir, bu yüzden saf Java birim testiyle sınanır.
  */

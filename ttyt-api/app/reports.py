@@ -18,7 +18,7 @@ from typing import Any, Callable
 import httpx
 
 from . import llm
-from .tb_client import TbClient, tb_base_url
+from .ttyt_client import TbClient, tb_base_url
 
 TOP_N = 5
 

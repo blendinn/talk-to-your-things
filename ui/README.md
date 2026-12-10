@@ -1,6 +1,6 @@
 # Talk to Your Things — Özel Arayüz Paketi ve Yama Seti (Faz C1)
 
-Bu klasör, ThingsBoard CE `4.3.1.9` (`ui-ngx`, Apache License 2.0) kaynağını depoya kopyalamadan kendi arayüz paketimizi üreten ve `/usr/share/thingsboard/conf/public/` katmanına kuran yama setini içerir. Çekirdek `thingsboard.jar` dosyasına dokunulmaz.
+Bu klasör, taban platform `4.3.1.9` (`ui-ngx`, Apache License 2.0) kaynağını depoya kopyalamadan kendi arayüz paketimizi üreten ve `/usr/share/thingsboard/conf/public/` katmanına kuran yama setini içerir. Çekirdek `thingsboard.jar` dosyasına dokunulmaz.
 
 ## Klasör Yapısı
 
@@ -37,4 +37,4 @@ Derlemesiz yedek (fallback) katman gerektiğinde `bash ui/branding/install-brand
 
 ## Lisans ve Atıf
 
-Değiştirilen tüm `ui-ngx` kaynak dosyalarında `SPDX-FileCopyrightText: Copyright The Thingsboard Authors` ve `SPDX-License-Identifier: Apache-2.0` başlıkları korunmuş, altlarına `"Talk to Your Things için değiştirildi."` notu eklenmiştir. Uygulama içindeki **Hakkında** iletişim kutusu ürünün **ThingsBoard CE 4.3 (Apache 2.0) tabanlı** olduğunu ve kök [`NOTICE`](../NOTICE) metnini açıkça gösterir.
+Değiştirilen tüm `ui-ngx` kaynak dosyalarında `SPDX-FileCopyrightText: Copyright The Thingsboard Authors` ve `SPDX-License-Identifier: Apache-2.0` başlıkları korunmuş, altlarına `"Talk to Your Things için değiştirildi."` notu eklenmiştir. Uygulama içindeki **Hakkında** iletişim kutusu ürünün **taban platform 4.3 (Apache 2.0) tabanlı** olduğunu ve kök [`NOTICE`](../NOTICE) metnini açıkça gösterir.

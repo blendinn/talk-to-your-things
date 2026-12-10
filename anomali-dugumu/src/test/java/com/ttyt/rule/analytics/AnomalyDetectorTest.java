@@ -11,7 +11,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** AnomalyDetector birim testleri: yalnızca saf algoritma (ThingsBoard bağımlılığı yok). */
+/** AnomalyDetector birim testleri: yalnızca saf algoritma (TTYT bağımlılığı yok). */
 class AnomalyDetectorTest {
 
     private static final long START_TS = 1_700_000_000_000L;

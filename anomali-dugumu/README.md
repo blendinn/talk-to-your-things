@@ -1,6 +1,6 @@
 # anomaly detection — Talk to Your Things kural düğümü (Kademe 1)
 
-Mevsimsellik farkındalıklı anomali tespiti yapan özel kural düğümü (`com.ttyt.rule.analytics.AnomalyDetectionNode`, ThingsBoard CE 4.3 üzerinde `TRANSFORMATION` bileşen türü). Capstone Faz 2'nin ürünü; kendi kodumuz Apache License 2.0 ile lisanslıdır.
+Mevsimsellik farkındalıklı anomali tespiti yapan özel kural düğümü (`com.ttyt.rule.analytics.AnomalyDetectionNode`, taban platform 4.3 üzerinde `TRANSFORMATION` bileşen türü). Capstone Faz 2'nin ürünü; kendi kodumuz Apache License 2.0 ile lisanslıdır.
 Faz 1'deki kod yazmayan taban çizgisinin (calculated field + z-skoru) üzerine kurulur ve onunla aynı veri ve ölçüm betiğiyle karşılaştırılır.
 
 ## Algoritma (ayrıntı: `../k1_reference.py`, Java karşılığı: `AnomalyDetector.java`)
@@ -27,13 +27,13 @@ Zaman sabitleri örnek sayısıyla verilir; örnekleme aralığı 1 dk'dan farkl
 ## Derleme, test, kurulum
 
 ```bash
-# WSL'de, root: ThingsBoard sunucusu ya da Maven gerekmez (Java 17)
+# WSL'de, root: TTYT sunucusu ya da Maven gerekmez (Java 17)
 # Not: /etc/thingsboard/conf/thingsboard.conf içinde PLUGINS_SCAN_PACKAGES listesine com.ttyt eklenmiş olmalıdır.
 bash build-offline.sh      # derle + 11 birim test + Java↔Python parite testi + JAR
 bash deploy-k1.sh          # JAR'ı extensions klasörüne kopyala, servisi yeniden başlat, kaydı doğrula
 ```
 
-`pom.xml` Maven için uyarlandı ama **Maven ile derlenmedi** (ThingsBoard'un Maven sunucusu erişilemezdi). Doğrulanmış yol `build-offline.sh`.
+`pom.xml` Maven için uyarlandı ama **Maven ile derlenmedi** (TTYT'nin Maven sunucusu erişilemezdi). Doğrulanmış yol `build-offline.sh`.
 
 ## Sınırlamalar
 

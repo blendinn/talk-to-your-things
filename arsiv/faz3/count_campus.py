@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 FAZ1 = os.path.abspath(os.path.join(HERE, "..", "faz1"))
 sys.path.insert(0, FAZ1)
 sys.path.insert(0, HERE)
-from tb_client import TB, load_env  # noqa: E402
+from ttyt_client import TB, load_env  # noqa: E402
 import campus_common as cc  # noqa: E402
 
 

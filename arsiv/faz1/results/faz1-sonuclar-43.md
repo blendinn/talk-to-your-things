@@ -1,4 +1,4 @@
-# Faz 1 — Kademe 0 anomali tespiti: ölçüm sonuçları (ThingsBoard CE 4.3.1.9)
+# Faz 1 — Kademe 0 anomali tespiti: ölçüm sonuçları (taban platform 4.3.1.9)
 
 - Veri: 4320 örnek (3 gün, 1 dk aralık), 16 anomali olayı, 684 etiketli örnek (%15.8).
 - Olaylar: spike 6, level_shift 4, drift 3, stuck 3.
@@ -16,11 +16,11 @@
 - Başlangıç zamanı veri aralığı içinde olan alarm: 33 (geri kalanlar alarmın işlendiği an ile zamanlanmış demektir).
 - Tam çıktı serisinde (anomaly=1) ardışık bayrak öbeği sayısı: 44. Her öbek bir alarm üretmeli; alarmlar canlı akıştan geldiği ve canlı akışta bazı çıktılar atlandığı için sayılar birebir eşleşmeyebilir.
 
-## 3. Kademe 0 sonuçları (kaynak: platform (ThingsBoard CF))
+## 3. Kademe 0 sonuçları (kaynak: platform (taban platform CF))
 
 | Yöntem | Kesinlik | Duyarlılık | F1 | Olay tespiti | tür bazında (spike / kayma / sürüklenme / donma) | Medyan gecikme (dk) | Yanlış alarm olayı (günlük) |
 |---|---|---|---|---|---|---|---|
-| K0 z>=3.0 + donma (platform (ThingsBoard CF)) | 0.78 | 0.21 | 0.33 | 14/16 | 6/6 / 4/4 / 1/3 / 3/3 | 0 | 18 (6.1) |
+| K0 z>=3.0 + donma (platform (taban platform CF)) | 0.78 | 0.21 | 0.33 | 14/16 | 6/6 / 4/4 / 1/3 / 3/3 | 0 | 18 (6.1) |
 | yalnızca z-skoru (donma kuralı yok) | 0.37 | 0.03 | 0.06 | 13/16 | 6/6 / 4/4 / 1/3 / 2/3 | 0 | 18 (6.1) |
 | z>=2.5 + donma | 0.59 | 0.25 | 0.35 | 16/16 | 6/6 / 4/4 / 3/3 / 3/3 | 0 | 77 (26.0) |
 | z>=3.5 + donma | 0.89 | 0.19 | 0.32 | 14/16 | 6/6 / 4/4 / 1/3 / 3/3 | 0 | 4 (1.4) |
@@ -66,13 +66,13 @@ Not: 'yalnızca z' sütununda gecikme olay uzunluğuna yakınsa, olay içinde de
 
 **Parite eşikleri (|Δz| ≤ 1e-11, bayrak farkı 0): SAĞLANDI** (eşleşen 4320/4320 örnek üzerinde).
 
-> Not (4.3 farkı): ThingsBoard 4.3'te `/reprocessAndWait` ucu bulunmaz ve `TsRollingArgumentEntry` pencere süresini `System.currentTimeMillis() - timeWindow` ile keser (`setup_platform.py` içinde `timeWindow` geniş tutularak pencere boyutu `limit=61` ve `limit=10` ile sınırlandı; kapalı döngü yayınla eksiksiz çıktı alındı).
+> Not (4.3 farkı): taban platform 4.3'te `/reprocessAndWait` ucu bulunmaz ve `TsRollingArgumentEntry` pencere süresini `System.currentTimeMillis() - timeWindow` ile keser (`setup_platform.py` içinde `timeWindow` geniş tutularak pencere boyutu `limit=61` ve `limit=10` ile sınırlandı; kapalı döngü yayınla eksiksiz çıktı alındı).
 
 ### Başarı (F1 ve ilgili ölçütler; aynı veri, aynı ölçüm betiği)
 
 | Yöntem | Kesinlik 4.4 | Kesinlik 4.3 | Duyarlılık 4.4 | Duyarlılık 4.3 | **F1 4.4** | **F1 4.3** | ΔF1 | Olay 4.4 | Olay 4.3 | Yanlış alarm olayı 4.4 | Yanlış alarm olayı 4.3 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| K0 z>=3.0 + donma (platform (ThingsBoard CF)) | 0.78 | 0.78 | 0.21 | 0.21 | 0.33 | 0.33 | +0.000 | 14/16 | 14/16 | 18 | 18 |
+| K0 z>=3.0 + donma (platform (taban platform CF)) | 0.78 | 0.78 | 0.21 | 0.21 | 0.33 | 0.33 | +0.000 | 14/16 | 14/16 | 18 | 18 |
 | yalnızca z-skoru (donma kuralı yok) | 0.37 | 0.37 | 0.03 | 0.03 | 0.06 | 0.06 | +0.000 | 13/16 | 13/16 | 18 | 18 |
 | z>=2.5 + donma | 0.59 | 0.59 | 0.25 | 0.25 | 0.35 | 0.35 | +0.000 | 16/16 | 16/16 | 77 | 77 |
 | z>=3.5 + donma | 0.89 | 0.89 | 0.19 | 0.19 | 0.32 | 0.32 | +0.000 | 14/16 | 14/16 | 4 | 4 |

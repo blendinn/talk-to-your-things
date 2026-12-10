@@ -18,7 +18,7 @@ from . import ask as ask_service
 from . import explain as explain_service
 from . import llm
 from . import search as search_service
-from .tb_client import TbClient, TbError
+from .ttyt_client import TbClient, TbError
 from .timeparse import now_local
 from .tools.common import ToolError
 

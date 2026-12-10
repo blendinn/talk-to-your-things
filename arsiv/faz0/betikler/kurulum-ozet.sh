@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# ThingsBoard 4.4.0.2 kurulumu (WSL Ubuntu 24.04) -- oturumda uc ayri betikle yapilan adimlarin
+# taban platform 4.4.0.2 kurulumu (WSL Ubuntu 24.04) -- oturumda uc ayri betikle yapilan adimlarin
 # birlesik, tekrar uretilebilir ozeti.
 # NOT: Bu birlesik betik oturumda oldugu gibi calistirilmadi; adimlar ayri ayri calistirildi ve dogrulandi.
 set -euo pipefail

@@ -1,4 +1,4 @@
-# Faz 2 — Platformda K1 düğümü: uçtan uca ölçüm (ThingsBoard CE 4.3.1.9)
+# Faz 2 — Platformda K1 düğümü: uçtan uca ölçüm (taban platform 4.3.1.9)
 
 Düğüm: `anomaly detection` (Java, ANALYTICS), varsayılan parametreler. Zincir: `K1 anomaly chain`. Her veri seti kendi cihazına, Faz 1'deki gibi ~20 mesaj/sn ile, örnek başına bir mesaj olarak gönderildi.
 

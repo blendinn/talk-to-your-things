@@ -19,7 +19,7 @@ from collections import defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from tb_client import load_env  # noqa: E402
+from ttyt_client import load_env  # noqa: E402
 
 
 def main():

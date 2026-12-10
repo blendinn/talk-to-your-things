@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Phase 0, part B: deploy the built custom-nodes JAR into the installed ThingsBoard and verify discovery.
+# Phase 0, part B: deploy the built custom-nodes JAR into the installed taban platform and verify discovery.
 set -euo pipefail
 T0=$(date +%s)
 step() { echo "### $1   (t+$(( $(date +%s) - T0 ))s)"; }

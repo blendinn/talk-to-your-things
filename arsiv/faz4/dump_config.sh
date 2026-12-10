@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Faz 4 -- Ölçüm sonuçlarını açıklayan ThingsBoard ayarlarını (yml varsayılanları + thingsboard.conf geçersiz kılmaları) döker.
+# Faz 4 -- Ölçüm sonuçlarını açıklayan taban platform ayarlarını (yml varsayılanları + thingsboard.conf geçersiz kılmaları) döker.
 # Kullanım (WSL, root):  bash dump_config.sh > results/platform-config.txt
 YML=/usr/share/thingsboard/conf/thingsboard.yml
 CONF=/etc/thingsboard/conf/thingsboard.conf
-echo "# ThingsBoard $(ls /usr/share/thingsboard/bin/thingsboard*.jar 2>/dev/null | head -1 | xargs -r basename)"
+echo "# taban platform $(ls /usr/share/thingsboard/bin/thingsboard*.jar 2>/dev/null | head -1 | xargs -r basename)"
 echo "# $(date -Is)"
 echo
 echo "## Makine"

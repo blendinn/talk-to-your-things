@@ -74,9 +74,9 @@ extra_args = sys.argv[3:]
 kampus_dir = os.path.join(root_dir, "kampus")
 script_dir = os.path.dirname(script_path)
 sys.path.insert(0, kampus_dir)
-import tb_client
+import ttyt_client
 
-_orig_req = tb_client.TB.req
+_orig_req = ttyt_client.TB.req
 _stashed_cfs = {}
 
 def _find_existing_cf(tb, etype, eid, cftype, cfname, auth, timeout):
@@ -114,7 +114,7 @@ def _idempotent_req(self, method, path, body=None, auth=True, timeout=60):
 
     return _orig_req(self, method, path, body=body, auth=auth, timeout=timeout)
 
-tb_client.TB.req = _idempotent_req
+ttyt_client.TB.req = _idempotent_req
 os.chdir(script_dir)
 
 sys.argv = [script_path, *extra_args]

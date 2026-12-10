@@ -1,7 +1,7 @@
-"""Küçük ThingsBoard REST yardımcısı (yalnızca Python standart kütüphanesi).
+"""Küçük TTYT REST yardımcısı (yalnızca Python standart kütüphanesi).
 
 Kullanım:
-    from tb_client import TB, load_env
+    from ttyt_client import TB, load_env
     env = load_env("config.local.env")
     tb = TB(env["TB_URL"], env["TB_USERNAME"], env["TB_PASSWORD"])
 """

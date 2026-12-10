@@ -7,7 +7,7 @@ Amaç:
 - Her model için:
   1) Araç seçim doğruluğu (`X/10`) ve argüman uyumu,
   2) `p50` ve `p95` gecikme (sn, ısınma sonrası),
-  3) Ollama süreç ağacı RSS belleği ve sistem toplam bellek kullanımı (ThingsBoard + PostgreSQL çalışırken),
+  3) Ollama süreç ağacı RSS belleği ve sistem toplam bellek kullanımı (taban platform + PostgreSQL çalışırken),
   4) Türkçe doğal dil özetleme kalitesi (araç çıktısından 2 cümlelik Türkçe yanıt)
   ölçülür ve sonuçlar `sonuclar.json` ile `model-secimi.md` dosyalarına yazılır.
 
@@ -463,7 +463,7 @@ def write_markdown(summaries: list[ModelSummary], winner: ModelSummary, out_path
         "",
         "Bu değerlendirme, **Talk to Your Things** platformunun yerel yapay zekâ katmanı (`ttyt-api` + Ollama)",
         "için araç çağırma (*tool calling*) doğruluğunu, gecikmeyi ve bellek tüketimini ölçer.",
-        "Test sırasında **ThingsBoard CE 4.3.1.9** ve **PostgreSQL 16** aynı WSL2 Ubuntu 24.04 ortamında aktif olarak çalışmaktadır.",
+        "Test sırasında **taban platform 4.3.1.9** ve **PostgreSQL 16** aynı WSL2 Ubuntu 24.04 ortamında aktif olarak çalışmaktadır.",
         "",
         "## 1. Test Ortamı ve Yöntem",
         "",
@@ -523,7 +523,7 @@ def write_markdown(summaries: list[ModelSummary], winner: ModelSummary, out_path
             "",
             f"- **Seçilen varsayılan yerel model:** `{winner.model}` (`OLLAMA_MODEL={winner.model}`).",
             f"- **Doğrulama ölçütü:** Mini sette araç seçim doğruluğu **{winner.tool_correct}/{winner.total_questions}** (`≥ 8/10` koşulunu sağlar), ortanca (`p50`) gecikme **{winner.p50_s:.2f} sn**, Ollama süreç belleği **{winner.ollama_rss_mib} MiB**.",
-            f"- **Bellek uyumu:** ThingsBoard CE 4.3 + PostgreSQL + `ttyt-api` + `{winner.model}` aynı anda çalışırken toplam sistem bellek kullanımı **{winner.system_used_mib} MiB / {winner.system_total_mib} MiB** düzeyindedir; takas (swap) baskısı oluşmamaktadır.",
+            f"- **Bellek uyumu:** taban platform 4.3 + PostgreSQL + `ttyt-api` + `{winner.model}` aynı anda çalışırken toplam sistem bellek kullanımı **{winner.system_used_mib} MiB / {winner.system_total_mib} MiB** düzeyindedir; takas (swap) baskısı oluşmamaktadır.",
             "",
         ]
     )

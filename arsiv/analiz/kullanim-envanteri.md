@@ -1,6 +1,6 @@
 # Kullanım envanteri (Görev C2)
 
-Üretildi: 2026-12-03 23:12 +0300 · Kaynak: çalışan ThingsBoard CE (4.3.x) REST API'si, yalnızca okuma · Betik: `analiz/kullanim_envanteri.py` (tekrar çalıştırılabilir).
+Üretildi: 2026-12-03 23:12 +0300 · Kaynak: çalışan taban platform (4.3.x) REST API'si, yalnızca okuma · Betik: `analiz/kullanim_envanteri.py` (tekrar çalıştırılabilir).
 
 ## Karar tablosu (ön envanter doğrulandı)
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Shallow, read-only analysis clone of ThingsBoard v4.4.0.2 inside WSL (ext4, no Windows path-length limit).
+# Shallow, read-only analysis clone of taban platform v4.4.0.2 inside WSL (ext4, no Windows path-length limit).
 set -euo pipefail
 command -v git >/dev/null 2>&1 || { apt-get update -qq && apt-get install -y -qq git >/dev/null; }
 mkdir -p /opt/tbsrc

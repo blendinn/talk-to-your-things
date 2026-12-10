@@ -1,4 +1,4 @@
-"""Faz 4 -- ThingsBoard için yük + uçtan uca gecikme ölçümü.
+"""Faz 4 -- taban platform için yük + uçtan uca gecikme ölçümü.
 
 Ne ölçer?  Cihaz (MQTT) -> taşıma katmanı -> kural motoru / calculated field -> kayıt -> WebSocket ile arayüze itme.
   * Gecikme   : mesajın zaman damgası = gönderim anı (ms). WebSocket aboneliğine bildirim ulaştığında
@@ -6,7 +6,7 @@ Ne ölçer?  Cihaz (MQTT) -> taşıma katmanı -> kural motoru / calculated fiel
                 Ham anahtar (temperature) ve türetilmiş anahtar (k1_zscore / zscore) ayrı ayrı ölçülür.
   * Tamlık    : pencerede gönderilen mesaj sayısına karşı REST ile sayılan kayıt (COUNT) ve WS ile alınan bildirim.
   * Verim     : sunucunun işleyebildiği hız (hedef hızda tamlık ve gecikme bozulmuyorsa "kaldırıyor" demektir).
-  * Kaynak    : /proc üzerinden ThingsBoard JVM, PostgreSQL ve üretecin CPU'su; Prometheus'tan heap, GC.
+  * Kaynak    : /proc üzerinden taban platform JVM, PostgreSQL ve üretecin CPU'su; Prometheus'tan heap, GC.
 Açık döngü (open-loop): gönderim takvimi sunucu yavaşlasa bile sabit kalır (koordine edilmiş kaçınma yapmaz);
 üretecin takvimden sapması (gen_lag) ayrıca raporlanır, üreteç doyarsa koşu "generator_limited" işaretlenir.
 
@@ -30,7 +30,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 FAZ1 = os.path.abspath(os.path.join(HERE, "..", "faz1"))
 sys.path.insert(0, HERE)
 sys.path.insert(0, FAZ1)
-from tb_client import TB, load_env  # noqa: E402
+from ttyt_client import TB, load_env  # noqa: E402
 import paho.mqtt.client as mqtt  # noqa: E402
 import websocket  # noqa: E402
 

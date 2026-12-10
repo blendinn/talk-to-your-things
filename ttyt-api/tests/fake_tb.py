@@ -232,13 +232,13 @@ class FakeTB:
 
     def client_factory(self):
         """`main.get_tb` yerine konacak üretici (JWT'yi TbClient'a olduğu gibi aktarır)."""
-        from app.tb_client import TbClient
+        from app.ttyt_client import TbClient
 
         transport = httpx.MockTransport(self.handler)
         return lambda jwt=None: TbClient(jwt, base_url="http://tb.test", transport=transport)
 
     def tb_client(self, jwt: str | None = None):
-        from app.tb_client import TbClient
+        from app.ttyt_client import TbClient
 
         return TbClient(jwt or self.jwt, base_url="http://tb.test", transport=httpx.MockTransport(self.handler))
 

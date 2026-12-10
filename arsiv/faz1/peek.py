@@ -8,7 +8,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from tb_client import TB, load_env  # noqa: E402
+from ttyt_client import TB, load_env  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 

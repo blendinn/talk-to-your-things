@@ -1,13 +1,13 @@
 # Faz 4 — Yük ve gecikme testi: özet
 
-Tek makine (WSL2, 16 mantıksal işlemci), ThingsBoard 4.4.0.2 (heap `-Xmx1536M`), PostgreSQL aynı makinede, yük üreteci aynı makinede.
+Tek makine (WSL2, 16 mantıksal işlemci), taban platform 4.4.0.2 (heap `-Xmx1536M`), PostgreSQL aynı makinede, yük üreteci aynı makinede.
 Sentetik veri, her koşu 5 sn ısınma + 30 sn ölçüm, toplam 50 koşu, ölçülen yaklaşık 2,25 milyon ileti.
 Yöntem ve sınırlamalar: `../README.md` ve `../../NOTLAR.md` (Bölüm 10). Ham veri: `runs.jsonl` (koşu başına bir satır).
 
 ## Başlıca sonuçlar
 
 1. **Kaydetme yolu çok yüksek hızları kaldırıyor.** Asgari zincir (`min`) ve varsayılan kök zincir (`root`) 20 cihazdan 12.800 ileti/sn'ye kadar
-   **%100 kayıtla** çalıştı (denenen en yüksek hız; ThingsBoard 2,1–2,7 çekirdek kullandı, yük üreteci 2,8–3,8 çekirdek). Arayüze ulaşma gecikmesi
+   **%100 kayıtla** çalıştı (denenen en yüksek hız; taban platform 2,1–2,7 çekirdek kullandı, yük üreteci 2,8–3,8 çekirdek). Arayüze ulaşma gecikmesi
    (cihazdan WebSocket bildirimine) hızdan neredeyse bağımsız: ortanca ~130–150 ms, p99 ~200 ms. Bu taban büyük ölçüde `sql.ts.batch_max_delay = 100 ms` ve
    `sql.ts_latest.batch_max_delay = 50 ms` toplu yazma gecikmelerinden geliyor (yapılandırma: `platform-config.txt`).
 2. **K1 Java düğümü 6.400 ileti/sn'ye kadar eksiksiz ve ölçülebilir gecikmeyle çalıştı** (türev anahtar `k1_zscore`: ortanca 264 ms, p99 379 ms) ve 12.800 ileti/sn'de
@@ -19,8 +19,8 @@ Yöntem ve sınırlamalar: `../README.md` ve `../../NOTLAR.md` (Bölüm 10). Ham
 4. **CF sınırı toplam hızdan çok cihaz başına hıza bağlı** (Deney 2): 400 ileti/sn'de 5 cihazda (80/cihaz/sn) %70,9, 20 cihazda (20/cihaz/sn) %87,6, 50 cihazda (8/cihaz/sn) %100 çıktı.
    Faz 1'deki "tek cihaz 18–23 ileti/sn'de %11–23 çıktı kaybı" bulgusuyla uyumlu.
 5. **CF gecikmesi ayarla düşürülebiliyor, verimi düşmüyor** (Deney 3): `TB_QUEUE_CF_POLL_INTERVAL_MS` 1000 → 100 ms: ≤200 ileti/sn'de ortanca 0,60–0,69 sn → 0,20–0,25 sn,
-   p95 1,1 sn → 0,28–0,36 sn; bedeli ThingsBoard'un +0,1–0,2 çekirdek CPU'su. 400 ve 800 ileti/sn'deki tamlık değişmedi (%85,5 ve %79,9): yoklama aralığı verimi değil, yalnızca gecikmeyi belirliyor.
-6. **WebSocket (arayüze itme) kanalının kendi sınırı var.** 12.800 ileti/sn'de ThingsBoard oturumu `1008 "Max pending updates limit reached!"` ile kapattı
+   p95 1,1 sn → 0,28–0,36 sn; bedeli taban platform'un +0,1–0,2 çekirdek CPU'su. 400 ve 800 ileti/sn'deki tamlık değişmedi (%85,5 ve %79,9): yoklama aralığı verimi değil, yalnızca gecikmeyi belirliyor.
+6. **WebSocket (arayüze itme) kanalının kendi sınırı var.** 12.800 ileti/sn'de taban platform oturumu `1008 "Max pending updates limit reached!"` ile kapattı
    (`server.ws.max_queue_messages_per_session`, varsayılan 1000). Kayıt etkilenmedi (REST sayımı %100). Daha düşük hızlarda da WS bildirim oranı bazı koşularda %76–%95'e düştü; nedeni araştırılmadı.
 7. **Ortam bulgusu (sonuçları etkiledi):** WSL2 sanal makinesi her ~35,5 sn'de ~3,1 sn donuyor (duvar saati ileri atlıyor, tekdüze saat geride kalıyor).
    Atlama anında uçuşta olan iletilerin gecikmesi sahte olarak ~3 sn şişiyor; bu iletiler gecikme istatistiğinden çıkarıldı (50 koşuda toplam 59.148 ileti, sütun "dışlanan"; kayıt/tamlık sayımları etkilenmiyor).
@@ -31,9 +31,9 @@ Yöntem ve sınırlamalar: `../README.md` ve `../../NOTLAR.md` (Bölüm 10). Ham
 - Gecikme: cihazın gönderim anı → WebSocket bildirimi (ms). "ham" = `temperature`, "türev" = `k1_zscore` (k1) / `zscore` (cf).
 - Parantezli gecikme değerleri: o koşuda WS bildirimlerinin %90'ından azı ulaştı (örneklem küçük ya da eksik).
 - "kaldırdı": ham ve türev kayıt ≥ %99, türev ortanca gecikme ≤ 1 sn, son iletiden sonra birikim ≤ 10 sn; `?` = WS kapandığı için gecikme ölçülemedi.
-- CPU-ms/ileti = ThingsBoard çekirdeği × 1000 / hız; düşük hızlarda sabit taban (~0,2 çekirdek) yüzünden şişer. Marjinal maliyet için aşağıdaki doğrusal uyum daha anlamlı.
-- "diğer çekirdek" = makine − ThingsBoard − üreteç (çoğunlukla PostgreSQL). "dışlanan" = saat atlaması yüzünden gecikme hesabından çıkarılan bildirim sayısı.
-- K1 12.800/sn koşusunda ThingsBoard ve üreteç ikisi de ~4 çekirdeğe dayandı; bu uçta makine paylaşımı belirleyici olabilir.
+- CPU-ms/ileti = taban platform çekirdeği × 1000 / hız; düşük hızlarda sabit taban (~0,2 çekirdek) yüzünden şişer. Marjinal maliyet için aşağıdaki doğrusal uyum daha anlamlı.
+- "diğer çekirdek" = makine − taban platform − üreteç (çoğunlukla PostgreSQL). "dışlanan" = saat atlaması yüzünden gecikme hesabından çıkarılan bildirim sayısı.
+- K1 12.800/sn koşusunda taban platform ve üreteç ikisi de ~4 çekirdeğe dayandı; bu uçta makine paylaşımı belirleyici olabilir.
 
 ---
 

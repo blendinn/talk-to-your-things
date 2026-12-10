@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Görev A1: ThingsBoard 4.4 (BUSL 1.1) kurulumunu yedekleyip geri yüklemeyle doğrulayan ve
-# Apache 2.0 lisanslı ThingsBoard CE 4.3.1.9 + OpenJDK 17 tabanına geçiren tekrar çalıştırılabilir betik.
+# Görev A1: taban platform 4.4 (BUSL 1.1) kurulumunu yedekleyip geri yüklemeyle doğrulayan ve
+# Apache 2.0 lisanslı taban platform 4.3.1.9 + OpenJDK 17 tabanına geçiren tekrar çalıştırılabilir betik.
 #
 # Kullanım (WSL, root):
 #   bash ops/migrate-to-43.sh --backup-only   # Yalnızca 4.4 yedeğini alır ve boş DB'de doğrular
@@ -108,10 +108,10 @@ backup_and_verify_44() {
   local installed_ver
   installed_ver=$(dpkg-query -W -f='${Version}' thingsboard 2>/dev/null || echo "none")
   if [[ "$installed_ver" != 4.4.* ]]; then
-    die "Doğrulanmış 4.4 yedeği yok ve kurulu ThingsBoard sürümü 4.4.x değil (kurulu: ${installed_ver}). Güvenlik için durduruldu."
+    die "Doğrulanmış 4.4 yedeği yok ve kurulu taban platform sürümü 4.4.x değil (kurulu: ${installed_ver}). Güvenlik için durduruldu."
   fi
 
-  log "2/6 ThingsBoard ${installed_ver} yedeği alınıyor -> ${BACKUP_DIR}"
+  log "2/6 taban platform ${installed_ver} yedeği alınıyor -> ${BACKUP_DIR}"
   mkdir -p "$BACKUP_DIR"
   chmod 755 "/opt/ttyt-yedek" "$BACKUP_DIR"
 
@@ -322,7 +322,7 @@ install_43_and_db() {
   local installed_ver
   installed_ver=$(dpkg-query -W -f='${Version}' thingsboard 2>/dev/null || echo "none")
   if [ "$installed_ver" = "${TB_VER}-1" ] && [ -f "$migrated_marker" ] && [ "${FORCE_REINSTALL:-0}" != "1" ]; then
-    log "4/6 ThingsBoard ${TB_VER}-1 ve veritabanı zaten kurulu; yapılandırma kontrol ediliyor..."
+    log "4/6 taban platform ${TB_VER}-1 ve veritabanı zaten kurulu; yapılandırma kontrol ediliyor..."
     configure_thingsboard_conf
     if [ ! -f /opt/tbsrc/tb-libs/BOOT-INF/lib/rule-engine-api-${TB_VER}.jar ]; then
       extract_43_libs
@@ -335,7 +335,7 @@ install_43_and_db() {
   fi
 
   if [ "$installed_ver" != "${TB_VER}-1" ] || [ "${FORCE_REINSTALL:-0}" = "1" ]; then
-    log "4/6 ThingsBoard 4.4 kaldırılıyor ve ThingsBoard CE ${TB_VER} kuruluyor..."
+    log "4/6 taban platform 4.4 kaldırılıyor ve taban platform ${TB_VER} kuruluyor..."
     systemctl stop thingsboard || true
 
     if dpkg -s thingsboard >/dev/null 2>&1; then
@@ -375,7 +375,7 @@ install_43_and_db() {
 }
 
 verify_43_runtime() {
-  log "6/6 ThingsBoard 4.3 çalışma zamanı doğrulanıyor..."
+  log "6/6 taban platform 4.3 çalışma zamanı doğrulanıyor..."
   local code="000"
   for _ in $(seq 1 90); do
     code=$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8080/login || true)

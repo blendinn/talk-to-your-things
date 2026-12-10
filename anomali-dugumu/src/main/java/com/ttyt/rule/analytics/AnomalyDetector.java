@@ -1,7 +1,7 @@
 package com.ttyt.rule.analytics;
 
 /**
- * Kademe 1 anomali dedektörü (ThingsBoard'dan bağımsız, yalnızca java.base).
+ * Kademe 1 anomali dedektörü (TTYT'den bağımsız, yalnızca java.base).
  * Python referansı {@code arsiv/faz2/k1_reference.py} ile aynı sayısal adımları aynı sırayla yapar (parite testi için).
  *
  * <ol>

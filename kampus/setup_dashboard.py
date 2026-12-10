@@ -18,7 +18,7 @@ import uuid
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from tb_client import TB, load_env  # noqa: E402
+from ttyt_client import TB, load_env  # noqa: E402
 import campus_common as cc  # noqa: E402
 
 WIDGET_FQN = "capstone_anomaly_timeline"

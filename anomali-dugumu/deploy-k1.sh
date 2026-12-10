@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# anomaly-node.jar'ı kurulu ThingsBoard'un extensions klasörüne kopyalar, servisi yeniden başlatır ve düğümün
+# anomaly-node.jar'ı kurulu TTYT'nin extensions klasörüne kopyalar, servisi yeniden başlatır ve düğümün
 # component_descriptor tablosuna kaydolduğunu doğrular. (WSL, root)
 set -euo pipefail
 JAR=/opt/tbsrc/k1-build/anomaly-node.jar

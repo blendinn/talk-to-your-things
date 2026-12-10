@@ -10,7 +10,7 @@ Sınamalar: (A) eşik altı ileti yok, (B) eşik üstü ileti doğru metinle gid
 Kullanım (WSL):  bash ../faz1/wsl-run.sh telegram_e2e.py
 Çıktı: results/telegram-e2e<ek>.json ve .md   (ek: --suffix, ör. -43; eski sonuç dosyalarının üzerine yazılmaz; --results-dir ile başka klasör seçilebilir)
 
-İsteğe bağlı F sınaması (--env-token, Görev E2): düğümlerin botToken alanı BOŞ bırakılır; anahtar ThingsBoard sürecinin
+İsteğe bağlı F sınaması (--env-token, Görev E2): düğümlerin botToken alanı BOŞ bırakılır; anahtar taban platform sürecinin
 TTYT_TELEGRAM_BOT_TOKEN ortam değişkeninden okunur. Bu değişken bu betikteki SAHTE sınama anahtarına (TOKEN) eşit olmalıdır;
 süreç ortamına verilmesi için bkz. faz5/telegram-node/README.md "Gizli bilgiler". Bayrak yoksa F atlanır (A-E değişmez).
 """
@@ -26,7 +26,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 FAZ1 = os.path.abspath(os.path.join(HERE, "..", "faz1"))
 sys.path.insert(0, FAZ1)
 sys.path.insert(0, HERE)
-from tb_client import TB, load_env  # noqa: E402
+from ttyt_client import TB, load_env  # noqa: E402
 from mock_telegram import MockTelegram  # noqa: E402
 
 CHAIN = "Telegram alert chain"

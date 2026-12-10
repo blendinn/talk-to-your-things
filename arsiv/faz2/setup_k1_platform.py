@@ -6,7 +6,7 @@
   Cihazlar:      anomaly-sensor-k1-a (veri seti A), anomaly-sensor-k1-b (veri seti B)
 
 Çıktılar: faz2/data/ids_k1.json; cihaz erişim anahtarları faz1/data/device_token_k1_a.local ve faz1/data_b/device_token_k1_b.local
-Önkoşul: anomaly-node.jar kurulu ve ThingsBoard yeniden başlatılmış olmalı (deploy-k1.sh).
+Önkoşul: anomaly-node.jar kurulu ve taban platform yeniden başlatılmış olmalı (deploy-k1.sh).
 Kullanım (WSL):  bash ../faz1/wsl-run.sh setup_k1_platform.py
 """
 import copy
@@ -17,7 +17,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 FAZ1 = os.path.abspath(os.path.join(HERE, "..", "faz1"))
 sys.path.insert(0, FAZ1)
-from tb_client import TB, load_env  # noqa: E402
+from ttyt_client import TB, load_env  # noqa: E402
 
 CHAIN_NAME = "K1 anomaly chain"
 PROFILE_NAME = "capstone-anomaly-k1"

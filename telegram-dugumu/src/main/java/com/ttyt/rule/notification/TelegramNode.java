@@ -14,7 +14,7 @@ import org.thingsboard.server.common.msg.TbMsg;
 import org.thingsboard.server.common.msg.TbMsgMetaData;
 
 /**
- * Capstone Faz 5: kural zincirinden Telegram'a ileti gönderir (ThingsBoard çekirdeğindeki bildirim kanalları arasında Telegram yok).
+ * Capstone Faz 5: kural zincirinden Telegram'a ileti gönderir (TTYT çekirdeğindeki bildirim kanalları arasında Telegram yok).
  *
  * Alarm ya da telemetri mesajından şablonla metin üretir, Bot API'ye (sendMessage) zaman uyumsuz yollar. Başarıda "Success",
  * hatada ya da düğüm içi hız sınırı aşılınca "Failure" ilişkisine geçer. Mesaj gövdesi değişmez; sonuç metadata'ya yazılır:

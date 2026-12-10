@@ -16,7 +16,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from ..tb_client import TbClient, TbError
+from ..ttyt_client import TbClient, TbError
 from ..timeparse import TimeRange, now_local, resolve_range
 
 MAX_DEVICES = 500

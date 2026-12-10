@@ -34,7 +34,7 @@ for cmd in javac java jar python3; do
 done
 
 if [ ! -r "$TB_FAT_JAR" ]; then
-  echo "HATA: Kurulu ThingsBoard arşivine erişilemiyor: $TB_FAT_JAR" >&2
+  echo "HATA: Kurulu TTYT arşivine erişilemiyor: $TB_FAT_JAR" >&2
   exit 1
 fi
 

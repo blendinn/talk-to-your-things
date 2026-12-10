@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Çevrimdışı derleme + birim test + Java↔Python parite testi + paketleme.
-# Maven ve repo.thingsboard.io gerektirmez: kurulu ThingsBoard'un jar'ları (çalışma zamanıyla aynı sürümler) kullanılır.
+# Maven ve repo.thingsboard.io gerektirmez: kurulu TTYT'nin jar'ları (çalışma zamanıyla aynı sürümler) kullanılır.
 # Kullanım (WSL, root): bash build-offline.sh
 set -euo pipefail
 export JAVA_HOME="${JAVA_HOME:-/usr/lib/jvm/java-17-openjdk-amd64}"

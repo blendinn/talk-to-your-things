@@ -1,5 +1,5 @@
 """List third-party org.thingsboard artifacts the main build manages (i.e. NOT ${project.version} modules)
-and check whether each is present on Maven Central. Usage: python3 -I tb-pomscan.py <root pom.xml>"""
+and check whether each is present on Maven Central. Usage: python3 -I pomscan.py <root pom.xml>"""
 import sys
 import urllib.error
 import urllib.request

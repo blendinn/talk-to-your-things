@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Kullanım envanteri (Görev C2).
 
-Çalışan ThingsBoard CE 4.3 örneğinden yalnızca REST ile okuma yapar ve şunları sayar:
+Çalışan taban platform 4.3 örneğinden yalnızca REST ile okuma yapar ve şunları sayar:
   - kural zincirlerindeki düğüm türleri,
   - panolardaki widget paketleri ve widget türleri,
   - calculated field (CF) türleri (ALARM için ?type=ALARM gerekir),
@@ -11,7 +11,7 @@
 Sonucu `analiz/kullanim-envanteri.md` dosyasına (Türkçe, ham sayılar + karar tablosu) yazar.
 
 Tekrar çalıştırılabilir; yalnızca GET isteği gönderir, hiçbir şeyi değiştirmez.
-Kimlik bilgisi: faz1/config.local.env (tb_client.load_env ile, diğer betiklerle aynı yöntem).
+Kimlik bilgisi: faz1/config.local.env (ttyt_client.load_env ile, diğer betiklerle aynı yöntem).
 
 Kullanım (WSL): python3 analiz/kullanim_envanteri.py [--out yol.md] [--json yol.json]
 """
@@ -25,7 +25,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(ROOT, "faz1"))
-import tb_client  # noqa: E402
+import ttyt_client  # noqa: E402
 
 PAGE = 100
 
@@ -265,7 +265,7 @@ def render(inv, rows):
     L = []
     L.append("# Kullanım envanteri (Görev C2)")
     L.append("")
-    L.append(f"Üretildi: {now} · Kaynak: çalışan ThingsBoard CE ({inv['surum']}) REST API'si, yalnızca okuma · "
+    L.append(f"Üretildi: {now} · Kaynak: çalışan taban platform ({inv['surum']}) REST API'si, yalnızca okuma · "
              "Betik: `analiz/kullanim_envanteri.py` (tekrar çalıştırılabilir).")
     L.append("")
     L.append("## Karar tablosu (ön envanter doğrulandı)")
@@ -336,8 +336,8 @@ def main():
     ap.add_argument("--json", default="")
     args = ap.parse_args()
 
-    env = tb_client.load_env(os.path.join(ROOT, "faz1", "config.local.env"))
-    tb = tb_client.TB(env["TB_URL"], env["TB_USERNAME"], env["TB_PASSWORD"])
+    env = ttyt_client.load_env(os.path.join(ROOT, "faz1", "config.local.env"))
+    tb = ttyt_client.TB(env["TB_URL"], env["TB_USERNAME"], env["TB_PASSWORD"])
 
     devices = pages(tb, "/api/tenant/devices")
     assets = pages(tb, "/api/tenant/assets")

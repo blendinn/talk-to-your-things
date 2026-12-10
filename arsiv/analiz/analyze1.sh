@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Read-only structural analysis of the ThingsBoard v4.4.0.2 source tree (WSL).
+# Read-only structural analysis of the taban platform v4.4.0.2 source tree (WSL).
 cd /opt/tbsrc/thingsboard || exit 1
 sec() { echo; echo "=================== $1"; }
 

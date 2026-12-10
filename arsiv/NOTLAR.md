@@ -1,4 +1,4 @@
-# Capstone Çalışma Notları — Gelişmiş IoT Platformu (ThingsBoard tabanlı, Plan A)
+# Capstone Çalışma Notları — Gelişmiş IoT Platformu (taban platform tabanlı, Plan A)
 
 Bu dosya yapılan işlerin kaydıdır: ne yapıldı, neden, nasıl tekrar üretilir, ne bulundu.
 Hocaya anlatım için **Bölüm 13**'te kısa konuşma metni ve olası sorular var.
@@ -9,9 +9,9 @@ Son güncelleme: 2026-11-22 (Faz 4). İlk kurulum ve inceleme: 6–7 Kasım 2026
 ## 1. Proje kararı
 
 - **Konu:** Gelişmiş bir IoT platformu geliştirmek. Yerel üniversite capstone projesi, satış veya ticari amaç yok.
-- **Hocanın isteği:** ThingsBoard deposunu kullanarak benzer bir proje yapmak ve üzerine geliştirme eklemek.
-- **Seçilen yol: Plan A.** ThingsBoard `v4.4.0.2` kaynağını fork edip üstüne kendi modüllerimizi eklemek.
-- **Elenen yol: Plan B (sıfırdan platform).** ThingsBoard'un yaklaşık 29 bin commit'i ve ~57 MB kaynak kodu var, 10 yıllık bir iş. Capstone süresine sığmaz.
+- **Hocanın isteği:** taban platform deposunu kullanarak benzer bir proje yapmak ve üzerine geliştirme eklemek.
+- **Seçilen yol: Plan A.** taban platform `v4.4.0.2` kaynağını fork edip üstüne kendi modüllerimizi eklemek.
+- **Elenen yol: Plan B (sıfırdan platform).** taban platform'un yaklaşık 29 bin commit'i ve ~57 MB kaynak kodu var, 10 yıllık bir iş. Capstone süresine sığmaz.
 - **Strateji:** "Az ama derin". Çekirdekte olmayan özellikleri ekleyip **ölçülebilir** sonuçlar üretmek.
 
 ## 2. Lisans bulguları
@@ -21,7 +21,7 @@ Son güncelleme: 2026-11-22 (Faz 4). İlk kurulum ve inceleme: 6–7 Kasım 2026
   - Ticari amaç yoksa en fazla 1.000 cihaz.
   - Ticari amaç varsa en fazla 100 cihaz ve tek sunucu.
   - Lisans metni, akredite bir eğitim kurumunun kâr amacı gütmeyen kullanımını "Commercial Purpose" tanımının dışında tutuyor. Capstone bu kapsama giriyor olmalı.
-- **"Powered by ThingsBoard" etiketi** arayüzde kalmak zorunda. White-label ticari lisans ister.
+- **"Powered by taban platform" etiketi** arayüzde kalmak zorunda. White-label ticari lisans ister.
 - **Lisans anahtarı:** Üretimde gerekli. Geliştirme ve test için gerekmez. Anahtarsız mod `NON_PRODUCTION_USE=true`: 30 gün kümülatif çalışma süresi, filigran, white-label yok, cihaz kotası sınırsız (yapılandırma yorumu ve günlük satırından doğrulandı).
 - **Kaynak dosya başlıkları karışık:** `Apache-2.0 AND BUSL-1.1` ve `BUSL-1.1` (iki dosyada görüldü, tüm kaynak taranmadı). Hocaya sorulacak: yeni dosyalara hangi başlık.
 - **CLA:** Upstream'e PR göndermek için gerekli. Fork'ta gerekmez.
@@ -31,14 +31,14 @@ Son güncelleme: 2026-11-22 (Faz 4). İlk kurulum ve inceleme: 6–7 Kasım 2026
 
 - **Makine:** Windows 11, 31,8 GB RAM (WSL'e 15,9 GB görünüyor). Docker yok, Windows'ta Java 8 var.
 - **Kurulum yeri:** WSL2 Ubuntu 24.04. Windows'u kirletmemek için.
-- **Paket:** ThingsBoard 4.4.0.2 resmi `.deb` (562,6 MB). SHA-256 `030708714f86…5343930`, GitHub release metadata'sıyla **eşleşti**.
+- **Paket:** taban platform 4.4.0.2 resmi `.deb` (562,6 MB). SHA-256 `030708714f86…5343930`, GitHub release metadata'sıyla **eşleşti**.
 - **Bileşenler:** PostgreSQL (Ubuntu 24.04 paketi), OpenJDK 25.
 - **Yapılandırma:** `/etc/thingsboard/conf/thingsboard.conf` (veritabanı parolası rastgele üretildi, burada duruyor). Günlükler `/var/log/thingsboard/` altında.
 - **Gizlilik:** `TB_ANONYMOUS_USAGE_REPORTING=false` (varsayılanı açık ve "anonim değil" yazıyor).
 - **Demo veri:** Kurulum sihirbazında "Set up a demo tenant" ile yüklendi (tenant, 4 customer kullanıcısı, `thermostat` cihaz profili).
 - **Paket dosyası** masaüstüne taşındı: `C:\Users\abdul\Desktop\thingsboard-4.4.0.2.deb`. Çalışması için gerekli değil, yedek.
 - **WSL'de ek araçlar:** JDK 25.0.5.1, Maven 3.9.16 (`/opt/maven`, SHA-512 doğrulandı), kaynak kopyaları `/opt/tbsrc/` altında.
-- **Tekrar üretim:** `faz0/betikler/tb-kurulum-ozet.sh` (üç ayrı betiğin birleşik özeti, birleşik hâliyle çalıştırılmadı).
+- **Tekrar üretim:** `faz0/betikler/kurulum-ozet.sh` (üç ayrı betiğin birleşik özeti, birleşik hâliyle çalıştırılmadı).
 
 ### Karşılaşılan sorunlar ve çözümleri
 
@@ -79,7 +79,7 @@ Son güncelleme: 2026-11-22 (Faz 4). İlk kurulum ve inceleme: 6–7 Kasım 2026
 
 ## 5. Faz 0 — Çekirdeğe dokunmadan özel kural düğümü yükleme kanıtı
 
-**Hedef:** Çekirdek kodu değiştirmeden özel bir kural düğümünün kurulu ThingsBoard tarafından tanındığını kanıtlamak.
+**Hedef:** Çekirdek kodu değiştirmeden özel bir kural düğümünün kurulu taban platform tarafından tanındığını kanıtlamak.
 
 **Yapılanlar (sırasıyla):**
 1. Resmi [`rule-node-examples`](https://github.com/thingsboard/rule-node-examples) (`release-4.4` dalı, commit `e44434b`, Apache-2.0) incelendi: 3 örnek düğüm (`check key`, `calculate sum`, `get sum into metadata`) ve 7 KB'lık arayüz paketi. **Kaynak okundu:** ağ, dosya, süreç çalıştırma, `eval` çağrısı yok.
@@ -90,7 +90,7 @@ Son güncelleme: 2026-11-22 (Faz 4). İlk kurulum ve inceleme: 6–7 Kasım 2026
 6. JAR `/usr/share/thingsboard/extensions/` altına kopyalandı, servis yeniden başlatıldı.
 
 **Sonuçlar (kanıt):**
-- ThingsBoard yeniden başlatmadan sonra **63 saniyede** açıldı.
+- taban platform yeniden başlatmadan sonra **63 saniyede** açıldı.
 - `component_descriptor` tablosunda satır sayısı **91 → 94**. Yeni satırlar: Filter / `check key`, Transformation / `calculate sum`, Enrichment / `get sum into metadata`.
 - Arayüz paketi `/static/rulenode/custom-nodes-config.js` HTTP 200, 7.354 bayt, kaynakla birebir aynı.
 - Günlükte düğümlerle ilgili hata yok.
@@ -101,10 +101,10 @@ Son güncelleme: 2026-11-22 (Faz 4). İlk kurulum ve inceleme: 6–7 Kasım 2026
 
 **Kanıt dosyaları:** `faz0/ciktilar/p0-offline-poc-cikti.txt`, `faz0/ciktilar/p0-maven-hata.txt`, ekran görüntüleri `faz0/ciktilar/ui-ozel-dugum-check-key.jpg` ve `faz0/ciktilar/ui-ozel-dugumler-palet-sum.jpg`, betikler `faz0/betikler/`.
 
-## 6. Proje riski: ThingsBoard'un kendi Maven sunucusuna bağımlılık
+## 6. Proje riski: taban platform'un kendi Maven sunucusuna bağımlılık
 
 - `repo.thingsboard.io` (54.69.119.201) 21 Kasım'da **erişilemiyordu:** Windows ve WSL'den zaman aşımı, başka bir ağdan yapılan denemede bağlantı reddedildi. Yani sorun yerel ağda değil, sunucu tarafında.
-- Ana depo (`v4.4.0.2`) dört artifact için bu sunucuya muhtaç, **Maven Central'da yok (404):** ThingsBoard'un langchain4j fork'u (`org.thingsboard.langchain4j:langchain4j-bom:1.16.1-TB1`), AI istemci kütüphanesi (`org.thingsboard.ai:common:2.1.6`), PE istemcisi (`thingsboard-pe-client:4.4.0`) ve `org.thingsboard:tbel:1.2.10`.
+- Ana depo (`v4.4.0.2`) dört artifact için bu sunucuya muhtaç, **Maven Central'da yok (404):** taban platform'un langchain4j fork'u (`org.thingsboard.langchain4j:langchain4j-bom:1.16.1-TB1`), AI istemci kütüphanesi (`org.thingsboard.ai:common:2.1.6`), PE istemcisi (`thingsboard-pe-client:4.4.0`) ve `org.thingsboard:tbel:1.2.10`.
 - **Sonuç:** Sunucu kapalıyken ne örnek proje ne ana depo Maven ile derlenebiliyor.
 - **Önlem:** Sunucu açıkken `mvn dependency:go-offline` çalıştırıp `~/.m2` klasörünü yedeklemek. Çevrimdışı çalışma yolu olarak platformun kendi `thingsboard.jar`'ındaki jar'larla derleme (Faz 0'da denendi, çalışıyor).
 
@@ -194,7 +194,7 @@ bash wsl-run.sh evaluate.py                    # results/faz1-sonuclar.md
   - **A (tasarım):** Faz 1'deki veri.
   - **B (held-out):** farklı tohum (777), gürültü 0,4, genlik 3,0, faz 5 sa. Algoritma ve parametreler sabitlendikten sonra üretildi.
   - **C (model uyumsuzluğu):** ikinci harmonik (1,2 °C) eklenmiş, mevsimsellik tek sinüs değil (tohum 4242, gürültü 0,35, genlik 3,5, faz 3 sa).
-- **Gerçekleme:** `AnomalyDetector` (saf Java, ThingsBoard'dan bağımsız) ve `TbAnomalyDetectionNode` (+ yapılandırma sınıfı, ANALYTICS türü). Python referansı aynı adımları aynı sırayla yapar.
+- **Gerçekleme:** `AnomalyDetector` (saf Java, taban platform'dan bağımsız) ve `TbAnomalyDetectionNode` (+ yapılandırma sınıfı, ANALYTICS türü). Python referansı aynı adımları aynı sırayla yapar.
 
 **Doğrulama**
 - **9 JUnit testi geçti** (JUnit konsol başlatıcısı 6.1.3, Maven Central'dan indirildi, SHA-1 doğrulandı): ısınma, temiz seri, spike, seviye kayması süresi ve temizlenmesi, sürüklenme ve CUSUM, donma, maksimum işaret süresi sonrası yeniden öğrenme, determinizm, geçersiz parametre.
@@ -344,10 +344,10 @@ bash ../faz1/wsl-run.sh evaluate_campus_platform.py
 - Dört yol × 50 cihaz = 200 `load-*` cihazı kuruldu (`faz4/setup_load.py`). Yollar: `min` (profil `capstone-load-min`, kural zinciri `Load min chain`: Message Type Switch → Save Timeseries), `root` (varsayılan profil ve kök zincir), `k1` (Faz 2 zinciri ve düğümü), `cf` (Faz 1 profili: kök zincir + K0 calculated field).
 
 **Yöntem** (`faz4/loadtest.py`)
-- **Yük:** MQTT QoS 1, açık döngü (gönderim takvimi sunucu yavaşlasa da sabit), birden çok süreç (GIL sınırını aşmak için). Her koşu 5 sn ısınma + 30 sn ölçüm; koşu başında ThingsBoard sakinleşene kadar beklenir, sonunda sonuçların oturması beklenir.
+- **Yük:** MQTT QoS 1, açık döngü (gönderim takvimi sunucu yavaşlasa da sabit), birden çok süreç (GIL sınırını aşmak için). Her koşu 5 sn ısınma + 30 sn ölçüm; koşu başında taban platform sakinleşene kadar beklenir, sonunda sonuçların oturması beklenir.
 - **Gecikme:** İletinin zaman damgası = gönderim anı. WebSocket aboneliğine bildirim ulaşınca `varış − damga`. Hepsi aynı makinede (aynı saat). Ham anahtar (`temperature`) ve türetilmiş anahtar (`k1_zscore` / `zscore`) ayrı ölçülür; aradaki fark analizin gecikme maliyetidir.
 - **Tamlık:** Pencerede gönderilen ileti sayısına karşı REST ile `agg=NONE` sayılan satırlar (kalıcılık), ayrıca WS bildirim oranı (arayüze itme).
-- **Kaynak:** ThingsBoard JVM CPU'su `/proc`'tan, heap/GC ve kural motoru istatistikleri Prometheus'tan.
+- **Kaynak:** taban platform JVM CPU'su `/proc`'tan, heap/GC ve kural motoru istatistikleri Prometheus'tan.
 - **Dört deney:** (1) dört yol × hız merdiveni 50–12.800 ileti/sn, 20 cihaz; (2) cihaz sayısı etkisi (5 ve 50 cihaz); (3) calculated field yoklama aralığı ayarı; (4) gözlemlenebilirlik (aşağıda). Toplam 50 koşu, ~2,25 milyon ölçülen ileti.
 
 **Sonuçlar** (20 cihaz, `faz4/results/e1-tablo.md`, grafik `e1-grafik.png`)
@@ -363,12 +363,12 @@ bash ../faz1/wsl-run.sh evaluate_campus_platform.py
 - **K1 düğümü**, kök zincire göre ~%60 daha fazla CPU harcıyor (0,33 ↔ 0,21 ms/ileti) ve ham veriyi 400–3.200 ileti/sn aralığında ~50–110 ms daha geç görünür kılıyor. K1 çıktısı ileti başına 5 ek satır yazıyor; gecikme artışının nedeni olabilir, doğrulanmadı.
 - **K1 ↔ CF:** K1 düğümü en az 32 kat yüksek hız kaldırıyor ve 50–400 ileti/sn'de ortanca gecikmesi 4–7 kat düşük. Faz 2'deki "CF çıktı kaybı" bulgusunun ölçülmüş karşılığı bu.
 - **Deney 2 (`e2-tablo.md`):** CF'nin çıktı tamlığı toplam hıza değil **cihaz başına hıza** bağlı. 400 ileti/sn: 5 cihazda (80/cihaz/sn) %70,9, 20 cihazda (20/cihaz/sn) %87,6, 50 cihazda (8/cihaz/sn) %100. Faz 1'deki tek cihaz bulgusuyla (18–23 ileti/sn'de %11–23 kayıp) uyumlu. Bunun mekanizması araştırılmadı (çıktıların birleştiği varsayımı hâlâ doğrulanmadı). 50 cihazda 800 ileti/sn ve üstü denenmedi.
-- **Deney 3 (`e3-tablo.md`):** CF kuyruğunun yoklama aralığı yml'de 1000 ms. 100 ms yapınca 50–200 ileti/sn'de ortanca gecikme 0,60–0,69 sn → 0,20–0,25 sn, p95 1,1 sn → 0,28–0,36 sn oldu; bedeli ThingsBoard'da +0,1–0,2 çekirdek. 400 ve 800 ileti/sn'de tamlık değişmedi (%85,5 ve %79,9). **Sonuç:** yoklama aralığı gecikmeyi belirliyor, verimi değil. Gözlemlenebilirlik → ayar döngüsünün örneği.
-- **WebSocket kanalının kendi sınırı var.** 12.800 ileti/sn'de ThingsBoard, oturumu `1008 "Max pending updates limit reached!"` ile kapattı (`server.ws.max_queue_messages_per_session`, varsayılan 1000; kaynak: `TbWebSocketHandler.java`). Kayıt etkilenmedi. Daha düşük hızlarda da bazı koşularda WS bildirim oranı %76–%95'e düştü; bu oranın nedeni araştırılmadı, bu yüzden WS yalnızca gecikme ölçümü için kullanıldı, tamlık için REST sayımı esas alındı.
+- **Deney 3 (`e3-tablo.md`):** CF kuyruğunun yoklama aralığı yml'de 1000 ms. 100 ms yapınca 50–200 ileti/sn'de ortanca gecikme 0,60–0,69 sn → 0,20–0,25 sn, p95 1,1 sn → 0,28–0,36 sn oldu; bedeli taban platform'da +0,1–0,2 çekirdek. 400 ve 800 ileti/sn'de tamlık değişmedi (%85,5 ve %79,9). **Sonuç:** yoklama aralığı gecikmeyi belirliyor, verimi değil. Gözlemlenebilirlik → ayar döngüsünün örneği.
+- **WebSocket kanalının kendi sınırı var.** 12.800 ileti/sn'de taban platform, oturumu `1008 "Max pending updates limit reached!"` ile kapattı (`server.ws.max_queue_messages_per_session`, varsayılan 1000; kaynak: `TbWebSocketHandler.java`). Kayıt etkilenmedi. Daha düşük hızlarda da bazı koşularda WS bildirim oranı %76–%95'e düştü; bu oranın nedeni araştırılmadı, bu yüzden WS yalnızca gecikme ölçümü için kullanıldı, tamlık için REST sayımı esas alındı.
 
-**Ortam bulgusu: WSL2 sanal makinesi periyodik donuyor.** İlk deneme turunda p99 değerlerinde hep ~3,4 sn'lik tepeler vardı. Nedenini kovalarken istemci tarafında tekdüze saatle duvar saatini karşılaştıran bir kalp atışı iş parçacığı ekledim; ardından boşta bir WSL'de ayrı bir örnekleyici çalıştırdım: **duvar saati her ~35,5 sn'de ~3,1 sn ileri atlıyor, tekdüze saat geride kalıyor** (yük yokken de: ~5 dk'lık izlemede 8 atlama, her biri 3,06–3,58 sn; `faz4/results/saat-atlamasi/`). Yorum: sanal makine her ~35 sn'de ~3 sn kadar donuyor. ThingsBoard JVM'de GC (`gc.log`) ve PostgreSQL kontrol noktaları nedeni değil (ikisi de kontrol edildi). Etkisi: atlama anında yoldaki iletilerin gecikmesi sahte olarak ~3 sn şişiyor. **Düzeltme:** atlama anında uçuşta olan iletileri gecikme istatistiğinden çıkarıyorum (50 koşuda toplam 59.148 bildirim; kayıt sayımı etkilenmiyor), CPU hesabında tekdüze saat kullanıyorum. İlk (düzeltmesiz) tur `faz4/results/ilk-deneme/` altında kanıt olarak duruyor. Atlama nedeni (Windows ana bilgisayarı mı, WSL ayarı mı) bulunamadı; kalıcı çözüm için ölçümün gerçek bir Linux makinede tekrarı gerekir.
+**Ortam bulgusu: WSL2 sanal makinesi periyodik donuyor.** İlk deneme turunda p99 değerlerinde hep ~3,4 sn'lik tepeler vardı. Nedenini kovalarken istemci tarafında tekdüze saatle duvar saatini karşılaştıran bir kalp atışı iş parçacığı ekledim; ardından boşta bir WSL'de ayrı bir örnekleyici çalıştırdım: **duvar saati her ~35,5 sn'de ~3,1 sn ileri atlıyor, tekdüze saat geride kalıyor** (yük yokken de: ~5 dk'lık izlemede 8 atlama, her biri 3,06–3,58 sn; `faz4/results/saat-atlamasi/`). Yorum: sanal makine her ~35 sn'de ~3 sn kadar donuyor. taban platform JVM'de GC (`gc.log`) ve PostgreSQL kontrol noktaları nedeni değil (ikisi de kontrol edildi). Etkisi: atlama anında yoldaki iletilerin gecikmesi sahte olarak ~3 sn şişiyor. **Düzeltme:** atlama anında uçuşta olan iletileri gecikme istatistiğinden çıkarıyorum (50 koşuda toplam 59.148 bildirim; kayıt sayımı etkilenmiyor), CPU hesabında tekdüze saat kullanıyorum. İlk (düzeltmesiz) tur `faz4/results/ilk-deneme/` altında kanıt olarak duruyor. Atlama nedeni (Windows ana bilgisayarı mı, WSL ayarı mı) bulunamadı; kalıcı çözüm için ölçümün gerçek bir Linux makinede tekrarı gerekir.
 
-**Gözlemlenebilirlik** (Prometheus → ThingsBoard, `faz4/platform_monitor.py`, `setup_monitor.py`)
+**Gözlemlenebilirlik** (Prometheus → taban platform, `faz4/platform_monitor.py`, `setup_monitor.py`)
 - Her 5 sn'de Prometheus metrikleri okunup `tb-platform-monitor` cihazına telemetri olarak yazılıyor: JVM çekirdek kullanımı, heap, GC duraklaması, iş parçacığı, Hikari havuzu, kural motoru verimi / hata / ortalama süre, makinenin kalan CPU'su.
 - **Pano "Platform İzleme"** (11 widget; ekran görüntüleri `ui-platform-izleme-ust.jpg` ve `-alt.jpg`): bütün deney oturumunun (~50 dk) üç büyük yükselişi (min, root, k1 rampaları; kural motoru en çok ~27 bin ileti/sn, JVM en çok ~4 çekirdek) ve Deney 3'ün yeniden başlatma anı (JVM başlangıç tepesi, iş parçacığı düşüşü) görünüyor.
 - **Alarm kuralları** (calculated field, kod yazmadan): `Platform heap yüksek` (heap > %85, büyük) ve `Kural motoru yavaş` (ortalama süre > 1000 ms, kritik). Gerçek yük bu eşiklere ulaşmadı (heap en çok ~%40), bu yüzden yapay değerle sınadım (`test_alarms.py`, `results/alarm-testi.txt`): eşik üstü değer → iki alarm da doğdu; normal değer → ikisi de temizlendi. Alarm tablosu widget'ı satırları gösterdi (`ui-platform-alarmlar.jpg`); Faz 3'te bu widget'ın satırları doğrulanamamıştı, burada doğrulandı.
@@ -377,11 +377,11 @@ bash ../faz1/wsl-run.sh evaluate_campus_platform.py
 **Karşılaşılan sorunlar ve düzeltmeler**
 1. **`agg=COUNT` yanlış sayıyor:** CF çıktısı `zscore` için COUNT 24, ham satır sayısı 156 verdi (aynı cihaz). Aynı anahtarda tam sayı ve ondalık değer karıştığı düşünülüyor (TBEL'in `0.0` döndürmesi), doğrulanmadı. Tamlık sayımı `agg=NONE` ile yapılıyor.
 2. **Doyma ölçütü hatası:** `drain_s` tam 0,0 olunca Python'da "yok" sayılıp her yol iki koşudan sonra "doydu" işaretlendi; ilk tur durdurulup düzeltildi.
-3. **Süreç bazında PostgreSQL CPU toplamı güvenilmez** (süreçler gelip gidiyor, negatif değerler çıktı): "makine − ThingsBoard − üreteç" kullanılıyor.
+3. **Süreç bazında PostgreSQL CPU toplamı güvenilmez** (süreçler gelip gidiyor, negatif değerler çıktı): "makine − taban platform − üreteç" kullanılıyor.
 4. **Pano zaman penceresi "Bugün" (takvim aralığı)** olarak çözülüp 2000 nokta sınırı yüzünden boş grafik verdi; "son N dakika" (`realtimeType: 0`) ile düzeldi.
 5. **ALARM türü calculated field'lar varsayılan CF listesinde görünmüyor** (`type=ALARM` ile istenmeli); kurulum betiği buna göre tekrar çalıştırılabilir yapıldı.
 
-**Sınırlamalar:** Tek makine (yük üreteci, ThingsBoard ve PostgreSQL CPU'yu paylaşıyor), WSL2'nin periyodik donması, yalnızca 20 cihazlık ana merdiven (5 ve 50 cihaz yalnızca 100 ve 400 ileti/sn'de), sentetik tek tip yük (yalnızca `temperature`), her koşu 30 sn ve tek tekrar (güven aralığı yok). Mutlak hızlar bu makineye özgü; **yollar arası oranlar** daha anlamlı. K1 12.800/sn'de ThingsBoard ve üreteç ikisi de ~4 çekirdeğe dayandı, o uçta makine paylaşımı belirleyici olabilir. Heap `-Xmx1536M` ile çalıştı (ayarlanmadı). Gecikme tabanının nedeni (toplu yazma) yapılandırma değiştirilerek denenmedi. K1 çıktı satırı sayısının gecikmeye etkisi denenmedi.
+**Sınırlamalar:** Tek makine (yük üreteci, taban platform ve PostgreSQL CPU'yu paylaşıyor), WSL2'nin periyodik donması, yalnızca 20 cihazlık ana merdiven (5 ve 50 cihaz yalnızca 100 ve 400 ileti/sn'de), sentetik tek tip yük (yalnızca `temperature`), her koşu 30 sn ve tek tekrar (güven aralığı yok). Mutlak hızlar bu makineye özgü; **yollar arası oranlar** daha anlamlı. K1 12.800/sn'de taban platform ve üreteç ikisi de ~4 çekirdeğe dayandı, o uçta makine paylaşımı belirleyici olabilir. Heap `-Xmx1536M` ile çalıştı (ayarlanmadı). Gecikme tabanının nedeni (toplu yazma) yapılandırma değiştirilerek denenmedi. K1 çıktı satırı sayısının gecikmeye etkisi denenmedi.
 
 **Tekrar üretme** (WSL, `capstone/faz4/` altından, root):
 
@@ -400,11 +400,11 @@ python3 report.py --label ana --title "Deney 1" --out results/e1-tablo.md --png 
 
 **Durum:** Üç iş de yapıldı (Türkçe çeviride `agent` bölümü hariç; aşağıya bakın). Notların diğer bölümleri (özet, envanter tablosu, hocaya anlatım) Faz 5 için henüz güncellenmedi.
 
-**0) Lisans / 30 gün sınırı (kullanıcı sordu).** `thingsboard.yml`: lisanssız mod "30 gün birikimli çalışma süresinde sunucuyu kapatır, o zamana dek filigranlı ve white-labeling'siz çalışır; lisans anahtarı her zaman önceliklidir". 22 Kasım'da ~3,5 gün kullanılmıştı; süre yalnızca sunucu çalışırken işliyor, veriler silinmiyor. Sınırı yamalamadım (lisans denetimini aşmak olur). Kalıcı çözüm: ThingsBoard lisans portalından ücretsiz anahtar (arayüz metinleri "Sonsuza dek ücretsiz, kredi kartı gerekmez" diyor; hesap açmak kullanıcının işi). Anahtarı uygulamaya girmenin en kolay yolu arayüz: **sistem yöneticisi** (`SYS_ADMIN`; kiracı kullanıcısı değil) olarak giriş → sol menü "Lisans yönetimi" (`/license`) → "Anahtar girin" → "Anahtarı denetle" → uygula (kaynaktan doğrulandı: `POST /api/admin/license/key`, ayrıca `/preview`; **denenmedi**, anahtar yoktu). Alternatif olarak anahtarı yapılandırmaya koyan betik de var, o da **denenmedi** (`faz5/license/activate-license.sh`). Lisans portalı (`license.thingsboard.io`) Google, GitHub ya da e-postayla girişe ve "Create your account" bağlantısına sahip (giriş sayfası görüldü; ücretsiz plan sayfası giriş gerektirdiği için görülmedi). Arayüzdeki çeviri metinlerinden öğrenilenler: ücretsiz anahtar bir "Community Grant"; lisanssız modda White Labeling kullanılamıyor ("Development mode — non-production use only" metni bu); lisanssız modda sistem yöneticisinden periyodik "üretim dışı" yeniden onayı isteniyor (`setup.non-production.*`).
+**0) Lisans / 30 gün sınırı (kullanıcı sordu).** `thingsboard.yml`: lisanssız mod "30 gün birikimli çalışma süresinde sunucuyu kapatır, o zamana dek filigranlı ve white-labeling'siz çalışır; lisans anahtarı her zaman önceliklidir". 22 Kasım'da ~3,5 gün kullanılmıştı; süre yalnızca sunucu çalışırken işliyor, veriler silinmiyor. Sınırı yamalamadım (lisans denetimini aşmak olur). Kalıcı çözüm: taban platform lisans portalından ücretsiz anahtar (arayüz metinleri "Sonsuza dek ücretsiz, kredi kartı gerekmez" diyor; hesap açmak kullanıcının işi). Anahtarı uygulamaya girmenin en kolay yolu arayüz: **sistem yöneticisi** (`SYS_ADMIN`; kiracı kullanıcısı değil) olarak giriş → sol menü "Lisans yönetimi" (`/license`) → "Anahtar girin" → "Anahtarı denetle" → uygula (kaynaktan doğrulandı: `POST /api/admin/license/key`, ayrıca `/preview`; **denenmedi**, anahtar yoktu). Alternatif olarak anahtarı yapılandırmaya koyan betik de var, o da **denenmedi** (`faz5/license/activate-license.sh`). Lisans portalı (`license.thingsboard.io`) Google, GitHub ya da e-postayla girişe ve "Create your account" bağlantısına sahip (giriş sayfası görüldü; ücretsiz plan sayfası giriş gerektirdiği için görülmedi). Arayüzdeki çeviri metinlerinden öğrenilenler: ücretsiz anahtar bir "Community Grant"; lisanssız modda White Labeling kullanılamıyor ("Development mode — non-production use only" metni bu); lisanssız modda sistem yöneticisinden periyodik "üretim dışı" yeniden onayı isteniyor (`setup.non-production.*`).
 
 **1) "Talk to Your Things" arayüz adı** (`faz5/branding/`, ekran görüntüsü `ui-talk-to-your-things.jpg`)
-- Çekirdek jar'a dokunmadan, ThingsBoard'un `LOADER_PATH`'indeki `/usr/share/thingsboard/conf/public/` katmanıyla: sekme başlığı (`Talk to Your Things | Ana sayfa`) ve üç logo (kendi çizdiğimiz konuşma balonu logosu). Geri alma: `install-branding.sh --uninstall`.
-- **"Powered by ThingsBoard" künyesi dokunulmadı.** **"Development mode" filigranı kaldırılmadı:** lisanssız (`NON_PRODUCTION_USE`) çalışmanın bildirimi; gizlemek lisans mekanizmasını aşmak olur. Meşru yol: ThingsBoard lisans portalından ücretsiz anahtar (`TB_LICENSE_SECRET`; hesap açmak kullanıcının işi). Anahtarla ücretsiz *üretim* kullanımına geçilirse `LICENSE` künyenin ve adın değişmemesini ister; o durumda katman kaldırılmalı. Hocaya sorulacak. Ayrıntı: `faz5/branding/README.md`.
+- Çekirdek jar'a dokunmadan, taban platform'un `LOADER_PATH`'indeki `/usr/share/thingsboard/conf/public/` katmanıyla: sekme başlığı (`Talk to Your Things | Ana sayfa`) ve üç logo (kendi çizdiğimiz konuşma balonu logosu). Geri alma: `install-branding.sh --uninstall`.
+- **"Powered by taban platform" künyesi dokunulmadı.** **"Development mode" filigranı kaldırılmadı:** lisanssız (`NON_PRODUCTION_USE`) çalışmanın bildirimi; gizlemek lisans mekanizmasını aşmak olur. Meşru yol: taban platform lisans portalından ücretsiz anahtar (`TB_LICENSE_SECRET`; hesap açmak kullanıcının işi). Anahtarla ücretsiz *üretim* kullanımına geçilirse `LICENSE` künyenin ve adın değişmemesini ister; o durumda katman kaldırılmalı. Hocaya sorulacak. Ayrıntı: `faz5/branding/README.md`.
 - Lisanssız mod süre sınırlı: 30 gün birikimli çalışmanın ~3,5 günü kullanıldı (`tb_cluster.non_production_uptime_ms` = 304.630.347 ms, 22 Kasım).
 
 **2) Telegram düğümü** (`faz5/telegram-node/`, sahte sunucu ve uçtan uca sınama `faz5/telegram_e2e.py`, sonuç `faz5/results/telegram-e2e.md`)
@@ -417,9 +417,9 @@ python3 report.py --label ana --title "Deney 1" --out results/e1-tablo.md --png 
 - **Eksikler:** `extract_missing.py` kurulu arayüzdeki gerçek dosyalardan çıkardı: tr_TR'de 1.666 eksik anahtar (13.493 anahtarın %87,7'si çevrilmişti): `agent` 616, `iot-hub` 235, `subscription` 130, `solution-creator` 121, `setup` 79, `widget-action` 78, … Eksik anahtarlar arayüzde İngilizce görünüyordu (sunucu Türkçe dosyayı İngilizce üstüne birleştiriyor).
 - **Çeviri:** `agent` hariç **1.050 anahtar** (`tr-01…05.json`) elle çevrildi: sözlük tutarlılığı için mevcut Türkçe terimler esas alındı (Pano, Cihaz, Varlık, Kural zinciri, Kiracı, Ağ geçidi…). Çeviri yapay zekâ ile yapıldı, **anadil konuşuru tarafından gözden geçirilmedi**; ton ve terimler gözden geçirilmeli.
 - **Doğrulama (`merge_tr.py`):** her çeviri anahtarı eksik listesinde var, boş çeviri yok; `{{x}}`, `{x}`, `${x}`, `$[x]`, HTML etiketleri, `&#123;` ve ICU `plural/select` değişkenleri İngilizce ile birebir aynı (hata olursa birleştirme durur). Sonuç: tr_TR kapsamı **%87,7 → %95,4** (12.919/13.493); kalan 616 anahtar `agent` bölümü.
-- **Kurulum ve bir ders:** Çeviri önce statik dosya gibi sunuldu ama arayüz çeviriyi **sunucu API'sinden** (`/api/translation/full/tr_TR`) alıyor; sunucu `public/assets/locale/…json` dosyalarını başlangıçta bir kez okuyup bellekte tutuyor. Bu yüzden kurulum, ThingsBoard'un `LOADER_PATH` katmanına (`conf/public/assets/locale/`) dosya koyup **servisi yeniden başlatmayı** gerektirdi (`install-locale.sh`). Yeniden başlatmadan sonra ana sayfa Türkçe geldi ("Çözüm şablonları", "Cihazlar ve varlıklar", "YZ çözüm oluşturucu", "İzleme", "Bildirimler").
+- **Kurulum ve bir ders:** Çeviri önce statik dosya gibi sunuldu ama arayüz çeviriyi **sunucu API'sinden** (`/api/translation/full/tr_TR`) alıyor; sunucu `public/assets/locale/…json` dosyalarını başlangıçta bir kez okuyup bellekte tutuyor. Bu yüzden kurulum, taban platform'un `LOADER_PATH` katmanına (`conf/public/assets/locale/`) dosya koyup **servisi yeniden başlatmayı** gerektirdi (`install-locale.sh`). Yeniden başlatmadan sonra ana sayfa Türkçe geldi ("Çözüm şablonları", "Cihazlar ve varlıklar", "YZ çözüm oluşturucu", "İzleme", "Bildirimler").
 - **Hâlâ İngilizce kalanlar:** "Getting started", "Rule engine", "Device profiles" (ana sayfadaki dokümantasyon bağlantıları: veri olarak geliyor), katalog öğe adları, "NEW" rozeti ve çevirisi zaten İngilizceyle aynı olan 271 değer (birimler, teknik terimler).
-- **Sınırlama:** Katman jar'ı değiştirmiyor; ThingsBoard'u `.deb` ile yükseltirsek (dosya adları/anahtarlar değişebilir) çeviriyi yeniden üretmek gerekir (`extract_missing.py` → `merge_tr.py`).
+- **Sınırlama:** Katman jar'ı değiştirmiyor; taban platform'u `.deb` ile yükseltirsek (dosya adları/anahtarlar değişebilir) çeviriyi yeniden üretmek gerekir (`extract_missing.py` → `merge_tr.py`).
 
 ## 11. Açık riskler ve doğrulanmamışlar
 
@@ -430,17 +430,17 @@ python3 report.py --label ana --title "Deney 1" --out results/e1-tablo.md --png 
 - Üçüncü taraf açık veri setlerinin lisansları (NAB, SKAB) doğrulanmadı.
 - `thingsboard-edge` ve `thingsboard-python-client-sdk` GitHub'da lisansı "NOASSERTION" gösteriyor, kullanmadan önce kendi LICENSE dosyalarına bakılmalı.
 - Maven ile gerçek `mvn clean install` yolu henüz doğrulanmadı (sunucu kapalı).
-- **WSL boşta kalınca kapanıyor ve ThingsBoard de duruyor.** 21 Kasım'da gözlendi (`wsl -l -v` durumu "Stopped", Windows'tan `localhost:8080` erişilemedi). Açık tutmak için bir WSL oturumu açık kalmalı (`wsl -d Ubuntu -u root -- sleep infinity`). Alternatif olarak `.wslconfig` içinde boşta kapanma süresi değiştirilebilir (yapılmadı).
+- **WSL boşta kalınca kapanıyor ve taban platform de duruyor.** 21 Kasım'da gözlendi (`wsl -l -v` durumu "Stopped", Windows'tan `localhost:8080` erişilemedi). Açık tutmak için bir WSL oturumu açık kalmalı (`wsl -d Ubuntu -u root -- sleep infinity`). Alternatif olarak `.wslconfig` içinde boşta kapanma süresi değiştirilebilir (yapılmadı).
 - Faz 1 verisi sentetik ve tek cihazdan geliyor, sonuçlar gerçek veriye genellenemez.
 - Canlı akışta CF çıktı kaybının nedeni doğrulanmadı ("birleştirme" yalnızca bir varsayım).
 - Yeniden işlemeden sonra alarm CF'sinin yeniden tetiklenip tetiklenmediği doğrulanmadı.
-- Arayüz ve REST için ThingsBoard'un demo tenant kullanıcısı (projenin varsayılan demo hesabı) kullanıldı. Bu hesap yalnızca yerel örnek içindir.
+- Arayüz ve REST için taban platform'un demo tenant kullanıcısı (projenin varsayılan demo hesabı) kullanıldı. Bu hesap yalnızca yerel örnek içindir.
 - **Faz 2:**
   - K1 sonuçları tek koşturma ve sentetik verilerle, güven aralığı yok; gerçek veride performans bilinmiyor.
   - K1 model uyumsuzluğuna duyarlı: C'de F1 0,41; harmonik sayısını seçmek için tanı yöntemi henüz yok.
   - Isınma döneminde (ilk 360 örnek) anomaliler kaçırılıyor ve modeli bozabilir.
   - Düğüm durumu bellekte, servis yeniden başlayınca ısınma yeniden başlıyor.
-  - `anomaly-node/pom.xml` Maven ile derlenmedi (ThingsBoard'un Maven sunucusu erişilemezdi). Doğrulanmış yol `build-offline.sh`.
+  - `anomaly-node/pom.xml` Maven ile derlenmedi (taban platform'un Maven sunucusu erişilemezdi). Doğrulanmış yol `build-offline.sh`.
   - Düğüm sınıfı (`TbAnomalyDetectionNode`) için `TbContext` sahtelemeli birim test yok.
   - Cihaz sayfasında K1 cihazının "En son telemetri" ekran görüntüsü alınamadı (sekme tıklaması yanıt vermedi); değerler REST API ile doğrulandı.
   - Maven Central'dan JUnit konsol başlatıcısı indirildi (SHA-1 doğrulandı).
@@ -453,8 +453,8 @@ python3 report.py --label ana --title "Deney 1" --out results/e1-tablo.md --png 
   - Kampüs kiti platformun yerel çözüm şablonu formatında değil.
   - Pano ve REST için demo tenant kullanıcısıyla oturum açıldı (yerel örnek).
 - **Faz 4:**
-  - **WSL2 sanal makinesi her ~35 sn'de ~3 sn donuyor** (duvar saati atlıyor). Gecikme sonuçlarından etkilenen bildirimler çıkarıldı ama nedeni bulunamadı; bu donma ThingsBoard'un kendi zaman damgalarını da etkileyebilir. Kesin sayılar için gerçek bir Linux makinede tekrar gerekir.
-  - Yük üreteci, ThingsBoard ve PostgreSQL aynı makinede CPU paylaşıyor; mutlak hızlar bu makineye özgü. Üst uçta (12.800/sn) üreteç de ~3–4 çekirdek kullanıyor.
+  - **WSL2 sanal makinesi her ~35 sn'de ~3 sn donuyor** (duvar saati atlıyor). Gecikme sonuçlarından etkilenen bildirimler çıkarıldı ama nedeni bulunamadı; bu donma taban platform'un kendi zaman damgalarını da etkileyebilir. Kesin sayılar için gerçek bir Linux makinede tekrar gerekir.
+  - Yük üreteci, taban platform ve PostgreSQL aynı makinede CPU paylaşıyor; mutlak hızlar bu makineye özgü. Üst uçta (12.800/sn) üreteç de ~3–4 çekirdek kullanıyor.
   - Ana merdiven yalnızca 20 cihazla; CF için "cihaz başına hız" bulgusu 5/20/50 cihazda yalnızca 100 ve 400 ileti/sn'de görüldü, mekanizması araştırılmadı.
   - WebSocket bildirim oranı bazı koşularda %76–%95'e düştü ve 12.800/sn'de oturum kapandı (`server.ws.max_queue_messages_per_session` = 1000). Düşüş nedeni araştırılmadı; WS yalnızca gecikme için, tamlık için REST kullanıldı.
   - Gecikme tabanının toplu yazma ayarlarından geldiği yorumu yapılandırma değiştirilerek sınanmadı; K1'in ham veriyi geç göstermesinin nedeni (5 ek satır) doğrulanmadı.
@@ -463,17 +463,17 @@ python3 report.py --label ana --title "Deney 1" --out results/e1-tablo.md --png 
   - Her koşu tek tekrar, 30 sn; güven aralığı yok. `apt` ile iki Python paketi kuruldu (`python3-paho-mqtt`, `python3-websocket`), `thingsboard.conf` değişti (yedek `/opt/tbsrc/thingsboard.conf.faz4-oncesi`).
   - 200 `load-*` cihazı ve milyonlarca telemetri satırı veritabanında duruyor (temizlenmedi).
 - **Faz 5:**
-  - **Lisanssız mod 30 gün birikimli çalışmada sunucuyu kapatır** (~3,5 gün kullanıldı). Kalıcı çözüm ücretsiz lisans anahtarı; anahtar betiği (`faz5/license/activate-license.sh`) yazıldı ama anahtar olmadığı için **hiç denenmedi**. Anahtara geçince "Talk to Your Things" katmanı lisansın ücretsiz üretim kullanımı koşullarıyla (ThingsBoard adı ve logosu görünür kalmalı) çelişebilir; hocaya/lisansa sorulmalı.
+  - **Lisanssız mod 30 gün birikimli çalışmada sunucuyu kapatır** (~3,5 gün kullanıldı). Kalıcı çözüm ücretsiz lisans anahtarı; anahtar betiği (`faz5/license/activate-license.sh`) yazıldı ama anahtar olmadığı için **hiç denenmedi**. Anahtara geçince "Talk to Your Things" katmanı lisansın ücretsiz üretim kullanımı koşullarıyla (taban platform adı ve logosu görünür kalmalı) çelişebilir; hocaya/lisansa sorulmalı.
   - Telegram düğümü gerçek Telegram'la denenmedi; bot anahtarı kural zincirinde düz metin; `TbContext` sahtelemeli test yok.
   - Türkçe çeviri yapay zekâ ile yapıldı, anadil konuşuru tarafından gözden geçirilmedi; `agent` bölümü (616 anahtar) çevrilmedi (kapsam %95,4).
-  - Arayüz katmanı (`conf/public/`) ThingsBoard'un `.deb` ile yükseltilmesinde sürüme özgü dosya adlarını (`chunk-646QWT7R.js`) bozabilir; çeviri yeniden üretilmeli. Sunucu çeviriyi başlangıçta bir kez okuduğundan çeviri değişince servis yeniden başlatılmalı.
+  - Arayüz katmanı (`conf/public/`) taban platform'un `.deb` ile yükseltilmesinde sürüme özgü dosya adlarını (`chunk-646QWT7R.js`) bozabilir; çeviri yeniden üretilmeli. Sunucu çeviriyi başlangıçta bir kez okuduğundan çeviri değişince servis yeniden başlatılmalı.
   - Telegram sınama zinciri/cihazı platformda duruyor ve sahte sunucu adresine (`127.0.0.1:8099`) bakıyor; sunucu yokken yüksek sıcaklık verirse düğüm `Failure` verir (zararsız).
 
 ## 12. Dosya ve konum envanteri
 
 | Ne | Nerede |
 |---|---|
-| Çalışan ThingsBoard | WSL `thingsboard` servisi, `http://localhost:8080` (WSL boşta kalırsa kapanabilir) |
+| Çalışan taban platform | WSL `thingsboard` servisi, `http://localhost:8080` (WSL boşta kalırsa kapanabilir) |
 | Yapılandırma / günlükler | WSL `/etc/thingsboard/conf/thingsboard.conf`, `/var/log/thingsboard/` |
 | Ana depo analiz kopyası (salt okunur) | WSL `/opt/tbsrc/thingsboard` (`v4.4.0.2`, `adf34aa`) |
 | Örnek düğümler deposu | WSL `/opt/tbsrc/rule-node-examples` (`release-4.4`, `e44434b`) |
@@ -507,14 +507,14 @@ python3 report.py --label ana --title "Deney 1" --out results/e1-tablo.md --png 
 
 ### Bir dakikalık özet
 
-1. ThingsBoard 10 yıllık, yaklaşık 29 bin commit'lik bir IoT platformu (4.4'ten beri "source-available"). Sıfırdan yazmak yerine `v4.4.0.2`'yi taban alıyoruz ve çekirdekte olmayan özellikleri ekliyoruz.
+1. taban platform 10 yıllık, yaklaşık 29 bin commit'lik bir IoT platformu (4.4'ten beri "source-available"). Sıfırdan yazmak yerine `v4.4.0.2`'yi taban alıyoruz ve çekirdekte olmayan özellikleri ekliyoruz.
 2. Kaynak kodu inceleyip kanıtlı boşluklar bulduk: çekirdekte anomali tespiti ve tahmin yok (ayrı, ücretli eklentide), bildirim kanalları sınırlı, arayüzde birim test yok, Türkçe çeviri %87,7, gözlemlenebilirlik hazır değil, performans verisi eksik.
-3. **Faz 0:** Çekirdek koda dokunmadan özel kural düğümü yükleyebildiğimizi kanıtladık (üç düğüm arayüzde görünüyor). Bu sırada ThingsBoard'un kendi Maven sunucusuna bağımlılık riskini bulduk ve çevrimdışı bir derleme yolu geliştirdik.
+3. **Faz 0:** Çekirdek koda dokunmadan özel kural düğümü yükleyebildiğimizi kanıtladık (üç düğüm arayüzde görünüyor). Bu sırada taban platform'un kendi Maven sunucusuna bağımlılık riskini bulduk ve çevrimdışı bir derleme yolu geliştirdik.
 4. **Faz 1:** Etiketli sentetik veriyle (16 anomali olayı) platformun calculated field ve TBEL özellikleriyle, kod yazmadan bir anomali tespit taban çizgisi kurduk ve ölçtük. Olayların 14/16'sı yakalandı, ama nokta bazlı F1 yalnızca 0,33, 3 sürüklenmenin 2'si kaçtı ve günde yaklaşık 6 yanlış alarm var.
 5. **Faz 2:** Bu zayıflıklara karşı mevsimsellik farkındalıklı ve CUSUM'lu bir Java kural düğümü yazdık ve platforma yükledik. Aynı verilerde taban çizgisini geçiyor (A: F1 0,90 ↔ 0,33; held-out B: 0,68 ↔ 0,32). Ama mevsimsellik tek sinüs olmayınca (C) kesinlik çöküyor (F1 0,41); 2 harmonikle toparlıyor (0,92). Java kodu Python referansıyla birebir uyuşuyor (parite testi) ve platformda her mesaj için çıktı üretiyor (4.320/4.320).
 6. **Faz 3:** Düğümü 12 cihazlı bir akıllı kampüs senaryosunda uçtan uca kullandık (varlık hiyerarşisi, kural zinciri, alarmlar, bina/kampüs toplamları, pano ve kendi yazdığımız özel widget). İlk ayar plato biçimli yüklerde yetersiz kaldı (F1 0,20); düğüme "hat" tabanı ekleyince geliştirme verisinde 0,44, held-out veride 0,77 oldu (K0: 0,04 ve 0,13). Platformda 6.912 mesajın hepsi için çıktı üretildi ve alarmlar K1 bayraklarıyla birebir eşleşti.
-7. **Faz 4:** Yük ve gecikmeyi ölçtük (50 koşu, ~2,25 milyon ileti; MQTT yükü, WebSocket ile uçtan uca gecikme). Tek makinede kaydetme yolu 12.800 ileti/sn'ye kadar eksiksiz çalıştı, cihazdan arayüze ortanca gecikme ~130–150 ms (büyük olasılıkla veritabanı toplu yazma gecikmesinden). K1 Java düğümü 6.400 ileti/sn'ye kadar eksiksiz ve ~265 ms ortanca gecikmeyle çalıştı; K0 calculated field ise 200 ileti/sn'de bile ~0,7 sn gecikmeli ve 400/sn'de çıktıların %12'sini üretemedi. Sınırın toplam hıza değil cihaz başına hıza bağlı olduğunu ve CF kuyruğunun yoklama aralığını 1000 → 100 ms yapmanın gecikmeyi ~3 kat düşürdüğünü (verimi değiştirmeden) gösterdik. Ayrıca ThingsBoard'un kendi Prometheus metriklerini kendi panosuna ve alarm kurallarına bağladık. Ölçümü bozan bir ortam sorunu bulduk (WSL2 sanal makinesi her ~35 sn'de ~3 sn donuyor) ve istatistikten arındırdık.
-8. **Faz 5 (yan görevler):** (a) Çekirdekte olmayan Telegram bildirimi için kural düğümü yazdık (14 birim test, platformda sahte Telegram sunucusuyla 5/5 uçtan uca sınama: başarı, dakikalık sınır, API hatası, zaman aşımı, fallback ilişkisi; gerçek bota gönderim denenmedi). (b) Arayüzde Türkçe çeviri eksikti (%87,7): `agent` hariç 1.050 eksik anahtarı çevirip %95,4'e çıkardık, yer tutucu doğrulamasıyla; çekirdek jar'ı değiştirmeden bir katmanla sunuluyor. (c) Arayüz adını/logosunu "Talk to Your Things" yaptık (katman, geri alınabilir; "Powered by ThingsBoard" künyesi duruyor). Filigran ve 30 günlük süre sınırı ThingsBoard'un lisans mekanizması: aşmadık; ücretsiz lisans anahtarı alınınca kalkar (anahtar betiği hazır, denenmedi).
+7. **Faz 4:** Yük ve gecikmeyi ölçtük (50 koşu, ~2,25 milyon ileti; MQTT yükü, WebSocket ile uçtan uca gecikme). Tek makinede kaydetme yolu 12.800 ileti/sn'ye kadar eksiksiz çalıştı, cihazdan arayüze ortanca gecikme ~130–150 ms (büyük olasılıkla veritabanı toplu yazma gecikmesinden). K1 Java düğümü 6.400 ileti/sn'ye kadar eksiksiz ve ~265 ms ortanca gecikmeyle çalıştı; K0 calculated field ise 200 ileti/sn'de bile ~0,7 sn gecikmeli ve 400/sn'de çıktıların %12'sini üretemedi. Sınırın toplam hıza değil cihaz başına hıza bağlı olduğunu ve CF kuyruğunun yoklama aralığını 1000 → 100 ms yapmanın gecikmeyi ~3 kat düşürdüğünü (verimi değiştirmeden) gösterdik. Ayrıca taban platform'un kendi Prometheus metriklerini kendi panosuna ve alarm kurallarına bağladık. Ölçümü bozan bir ortam sorunu bulduk (WSL2 sanal makinesi her ~35 sn'de ~3 sn donuyor) ve istatistikten arındırdık.
+8. **Faz 5 (yan görevler):** (a) Çekirdekte olmayan Telegram bildirimi için kural düğümü yazdık (14 birim test, platformda sahte Telegram sunucusuyla 5/5 uçtan uca sınama: başarı, dakikalık sınır, API hatası, zaman aşımı, fallback ilişkisi; gerçek bota gönderim denenmedi). (b) Arayüzde Türkçe çeviri eksikti (%87,7): `agent` hariç 1.050 eksik anahtarı çevirip %95,4'e çıkardık, yer tutucu doğrulamasıyla; çekirdek jar'ı değiştirmeden bir katmanla sunuluyor. (c) Arayüz adını/logosunu "Talk to Your Things" yaptık (katman, geri alınabilir; "Powered by taban platform" künyesi duruyor). Filigran ve 30 günlük süre sınırı taban platform'un lisans mekanizması: aşmadık; ücretsiz lisans anahtarı alınınca kalkar (anahtar betiği hazır, denenmedi).
 9. **Sonraki adım:** Gerçek ya da gerçeğe yakın veriyle doğrulama, günlük seviye değişimine dayanıklılık, düğüm durumunun kalıcılığı ve yapılandırma formu; ölçümlerin gerçek bir Linux makinede ve çok cihazlı (50+) yüklerle tekrarı.
 
 ### Gösterilecekler
@@ -531,13 +531,13 @@ python3 report.py --label ana --title "Deney 1" --out results/e1-tablo.md --png 
 
 ### Olası sorular ve cevaplar
 
-- **Neden sıfırdan yazmadın?** ThingsBoard'un ölçeği (yaklaşık 29 bin commit, ~57 MB kaynak) capstone süresine sığmaz, hocanın isteği de repoyu kullanarak geliştirmekti. Bu yüzden "az ama derin": çekirdekte olmayan özellikleri ekleyip ölçüyoruz.
-- **Lisans engel mi?** 4.4+ BUSL 1.1. Akredite eğitim kurumunun kâr amacı gütmeyen kullanımı lisansta "Commercial Purpose" tanımının dışında, dolayısıyla 1.000 cihaza kadar ücretsiz kullanım var. "Powered by ThingsBoard" etiketi kalıyor. Geliştirme ve test için anahtar gerekmiyor (30 gün sınırı var). Ticarileşirse 100 cihaz ve tek sunucu sınırı geçerli olur. Kaynak başlıklarındaki karma Apache/BUSL ifadesi için hocaya sorulacak.
+- **Neden sıfırdan yazmadın?** taban platform'un ölçeği (yaklaşık 29 bin commit, ~57 MB kaynak) capstone süresine sığmaz, hocanın isteği de repoyu kullanarak geliştirmekti. Bu yüzden "az ama derin": çekirdekte olmayan özellikleri ekleyip ölçüyoruz.
+- **Lisans engel mi?** 4.4+ BUSL 1.1. Akredite eğitim kurumunun kâr amacı gütmeyen kullanımı lisansta "Commercial Purpose" tanımının dışında, dolayısıyla 1.000 cihaza kadar ücretsiz kullanım var. "Powered by taban platform" etiketi kalıyor. Geliştirme ve test için anahtar gerekmiyor (30 gün sınırı var). Ticarileşirse 100 cihaz ve tek sunucu sınırı geçerli olur. Kaynak başlıklarındaki karma Apache/BUSL ifadesi için hocaya sorulacak.
 - **Özgün katkın ne?** (1) Kanıtlı boşluk analizi, (2) tekrar üretilebilir bir anomali tespit hattı: etiketli veri üreteci, platform kurulumu, ölçüm betiği ve parite testi, (3) platform bulguları: canlı akışta CF çıktı kaybı, CF yeniden işleme (reprocessing) ile eksiksiz değerlendirme, Maven sunucusu bağımlılığı, (4) ölçüme dayanan Kademe 1 planı.
 - **Neden sentetik veri?** Gerçek etiket (*ground truth*) bilindiği için başarıyı ölçebiliyoruz. Sınırlama: tek cihaz, tek sinyal. Gerçek veriye geçiş sonraki adım.
 - **Sonuçlar neden düşük?** Bilerek basit bir taban çizgisi kurduk. Zayıflıklarını ölçtük (F1 0,33, sürüklenme 1/3, günde 6,1 yanlış alarm). Amaç Kademe 1'i kanıta dayanarak gerekçelendirmek.
 - **Platform çıktısının doğru olduğunu nasıl biliyorsun?** Aynı algoritmayı Python'da yazıp karşılaştırdık: 4.320 örnekte en büyük fark 2,8e-13, bayraklarda 0 fark.
-- **En büyük riskler?** ThingsBoard'un Maven sunucusuna bağımlılık, WSL'in boşta kapanması, sentetik veri, K1'in model uyumsuzluğuna ve günlük seviye değişimine duyarlılığı, ölçümlerin tek makinede ve donan bir WSL2 sanal makinesinde alınmış olması. Bölüm 6, 8, 9, 10 ve 11'de.
+- **En büyük riskler?** taban platform'un Maven sunucusuna bağımlılık, WSL'in boşta kapanması, sentetik veri, K1'in model uyumsuzluğuna ve günlük seviye değişimine duyarlılığı, ölçümlerin tek makinede ve donan bir WSL2 sanal makinesinde alınmış olması. Bölüm 6, 8, 9, 10 ve 11'de.
 - **Kampüs senaryosunda neden düğüme yeni bir taban eklediniz?** İlk ayar (harmonik taban) plato ve rampa biçimli yüklerde F1 0,20 verdi; yanlış alarmların büyük kısmı sabah rampasındaydı. "Hat" tabanı (parçalı doğrusal profil) bunu karşıladı: geliştirme verisinde F1 0,44. Ayarı yalnızca geliştirme verisinde seçtik (9 varyant, hepsi kayıtlı), held-out veri sonradan üretildi: F1 0,77.
 - **S1 ile S2 arasındaki fark neden bu kadar büyük (0,44 ↔ 0,77)?** S1'de son günde uzun yanlış alarmlar var (günlük yük seviyesi değişimi). Tek koşturma ve güven aralığı olmadığı için sonucu "yaklaşık 0,4–0,8 aralığında, veriye duyarlı" diye yorumluyoruz.
 - **Akıllı kampüs platformun çözüm şablonu mu?** Hayır: REST ile kurulan, betiklerle tekrar üretilebilen bir kit. Yerel çözüm şablonu formatı paketli (`solution.json`) ve çekirdeği değiştirmek Maven sunucusu kapalı olduğu için mümkün değildi.
@@ -545,31 +545,31 @@ python3 report.py --label ana --title "Deney 1" --out results/e1-tablo.md --png 
 - **A'daki sonuç aşırı uyum (overfitting) değil mi?** A tasarım verisi olduğu için iyimser. B held-out: farklı tohum, gürültü, genlik ve faz; parametreler B üretilmeden önce sabitlendi ve B bir kez koşturuldu. F1 0,68'e düştü (ilk günden sonra 0,85); düşüş ısınma dönemi ve yüksek gürültüyle açıklanıyor.
 - **Algoritma gerçek veride çalışır mı?** Bilmiyoruz, veriler sentetik. C veri setinde model uyumsuzluğunda (mevsimsellik tek sinüs değilken) çöktüğünü gösterdik: F1 0,41. Gerçek veriye geçiş sonraki adım.
 - **Neden calculated field yerine Java düğümü?** Faz 1'de CF canlı akışta çıktıların %11'ini kaybetti. Düğüm yolunda 4.320/4.320 çıktı var. RLS ve CUSUM kalıcı durum gerektiriyor, düğümde durumu kendimiz tutuyoruz (CF'de bunun için bir yol aramadık). Ayrıca algoritma ayrı bir sınıf olduğu için birim test ve Python ile parite testi mümkün oldu.
-- **Düğümü başkası kullanabilir mi?** JAR `extensions` klasörüne kopyalanır, JSON ile yapılandırılır. Arayüz formu yok. Maven derlemesi doğrulanmadı (ThingsBoard'un Maven sunucusu kapalıydı).
-- **Atıf?** ThingsBoard'a atıf veriyoruz, BUSL şartlarına uyuyoruz, kendi kodumuzu ayrı klasörlerde tutuyoruz (`faz1/` ve sonraki fazlar).
+- **Düğümü başkası kullanabilir mi?** JAR `extensions` klasörüne kopyalanır, JSON ile yapılandırılır. Arayüz formu yok. Maven derlemesi doğrulanmadı (taban platform'un Maven sunucusu kapalıydı).
+- **Atıf?** taban platform'a atıf veriyoruz, BUSL şartlarına uyuyoruz, kendi kodumuzu ayrı klasörlerde tutuyoruz (`faz1/` ve sonraki fazlar).
 - **Platform ne kadar yük kaldırıyor?** Bu makinede (16 mantıksal işlemci, WSL2, yük üreteci aynı makinede) sadece kaydeden yol 20 cihazdan 12.800 ileti/sn'ye kadar eksiksiz çalıştı; K1 düğümlü yol 6.400/sn'ye kadar eksiksiz ve ölçülü, 12.800/sn'de kayıt eksiksiz ama WebSocket oturumu kapandı; calculated field yolu ise 200/sn'de. Mutlak sayılar bu makineye özgü, yollar arası oranlar daha anlamlı. Tek tekrar, güven aralığı yok.
 - **Gecikme nasıl ölçüldü?** Her iletinin zaman damgası, gönderildiği an. Arayüzün kullandığı WebSocket aboneliğine bildirim ulaştığı an varış. Hepsi aynı makinede olduğu için saat farkı yok. Ham veri ile türetilmiş çıktı ayrı ayrı ölçüldü; fark analizin maliyeti.
-- **Neden ~100–150 ms'lik bir taban var?** Büyük olasılıkla ThingsBoard'un SQL zaman serisi yazmaları toplu yapması (`sql.ts.batch_max_delay` = 100 ms, güncel değer tablosu için 50 ms). Yazma verimi için gecikme ödünü. Yapılandırmayı değiştirip denemedik, yani bu bir yorum.
+- **Neden ~100–150 ms'lik bir taban var?** Büyük olasılıkla taban platform'un SQL zaman serisi yazmaları toplu yapması (`sql.ts.batch_max_delay` = 100 ms, güncel değer tablosu için 50 ms). Yazma verimi için gecikme ödünü. Yapılandırmayı değiştirip denemedik, yani bu bir yorum.
 - **K1 düğümü neden calculated field'dan çok daha hızlı?** Ölçülen: CF 200/sn'de ~0,7 sn gecikmeli, 400/sn'de çıktıların %12'si yok, 800/sn'de birikim 10 sn'ye çıkıyor; K1 düğümü 6.400/sn'de eksiksiz. Olası nedenler: CF çıktısı ayrı bir kuyruktan 1000 ms yoklamayla işleniyor ve cihaz başına çıktılar birleşiyor (cihaz başına 8/sn'de tam, 20/sn'de eksik); düğüm ise kural zincirinin içinde ileti geldiği anda çalışıyor. Birleşme mekanizmasını kaynak kodundan doğrulamadık.
 - **CF'yi hızlandırmak mümkün mü?** Kısmen: yoklama aralığını 1000 → 100 ms yapınca ortanca gecikme ~0,65 sn → ~0,23 sn oldu, ama 400/sn'de eksik çıktı oranı değişmedi. Yani gecikmeyi ayar düzeltiyor, verimi değil. Bedeli: +0,1–0,2 çekirdek CPU.
 - **Ölçüme güveniyor musun?** Yollar arası farklar çok büyük (örneğin CF ↔ K1 4–7 kat gecikme, 32 kat verim). Ana merdiveni iki kez koşturduk (ilk tur saat atlaması düzeltmesinden önce); CF sonuçları benzer çıktı (400/sn'de çıktı oranı %84,0 ↔ %87,6; 200/sn'de ortanca gecikme 696 ↔ 691 ms). Ama ortam kusurlu: WSL2 sanal makinesi her ~35 sn'de ~3 sn donuyor; bunu ölçerek bulduk, etkilenen bildirimleri istatistikten çıkardık ve ilk (düzeltmesiz) turu kanıt olarak sakladık. Ayrıca tek makine ve tek tekrar. Kesin sayı için gerçek bir Linux makinede tekrar gerekir.
-- **Gözlemlenebilirlik için ne yaptınız?** ThingsBoard'un Prometheus uç noktasını açtık (iki ortam değişkeni), metrikleri 5 sn'de bir okuyup kendi cihazına yazan bir izleyici ve "Platform İzleme" panosu kurduk (CPU, heap, GC, veritabanı havuzu, kural motoru verimi ve süresi). İki alarm kuralı (heap > %85, kural motoru ortalama süresi > 1 sn) kod yazmadan calculated field ile kuruldu; gerçek yük bu eşiklere ulaşmadığı için yapay değerle sınadık: alarm doğdu ve temizlendi. Gerçek Prometheus/Grafana kurmadık; yapılandırma ve sorgu örnekleri hazır ama çalıştırılmadı.
-- **Neden WebSocket 12.800/sn'de kapandı?** ThingsBoard oturum başına bekleyen güncelleme kuyruğu 1000'i aşınca oturumu `1008 Max pending updates` ile kapatıyor (`server.ws.max_queue_messages_per_session`). Bu arayüze itme kanalının bir güvenlik sınırı; kayıt etkilenmedi (REST sayımı %100). Gerçek bir panoda bir tarayıcı bu kadar güncelleme almaz.
-- **ThingsBoard "ücretsiz repo" değil mi, neden filigranı/30 gün sınırını kaldırmadınız?** Kod açık ve değiştirilebilir, ücretsiz kullanım var (akredite eğitim kurumunun kâr amacı gütmeyen kullanımı ticari sayılmıyor). Ama ücretsiz *üretim* kullanımı ücretsiz bir lisans anahtarı ister; anahtarsız çalışan örnek "Development mode" filigranı taşır ve 30 günlük birikimli çalışma süresinden sonra kapanır (`thingsboard.yml`'deki açıklama). Bu bir lisans denetimi; yamalayıp aşmak yerine ücretsiz anahtar alınması doğru yol (kredi kartı istenmiyor). Süre yalnızca sunucu çalışırken işliyor, veriler silinmez.
+- **Gözlemlenebilirlik için ne yaptınız?** taban platform'un Prometheus uç noktasını açtık (iki ortam değişkeni), metrikleri 5 sn'de bir okuyup kendi cihazına yazan bir izleyici ve "Platform İzleme" panosu kurduk (CPU, heap, GC, veritabanı havuzu, kural motoru verimi ve süresi). İki alarm kuralı (heap > %85, kural motoru ortalama süresi > 1 sn) kod yazmadan calculated field ile kuruldu; gerçek yük bu eşiklere ulaşmadığı için yapay değerle sınadık: alarm doğdu ve temizlendi. Gerçek Prometheus/Grafana kurmadık; yapılandırma ve sorgu örnekleri hazır ama çalıştırılmadı.
+- **Neden WebSocket 12.800/sn'de kapandı?** taban platform oturum başına bekleyen güncelleme kuyruğu 1000'i aşınca oturumu `1008 Max pending updates` ile kapatıyor (`server.ws.max_queue_messages_per_session`). Bu arayüze itme kanalının bir güvenlik sınırı; kayıt etkilenmedi (REST sayımı %100). Gerçek bir panoda bir tarayıcı bu kadar güncelleme almaz.
+- **taban platform "ücretsiz repo" değil mi, neden filigranı/30 gün sınırını kaldırmadınız?** Kod açık ve değiştirilebilir, ücretsiz kullanım var (akredite eğitim kurumunun kâr amacı gütmeyen kullanımı ticari sayılmıyor). Ama ücretsiz *üretim* kullanımı ücretsiz bir lisans anahtarı ister; anahtarsız çalışan örnek "Development mode" filigranı taşır ve 30 günlük birikimli çalışma süresinden sonra kapanır (`thingsboard.yml`'deki açıklama). Bu bir lisans denetimi; yamalayıp aşmak yerine ücretsiz anahtar alınması doğru yol (kredi kartı istenmiyor). Süre yalnızca sunucu çalışırken işliyor, veriler silinmez.
 - **Telegram düğümünü gerçek Telegram'la denediniz mi?** Hayır: bot anahtarı yoktu. Telegram'ın yerine geçen yerel bir sahte sunucuyla sınadık (istek yolu, gövde, hata ve zaman aşımı davranışı dahil). Gerçek botla denemek için @BotFather'dan bot oluşturup anahtarı ve sohbet kimliğini düğüme girmek yeterli.
 - **Türkçe çeviri güvenilir mi?** Çeviri yapay zekâ ile yapıldı, anadil konuşuru gözden geçirmedi. Yapısal olarak doğrulandı (yer tutucular, HTML etiketleri, çoğul biçimleri İngilizceyle birebir aynı) ve arayüzde göründü; ton ve terim seçimi gözden geçirilmeli. Kapsam %87,7 → %95,4; kalan %4,6 `agent` bölümü (bu projede kullanılmayan yeni özellik).
-- **Arayüz adını nasıl değiştirdiniz, çekirdeği değiştirdiniz mi?** Hayır. ThingsBoard sınıf yoluna `conf/public/` katmanı ekleniyor; oradaki dosyalar jar içindekilerin önüne geçiyor. Sekme başlığı ve logo değişti. Geri alma tek komut. "Powered by ThingsBoard" künyesine dokunmadık.
+- **Arayüz adını nasıl değiştirdiniz, çekirdeği değiştirdiniz mi?** Hayır. taban platform sınıf yoluna `conf/public/` katmanı ekleniyor; oradaki dosyalar jar içindekilerin önüne geçiyor. Sekme başlığı ve logo değişti. Geri alma tek komut. "Powered by taban platform" künyesine dokunmadık.
 
 ---
 
-## 14. 4.3'e geçiş — ThingsBoard CE 4.3.1.9 (Apache 2.0), `com.ttyt` paketleri ve lisans temizliği
+## 14. 4.3'e geçiş — taban platform 4.3.1.9 (Apache 2.0), `com.ttyt` paketleri ve lisans temizliği
 
-Yukarıdaki Bölüm 1–13, projenin ilk kurulum ve Faz 0–5 deneyleri sırasında kaydedilmiş tarihsel çalışma notlarıdır; tüm deney çıktıları (`*/results/`, `*/ciktilar/` ve ekran görüntüleri) **4.4 ölçümü** olarak olduğu gibi korunmuştur. 3 Aralık 2026 itibarıyla proje, tam açık kaynak özgürlüğü ve temiz ürün kimliği için **Apache License 2.0** lisanslı **ThingsBoard CE `v4.3.1.9`** tabanına taşınmıştır:
+Yukarıdaki Bölüm 1–13, projenin ilk kurulum ve Faz 0–5 deneyleri sırasında kaydedilmiş tarihsel çalışma notlarıdır; tüm deney çıktıları (`*/results/`, `*/ciktilar/` ve ekran görüntüleri) **4.4 ölçümü** olarak olduğu gibi korunmuştur. 3 Aralık 2026 itibarıyla proje, tam açık kaynak özgürlüğü ve temiz ürün kimliği için **Apache License 2.0** lisanslı **taban platform `v4.3.1.9`** tabanına taşınmıştır:
 
 1. **Neden 4.3 CE (Apache 2.0)?**
    - `v4.3.1.9` sürümünün tamamı Apache License 2.0 ile lisanslıdır ve güvenlik güncellemeleri **20 Temmuz 2027**'ye kadar sürmektedir.
    - 4.3 CE tabanında lisans anahtarı zorunluluğu, 30 günlük çalışma süresi sayacı veya geliştirme kipi filigranı yoktur.
-   - Apache 2.0 koşulları altında (telif başlıkları ile `LICENSE`/`NOTICE` atfı korunarak ve ThingsBoard markası ürünü tanıtmak için kullanılmayarak) ürün tamamen **Talk to Your Things** kimliğiyle sunulabilir. 4.4 kaynak kodundan hiçbir parça kopyalanmamıştır.
+   - Apache 2.0 koşulları altında (telif başlıkları ile `LICENSE`/`NOTICE` atfı korunarak ve taban platform markası ürünü tanıtmak için kullanılmayarak) ürün tamamen **Talk to Your Things** kimliğiyle sunulabilir. 4.4 kaynak kodundan hiçbir parça kopyalanmamıştır.
 
 2. **Yedekleme ve 4.3 Kurulumu (Faz A — `ops/migrate-to-43.sh`):**
    - Kaldırma öncesinde 4.4 PostgreSQL veritabanı (`pg_dump`), yapılandırma, `conf/public`, `extensions` ve günlükler `/opt/ttyt-yedek/4.4/` altına yedeklenmiş; veritabanı yedeği boş bir veritabanına geri yüklenerek tablo ve varlık sayılarıyla (`109` tablo, `26` cihaz, `7` kural zinciri, `13` CF) doğrulanmıştır.
@@ -580,9 +580,9 @@ Yukarıdaki Bölüm 1–13, projenin ilk kurulum ve Faz 0–5 deneyleri sırası
    - Kendi Java kural düğümlerimiz `com.ttyt` paket öneki altına taşınmış ve `Tb` sınıf öneki kaldırılmıştır:
      - `com.ttyt.rule.analytics.AnomalyDetectionNode` (`anomaly-node.jar`, `11/11` birim test + parite)
      - `com.ttyt.rule.notification.TelegramNode` (`telegram-node.jar`, `14/14` birim test + `5/5` sahte sunucu e2e)
-   - Düğümlerin ThingsBoard eklenti tarayıcısı tarafından bulunması için `/etc/thingsboard/conf/thingsboard.conf` dosyasına `export PLUGINS_SCAN_PACKAGES=org.thingsboard.server.extensions,org.thingsboard.rule.engine,com.ttyt` eklenmiş; `build.sh`, iki `build-offline.sh`, `faz2/setup_k1_platform.py`, `faz3/setup_campus.py`, `faz3/campus_parity.py` ve `faz5/telegram_e2e.py` yeni sınıf adlarıyla güncellenmiştir (`faz0/` tarihsel PoC kanıtı olarak dokunulmadan bırakılmıştır).
+   - Düğümlerin taban platform eklenti tarayıcısı tarafından bulunması için `/etc/thingsboard/conf/thingsboard.conf` dosyasına `export PLUGINS_SCAN_PACKAGES=org.thingsboard.server.extensions,org.thingsboard.rule.engine,com.ttyt` eklenmiş; `build.sh`, iki `build-offline.sh`, `faz2/setup_k1_platform.py`, `faz3/setup_campus.py`, `faz3/campus_parity.py` ve `faz5/telegram_e2e.py` yeni sınıf adlarıyla güncellenmiştir (`faz0/` tarihsel PoC kanıtı olarak dokunulmadan bırakılmıştır).
    - 4.4'e özgü lisans etkinleştirme betiği kaldırılmış, `reset-sysadmin-password.sh` betiği `ops/` klasörüne taşınmıştır (`sysadmin.local` `.gitignore` kapsamındadır).
-   - Kendi kodumuz için kök dizinde Apache License 2.0 [`LICENSE`](LICENSE) dosyası ve ThingsBoard CE 4.3.1.9 atfını içeren [`NOTICE`](NOTICE) dosyası oluşturulmuş; [`README.md`](README.md), [`faz5/branding/README.md`](faz5/branding/README.md) ve [`PLAN-AI-PANEL.md`](PLAN-AI-PANEL.md) 4.3 CE (Apache 2.0) mimarisine göre güncellenmiştir.
+   - Kendi kodumuz için kök dizinde Apache License 2.0 [`LICENSE`](LICENSE) dosyası ve taban platform 4.3.1.9 atfını içeren [`NOTICE`](NOTICE) dosyası oluşturulmuş; [`README.md`](README.md), [`faz5/branding/README.md`](faz5/branding/README.md) ve [`PLAN-AI-PANEL.md`](PLAN-AI-PANEL.md) 4.3 CE (Apache 2.0) mimarisine göre güncellenmiştir.
 
 ## Talk to Your Things yol haritası: 4 Aralık 2026 durumu
 
@@ -598,7 +598,7 @@ Yukarıdaki Bölüm 1–13, projenin ilk kurulum ve Faz 0–5 deneyleri sırası
   - **G3 tamam:** kampüs K1 zincirine "Alarm Created → K1 alarmı mı? → REST `ai explain`" dalı eklendi (`faz3/setup_campus.py`, `--chain-only`, isteğe bağlı `--telegram-chat`). K1 alarmı ALARM CF'den `ALARM_CREATED` mesajıyla (veri = alarm JSON) zincire gelir. `ttyt-api` alarmı tanır; servis hesabı varsa K1 çıktılarını (z-skor, kural, taban çizgisi; "Sor"daki `explain_anomaly_alarms` ile aynı hesap) okur, açıklamayı yazar ve alarma yorum olarak ekler (`POST /api/alarm/{id}/comment`). Açıklamada veride olmayan bir sayı geçerse açıklama atılır, Telegram açıklamasız gider. Uçtan uca sınama `faz3/g3_alarm_e2e.py`: sahte Telegram'a açıklamalı ileti 10,1 sn, alarm yorumu yazıldı (geçici demo hesabıyla; sonra kaldırıldı). Servis hesabı `/etc/ttyt-api.env` içinde boş: rapor ve alarm yorumu için kullanıcı girmeli (yorum için kiracı kullanıcısı gerekir).
   - **G2 bulanık arama tamam (varsayılan kapalı, `TTYT_SEARCH_FUZZY=1`):** bina ya da ad eşleşmezse benzerlik = max(`bge-m3` gömme kosinüsü, karakter benzerliği); bina eşleşmesi ancak en iyi aday ikinciden 0,1 öndeyse yapılır. Gömme işlemcide (`num_gpu: 0`), sohbet modeliyle ekran kartı belleği için yarışmaz. Gerçek modelle 9 cümle: "Yrut", "B blk", "a bloğu", "öğrenci yurdu", "Yurt binası" doğru binaya; "C Blok" belirsiz (eşleşme yok), "Kütüphane", "spor salonu", "yatakhane" eşleşmez. Yalnız gömme kullanılınca "C Blok" → "B Blok" 0,82 ile yanlış eşleşiyordu.
   - **Rapor zamanlayıcısı kuruldu:** `ttyt-report.timer` (Pazartesi 08:00). Rapor üretimi geçici hesapla denendi (51 alarm, 27 K1 olayı); gönderim için servis hesabı ve Telegram bilgileri gerekli.
-  - **Prometheus kuruldu (WSL, Ubuntu paketi 2.45, `localhost:9090`):** ThingsBoard hedefi `up`. 4.3 geçişinde `METRICS_ENABLED=true` düşmüştü, `ruleEngine_*` serileri yoktu; eklendi (yedek: `thingsboard.conf.metrics-oncesi`). Yapılandırma: `faz4/observability/prometheus.yml`.
+  - **Prometheus kuruldu (WSL, Ubuntu paketi 2.45, `localhost:9090`):** taban platform hedefi `up`. 4.3 geçişinde `METRICS_ENABLED=true` düşmüştü, `ruleEngine_*` serileri yoktu; eklendi (yedek: `thingsboard.conf.metrics-oncesi`). Yapılandırma: `faz4/observability/prometheus.yml`.
   - **0 kW güç hatası:** kök neden, aggregation CF'nin `defaultValue: "0"` ile açılışta "şimdi" zamanlı sahte 0 toplam yazması; geçmiş tarihli veriden sonra en son değer 0 kalıyordu. Ayrıca 4.3'te `reprocess` ucu yok (4.4 özelliği), geçmiş toplamlar hiç hesaplanmamıştı (A Blok'ta 6 nokta). Düzeltme: `defaultValue` kaldırıldı (açılışta yazım yok; canlı akışta toplam doğru: `faz3/agg_realtime_e2e.py` 25,0 ve 35,0 kW, ~10 sn tekilleştirme). Geçmiş toplamlar `faz3/backfill_aggregates.py` ile sayaç verisinden yazıldı (her bina 576 nokta; kampüs son değeri 176,188 kW). Eski sahte 0 noktaları `--delete-stale` ile silinebilir (silinmedi, onay bekliyor).
   - **Model sorunları:** `gemma4:12b` ile 2 koşuda 254 yanıtta Çince karakter yok; envanter ve "en çok alarm" soruları doğru. Alarm açıklamasındaki uydurma neden, G3'te gerçek K1 verisi ve sayı denetimiyle sınırlandı.
   - **Düğüm testleri:** `TbContext` Mockito olmadan `java.lang.reflect.Proxy` ile sahtelendi. `AnomalyDetectionNodeTest` (4: yapılandırma hatası, eksik anahtar, çıktı anahtarları, ısınma sonrası sıçrama ve cihaz başına ayrı durum) ve `TelegramNodeTest` (4: şablon ve başarı, API hatası, dakika sınırı, yapılandırma). `build.sh`: 38/38 (15 + 23).

@@ -28,7 +28,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 KAMPUS = os.path.abspath(os.path.join(HERE, "..", "kampus"))
 sys.path.insert(0, HERE)
 sys.path.insert(0, KAMPUS)
-from tb_client import load_env  # noqa: E402
+from ttyt_client import load_env  # noqa: E402
 import metrics as lt  # noqa: E402
 
 

@@ -27,7 +27,7 @@ import httpx
 from pydantic import BaseModel, ConfigDict, Field
 
 from . import llm
-from .tb_client import TbClient, TbError
+from .ttyt_client import TbClient, TbError
 from .timeparse import TimeRange, resolve_range, to_ms
 from .tools.common import MAX_DEVICES, Ent, ToolContext, ToolError, clean, normalize
 

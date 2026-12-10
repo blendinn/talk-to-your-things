@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
   Talk to Your Things anomaly-node: Maven derlemesi (resmi rule-node-examples proje yapısından uyarlanmıştır, Apache-2.0).
-  DİKKAT: Bu pom.xml Maven ile DERLENMEDİ. ThingsBoard'un Maven sunucusu (repo.thingsboard.io) erişilemezdi.
-  Doğrulanmış derleme yolu: build-offline.sh ve kök build.sh (kurulu ThingsBoard'un jar'larıyla, Maven'sız).
+  DİKKAT: Bu pom.xml Maven ile DERLENMEDİ. TTYT'nin Maven sunucusu (repo.thingsboard.io) erişilemezdi.
+  Doğrulanmış derleme yolu: build-offline.sh ve kök build.sh (kurulu TTYT'nin jar'larıyla, Maven'sız).
 -->
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"

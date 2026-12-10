@@ -21,7 +21,7 @@ from typing import Any, Literal
 from pydantic import ValidationError
 
 from . import llm
-from .tb_client import TbClient, TbError
+from .ttyt_client import TbClient, TbError
 from .timeparse import now_local
 from .tools.common import Tool, ToolContext, ToolError
 from .tools.semantic import SEMANTIC_TOOLS

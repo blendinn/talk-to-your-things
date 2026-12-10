@@ -6,7 +6,7 @@
 4) Karşılaştırma için basit bir EWMA yöntemini çevrimdışı ölçer.
 
 Çıktı: results/faz1-sonuclar.md ve results/faz1-sonuclar.json
-Kullanım (WSL):  bash wsl-run.sh evaluate.py [--offline-only] [--suffix -43] [--platform-label "ThingsBoard 4.3.1.9"]
+Kullanım (WSL):  bash wsl-run.sh evaluate.py [--offline-only] [--suffix -43] [--platform-label "taban platform 4.3.1.9"]
   --suffix: çıktı dosya adlarına eklenir (ör. -43 -> faz1-sonuclar-43.md); eski (4.4) sonuç dosyalarının üzerine yazılmaz.
 """
 import argparse
@@ -17,7 +17,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from tb_client import TB, load_env  # noqa: E402
+from ttyt_client import TB, load_env  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "data")
@@ -198,7 +198,7 @@ def main():
         z_pf = [float(series["zscore"].get(ts[i], 0.0)) for i in range(n)]
         flat_pf = [int(series["flat"].get(ts[i], 0)) for i in range(n)]
         an_pf = [int(series["anomaly"].get(ts[i], 0)) for i in range(n)]
-        src = "platform (ThingsBoard CF)"
+        src = "platform (taban platform CF)"
         diffs = [abs(z_pf[i] - z_off[i]) for i in got]
         bad_z = sum(1 for d in diffs if d > 1e-6)
         bad_an = sum(1 for i in got if an_pf[i] != an_off[i])

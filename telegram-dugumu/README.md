@@ -1,6 +1,6 @@
 # `telegram` kural düğümü — Talk to Your Things (Faz 5)
 
-ThingsBoard CE 4.3 çekirdeğindeki bildirim kanalları (WEB, EMAIL, SMS, SLACK, MICROSOFT_TEAMS, MOBILE_APP) arasında Telegram yok. Bu düğüm (`com.ttyt.rule.notification.TelegramNode`, `EXTERNAL`), kural zincirinden Telegram Bot API'ye (`sendMessage`) ileti gönderir. Çekirdeğe dokunmaz: JAR `extensions/` klasörüne konur ve `/etc/thingsboard/conf/thingsboard.conf` içindeki `PLUGINS_SCAN_PACKAGES` (`com.ttyt` dahil) üzerinden yüklenir. Kendi kodumuz Apache License 2.0 ile lisanslıdır.
+taban platform 4.3 çekirdeğindeki bildirim kanalları (WEB, EMAIL, SMS, SLACK, MICROSOFT_TEAMS, MOBILE_APP) arasında Telegram yok. Bu düğüm (`com.ttyt.rule.notification.TelegramNode`, `EXTERNAL`), kural zincirinden Telegram Bot API'ye (`sendMessage`) ileti gönderir. Çekirdeğe dokunmaz: JAR `extensions/` klasörüne konur ve `/etc/thingsboard/conf/thingsboard.conf` içindeki `PLUGINS_SCAN_PACKAGES` (`com.ttyt` dahil) üzerinden yüklenir. Kendi kodumuz Apache License 2.0 ile lisanslıdır.
 
 ## Yapılandırma (düğümün JSON editöründe; arayüzde özel form yok)
 
@@ -33,7 +33,7 @@ Anahtarın bulunma sırası (`BotTokenResolver`): **önce düğüm yapılandırm
 ```bash
 # WSL, root. Anahtarı kendiniz yazın; repoya ve günlüğe girmez.
 install -d /etc/systemd/system/thingsboard.service.d
-install -m 644 ops/thingsboard-secrets.dropin.conf /etc/systemd/system/thingsboard.service.d/ttyt-secrets.conf
+install -m 644 ops/ttyt-secrets.dropin.conf /etc/systemd/system/thingsboard.service.d/ttyt-secrets.conf
 install -m 600 -o root -g root /dev/null /etc/thingsboard/ttyt-secrets.env
 nano /etc/thingsboard/ttyt-secrets.env      # tek satır: TTYT_TELEGRAM_BOT_TOKEN=123456:ABC...
 systemctl daemon-reload && flock /tmp/ttyt-tb.lock systemctl restart thingsboard
@@ -52,4 +52,4 @@ Gerçek bot için: @BotFather ile bot oluşturun, anahtarı ortam değişkenine,
 - Hız sınırı düğüm örneğine özel ve bellekte; servis yeniden başlayınca sıfırlanır. Telegram'ın kendi sınırı (sohbet başına ~1 ileti/sn, gruplarda dakikada ~20) ayrıca geçerli.
 - Mesajlar yeniden denenmez (`Failure` ilişkisi başka bir düğüme bağlanıp elle yönetilebilir; e2e sınamasında `fallback` düğümü böyle).
 - `TbContext` sahteleme (Mockito) çevrimdışı yok; düğüm sınıfı yalnızca platformda sınandı, HTTP mantığı (`TelegramClient`) birim testli.
-- Maven ile derlenmedi (ThingsBoard'un Maven sunucusu erişilemezdi); doğrulanmış yol `build-offline.sh`.
+- Maven ile derlenmedi (TTYT'nin Maven sunucusu erişilemezdi); doğrulanmış yol `build-offline.sh`.

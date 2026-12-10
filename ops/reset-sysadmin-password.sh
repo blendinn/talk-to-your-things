@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Yerel ThingsBoard sistem yöneticisi (SYS_ADMIN) parolasını veritabanında sıfırlar.
+# Yerel TTYT sistem yöneticisi (SYS_ADMIN) parolasını veritabanında sıfırlar.
 # Parolayı siz yazarsınız: ekrana, kabuk geçmişine ve dosyaya yazılmaz; yalnızca bcrypt özeti saklanır.
 # Kullanım (WSL, root):  bash reset-sysadmin-password.sh [e-posta]   (varsayılan: kurulumdaki SYS_ADMIN, a@gmail.com)
 # Geri alma: eski özet /opt/tbsrc/sysadmin-cred-yedek.txt içinde (yalnızca root okur).
 set -euo pipefail
-EMAIL="${1:-a@gmail.com}"
+EMAIL="${1:-sysadmin@ttyt.local}"
 case "$EMAIL" in *[!A-Za-z0-9@._+-]*|"") echo "e-posta beklenmeyen karakter içeriyor"; exit 1;; esac
 
 read -rsp "Yeni parola: " P1; echo
@@ -35,4 +35,4 @@ SQL
 )
 [ "$N" = "1" ] || { echo "güncelleme başarısız (satır: $N)"; exit 1; }
 echo "Parola güncellendi: $EMAIL. http://localhost:8080 adresinden bu e-posta ve yeni parolayla girin."
-echo "Giriş olmazsa ThingsBoard'u yeniden başlatın: systemctl restart thingsboard"
+echo "Giriş olmazsa TTYT'yi yeniden başlatın: systemctl restart thingsboard"

@@ -2,7 +2,7 @@
 
 Bu değerlendirme, **Talk to Your Things** platformunun yerel yapay zekâ katmanı (`ttyt-api` + Ollama)
 için araç çağırma (*tool calling*) doğruluğunu, gecikmeyi ve bellek tüketimini ölçer.
-Test sırasında **ThingsBoard CE 4.3.1.9** ve **PostgreSQL 16** aynı WSL2 Ubuntu 24.04 ortamında aktif olarak çalışmaktadır.
+Test sırasında **taban platform 4.3.1.9** ve **PostgreSQL 16** aynı WSL2 Ubuntu 24.04 ortamında aktif olarak çalışmaktadır.
 
 ## 1. Test Ortamı ve Yöntem
 
@@ -45,4 +45,4 @@ Test sırasında **ThingsBoard CE 4.3.1.9** ve **PostgreSQL 16** aynı WSL2 Ubun
 
 - **Seçilen varsayılan yerel model:** `qwen2.5:7b` (`OLLAMA_MODEL=qwen2.5:7b`).
 - **Doğrulama ölçütü:** Mini sette araç seçim doğruluğu **10/10** (`≥ 8/10` koşulunu sağlar), ortanca (`p50`) gecikme **6.84 sn**, Ollama süreç belleği **5046 MiB**.
-- **Bellek uyumu:** ThingsBoard CE 4.3 + PostgreSQL + `ttyt-api` + `qwen2.5:7b` aynı anda çalışırken toplam sistem bellek kullanımı **7272 MiB / 15908 MiB** düzeyindedir; takas (swap) baskısı oluşmamaktadır.
+- **Bellek uyumu:** taban platform 4.3 + PostgreSQL + `ttyt-api` + `qwen2.5:7b` aynı anda çalışırken toplam sistem bellek kullanımı **7272 MiB / 15908 MiB** düzeyindedir; takas (swap) baskısı oluşmamaktadır.

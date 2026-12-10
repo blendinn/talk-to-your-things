@@ -1,4 +1,4 @@
-# Telegram düğümü: platformda uçtan uca (sahte Telegram sunucusuyla) (ThingsBoard CE 4.3.1.9)
+# Telegram düğümü: platformda uçtan uca (sahte Telegram sunucusuyla) (taban platform 4.3.1.9)
 
 | Sınama | Sonuç | Ayrıntı |
 |---|:--:|---|

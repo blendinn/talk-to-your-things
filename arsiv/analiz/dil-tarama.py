@@ -1,4 +1,4 @@
-"""Compare every ThingsBoard UI locale file against en_US (key coverage + untranslated copies)."""
+"""Compare every taban platform UI locale file against en_US (key coverage + untranslated copies)."""
 import glob
 import json
 import os

@@ -1,8 +1,8 @@
-# Talk to Your Things: ThingsBoard'dan Ayrılma ve Özellik Yol Haritası
+# Talk to Your Things: taban platform'dan Ayrılma ve Özellik Yol Haritası
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Hedef:** Projeyi ThingsBoard 4.4 (BUSL 1.1) yerine Apache 2.0 lisanslı ThingsBoard CE 4.3 tabanına taşımak. Ardından ürünü tamamen "Talk to Your Things" adıyla sunmak. Lisans anahtarı ve 4.4'e özgü lisans yerlerini kaldırmak. Kullanılmayan özellikleri kapatıp yerine kendi özelliklerimizi koymak. Eksik özellikleri (PE ve 4.4'te olup 4.3 CE'de olmayanlar) belirleyip seçilenleri kendi kodumuzla yazmak. Yerel yapay zekâ (Ollama) için yer açıp AI sorgu, AI arama, AI alarm açıklaması ve AI rapor özetini eklemek.
+**Hedef:** Projeyi taban platform 4.4 (BUSL 1.1) yerine Apache 2.0 lisanslı taban platform 4.3 tabanına taşımak. Ardından ürünü tamamen "Talk to Your Things" adıyla sunmak. Lisans anahtarı ve 4.4'e özgü lisans yerlerini kaldırmak. Kullanılmayan özellikleri kapatıp yerine kendi özelliklerimizi koymak. Eksik özellikleri (PE ve 4.4'te olup 4.3 CE'de olmayanlar) belirleyip seçilenleri kendi kodumuzla yazmak. Yerel yapay zekâ (Ollama) için yer açıp AI sorgu, AI arama, AI alarm açıklaması ve AI rapor özetini eklemek.
 
 **Mimari:** Arka uç, resmi 4.3 `.deb` paketiyle kurulur ve çekirdek jar'a dokunulmaz. Özelleştirme dört katmanda yapılır:
 - `extensions/`: kendi kural düğümlerimiz.
@@ -10,7 +10,7 @@
 - `thingsboard.conf`: kullanılmayan özellikleri kapatan ortam değişkenleri.
 - Ayrı bir FastAPI servisi (`ttyt-api`): yapay zekâ ve rapor özellikleri. Bir ters vekil arkasında aynı adresten sunulur.
 
-**Teknoloji:** ThingsBoard CE `v4.3.1.9` (ya da güncel 4.3.x yaması), PostgreSQL, OpenJDK 17, Angular (`ui-ngx` 4.3), Python 3 + FastAPI, Ollama, nginx, WSL2 Ubuntu.
+**Teknoloji:** taban platform `v4.3.1.9` (ya da güncel 4.3.x yaması), PostgreSQL, OpenJDK 17, Angular (`ui-ngx` 4.3), Python 3 + FastAPI, Ollama, nginx, WSL2 Ubuntu.
 
 **Kaynak belgeler:** [`README.md`](../../../README.md), [`NOTLAR.md`](../../../NOTLAR.md), [`PLAN-AI-PANEL.md`](../../../PLAN-AI-PANEL.md), [`docs/adr/0001-cevrimdisi-derleme.md`](../../adr/0001-cevrimdisi-derleme.md).
 
@@ -18,15 +18,15 @@ Bu belge bir **yol haritası**. Faz A–H bağımsız alt sistemler. Her fazdan 
 
 ## Global Kısıtlar
 
-- **Taban:** ThingsBoard CE `4.3.x`, Apache 2.0. 4.3 güvenlik güncellemeleri **20 Temmuz 2027**'ye kadar sürüyor (ThingsBoard'un "One ThingsBoard" duyurusu).
+- **Taban:** taban platform `4.3.x`, Apache 2.0. 4.3 güvenlik güncellemeleri **20 Temmuz 2027**'ye kadar sürüyor (taban platform'un "One taban platform" duyurusu).
 - **4.4 kodu kopyalanmaz.** 4.4 BUSL 1.1 lisanslı. 4.4'te gördüğümüz bir özelliği istiyorsak sıfırdan kendimiz yazarız.
 - **Ürün adı:** `Talk to Your Things`. Kod adı: `ttyt`. Java paket öneki: `com.ttyt` (kullanıcı değiştirebilir, tek yerden). 
 - **İç adlar korunur:** `thingsboard` systemd servisi, `/usr/share/thingsboard`, `/etc/thingsboard` ve veritabanı tablo adları değişmez. Kullanıcıya görünmüyorlar; değiştirmek paketi yeniden üretmeyi gerektirir.
 - **Apache 2.0 yükümlülükleri:**
-  - ThingsBoard'un `LICENSE` ve `NOTICE` dosyaları korunur.
+  - taban platform'un `LICENSE` ve `NOTICE` dosyaları korunur.
   - Yamalanan kaynak dosyalarda telif başlığı kalır ve "Talk to Your Things için değiştirildi" notu eklenir.
-  - ThingsBoard adı ve logosu ürünü tanıtmak için kullanılmaz.
-- **Akademik dürüstlük:** Arayüz yalnızca "Talk to Your Things" der. README, bitirme raporu ve "Hakkında" metni ise ürünün ThingsBoard CE 4.3 (Apache 2.0) üzerine kurulduğunu açıkça yazar.
+  - taban platform adı ve logosu ürünü tanıtmak için kullanılmaz.
+- **Akademik dürüstlük:** Arayüz yalnızca "Talk to Your Things" der. README, bitirme raporu ve "Hakkında" metni ise ürünün taban platform 4.3 (Apache 2.0) üzerine kurulduğunu açıkça yazar.
 - **Kanıt dosyalarına dokunulmaz:** `*/results/`, `*/ciktilar/` ve ekran görüntüleri değiştirilmez. 4.4 üzerinde alınmış sonuçlar "4.4 ölçümü" olarak kalır. 4.3'te yeniden koşulan deneyler yeni dosyalara yazılır.
 - **Klasör düzeni:** `faz0..faz5` yerinde kalır. Yeni klasörler: `ui/`, `ttyt-api/`, `ops/`.
 - **Belgeler:** Türkçe.
@@ -45,11 +45,11 @@ Bu belge bir **yol haritası**. Faz A–H bağımsız alt sistemler. Her fazdan 
 
 ## Review Focus
 
-- **Yeniden adlandırılan düğümler paletten kaybolabilir.** ThingsBoard yalnızca `PLUGINS_SCAN_PACKAGES` içindeki paketleri tarar. Varsayılan değer `org.thingsboard.server.extensions,org.thingsboard.rule.engine` (kurulu `thingsboard.yml`, satır 158). `com.ttyt` eklenmezse düğümler yüklenmez. A3/B1'deki doğrulama, `component_descriptor` sayısını ve iki düğüm adını kontrol eder.
+- **Yeniden adlandırılan düğümler paletten kaybolabilir.** taban platform yalnızca `PLUGINS_SCAN_PACKAGES` içindeki paketleri tarar. Varsayılan değer `org.thingsboard.server.extensions,org.thingsboard.rule.engine` (kurulu `thingsboard.yml`, satır 158). `com.ttyt` eklenmezse düğümler yüklenmez. A3/B1'deki doğrulama, `component_descriptor` sayısını ve iki düğüm adını kontrol eder.
 - **4.4 veritabanı 4.3'e taşınamaz.** Sürüm düşürme göçü yok. Eski veritabanı `pg_dump` ile yedeklenir. 4.3'te sıfır veritabanı kurulur ve `provision.py` ile her şey yeniden yaratılır. A1'de yedeğin geri yüklenebildiği sınanır.
 - **Arayüz derlemesi başarısız olabilir.** C1'de fallback olarak mevcut yöntem kalır: `conf/public` katmanı ve derlenmiş `chunk` dosyasına `sed` yaması.
 - **Prompt injection (zararlı talimat) ve dışarı açık Ollama.** Ollama'nın kimlik doğrulaması yok. F1, Ollama'nın yalnızca `127.0.0.1`'i dinlediğini sınar. G1/G2 testlerinde adı zararlı talimat içeren 3 cihaz bulunur.
-- **LLM'nin uydurduğu filtre alanları.** AI arama, model çıktısını bir JSON şemasıyla ve izinli alan listesiyle doğrular. Şemaya uymayan sorgu ThingsBoard'a gönderilmez. G2'de bunun için test var.
+- **LLM'nin uydurduğu filtre alanları.** AI arama, model çıktısını bir JSON şemasıyla ve izinli alan listesiyle doğrular. Şemaya uymayan sorgu taban platform'a gönderilmez. G2'de bunun için test var.
 
 ---
 
@@ -115,10 +115,10 @@ Bu belge bir **yol haritası**. Faz A–H bağımsız alt sistemler. Her fazdan 
 **Dosyalar:**
 - Sil: `faz5/license/activate-license.sh`
 - Taşı: `faz5/license/reset-sysadmin-password.sh` → `ops/`. `sysadmin.local` `.gitignore` içinde kalır ve depoya girmez.
-- Oluştur: `LICENSE` (kendi kodumuz; lisans türünü kullanıcı seçer, öneri Apache 2.0), `NOTICE` (ThingsBoard CE 4.3 atfı ve onun `NOTICE` metni)
+- Oluştur: `LICENSE` (kendi kodumuz; lisans türünü kullanıcı seçer, öneri Apache 2.0), `NOTICE` (taban platform 4.3 atfı ve onun `NOTICE` metni)
 - Değiştir: `README.md` (başlık, özet, mimari şema, "Lisans ve Atıf" bölümü baştan yazılır), `faz5/branding/README.md`, `PLAN-AI-PANEL.md` (bölüm 6 ve lisans anahtarı adımı kaldırılır), `NOTLAR.md` (sonuna "4.3'e geçiş" bölümü eklenir, geçmiş kayıtlar silinmez)
 
-- [ ] README'den BUSL, `NON_PRODUCTION_USE`, "Powered by ThingsBoard künyesi korunmak zorunda" ve 30 gün sınırı anlatımını çıkar. Yerine Apache 2.0 atfını yaz.
+- [ ] README'den BUSL, `NON_PRODUCTION_USE`, "Powered by taban platform künyesi korunmak zorunda" ve 30 gün sınırı anlatımını çıkar. Yerine Apache 2.0 atfını yaz.
 - [ ] **Doğrulama:** `grep -rniE "BUSL|NON_PRODUCTION|TB_LICENSE|license\.thingsboard" --exclude-dir=.git --exclude-dir=results --exclude-dir=ciktilar .` komutu yalnızca `NOTLAR.md` dosyasının tarihsel bölümlerinde sonuç verir.
 
 ---
@@ -141,11 +141,11 @@ Yamaların kapsamı:
 - [ ] Ad: `appTitle` ve `platformName` → `Talk to Your Things`. Sekme başlığı, giriş sayfası, kenar çubuğu ve "Powered by" künyesi kendi markamızı gösterir.
 - [ ] Logolar ve favicon kendi çizimimizle değiştirilir.
 - [ ] Yardım bağlantıları `thingsboard.io/docs` yerine kendi belge sayfamıza (`/ttyt-docs/`, `ui/docs/` klasöründen statik) yönlendirilir ya da gizlenir.
-- [ ] Çevirideki "ThingsBoard" geçen 36 Türkçe dizge `Talk to Your Things` olur. Faz 5'teki `merge_tr.py`, 4.3 anahtarlarıyla yeniden çalıştırılır.
-- [ ] "Hakkında" iletişim kutusuna "ThingsBoard CE 4.3 (Apache 2.0) tabanlıdır" atfı ve `NOTICE` metni eklenir.
+- [ ] Çevirideki "taban platform" geçen 36 Türkçe dizge `Talk to Your Things` olur. Faz 5'teki `merge_tr.py`, 4.3 anahtarlarıyla yeniden çalıştırılır.
+- [ ] "Hakkında" iletişim kutusuna "taban platform 4.3 (Apache 2.0) tabanlıdır" atfı ve `NOTICE` metni eklenir.
 - [ ] C2'de kapatılan özelliklerin menü öğeleri gizlenir.
 - [ ] **Doğrulama:**
-  - Tarayıcıda giriş sayfası, ana sayfa, kural zinciri ve pano sayfalarında `document.body.innerText` içinde "ThingsBoard" geçmez (Hakkında hariç).
+  - Tarayıcıda giriş sayfası, ana sayfa, kural zinciri ve pano sayfalarında `document.body.innerText` içinde "taban platform" geçmez (Hakkında hariç).
   - Her sayfanın ekran görüntüsü `ui/results/` klasörüne kaydedilir.
 
 ### Görev C2: Kullanım envanteri ve kapatma
@@ -177,7 +177,7 @@ Yamaların kapsamı:
 
 ## Faz D: Kullanılmayan özellikler yerine kendi özelliklerimiz
 
-| ThingsBoard'daki | Karar | Yerine gelen (kendi kodumuz) |
+| taban platform'daki | Karar | Yerine gelen (kendi kodumuz) |
 |---|---|---|
 | Varsayılan ana sayfa (belge bağlantıları, hızlı başlangıç kartları) | Değiştir | Kendi **"Kampüs Özeti"** ana panomuz. CE'deki "ana pano" ayarıyla kiracıya ve müşteriye atanır. |
 | thingsboard.io yardım bağlantıları | Değiştir | `ui/docs/` altında kısa Türkçe kullanım belgesi (C1). |
@@ -198,7 +198,7 @@ Yamaların kapsamı:
 
 ## Faz E: Eksik özellik analizi
 
-4.3 CE'de olmayan özellikler iki kaynaktan geliyor: PE'de olanlar (ThingsBoard'un CE ve PE karşılaştırma sayfası) ve 4.4 ile gelenler. Hiçbir maddede 4.4 ya da PE kodu kopyalanmaz.
+4.3 CE'de olmayan özellikler iki kaynaktan geliyor: PE'de olanlar (taban platform'un CE ve PE karşılaştırma sayfası) ve 4.4 ile gelenler. Hiçbir maddede 4.4 ya da PE kodu kopyalanmaz.
 
 | Eksik özellik | Kaynak | Karar | Gerekçe ve kapsam |
 |---|---|---|---|
@@ -235,17 +235,17 @@ Yamaların kapsamı:
 ### Görev F1: Ollama kurulumu ve model seçimi
 **Dosyalar:** Oluştur: `ops/ollama.md`, `ttyt-api/bench/model_secimi.py`, `ttyt-api/bench/model-secimi.md`
 - [ ] Ollama'yı kur (WSL ya da Windows; bellek ölçümüne göre karar verilir). Yalnızca `127.0.0.1:11434` dinlenir.
-- [ ] WSL bellek sınırını `.wslconfig` ile ThingsBoard, PostgreSQL ve model aynı anda sığacak şekilde ayarla.
+- [ ] WSL bellek sınırını `.wslconfig` ile taban platform, PostgreSQL ve model aynı anda sığacak şekilde ayarla.
 - [ ] Araç çağırma (tool calling) destekleyen ve Türkçesi iyi 2–3 küçük model dene. Her biri için 10 soruluk mini sette araç seçim doğruluğunu, p50 gecikmeyi ve bellek tüketimini ölç.
 - [ ] **Doğrulama:**
   - Windows tarafındaki ağ adresinden `11434` portuna bağlantı reddedilir.
   - Seçilen model mini sette araç seçiminde `≥ 8/10` alır.
 
 ### Görev F2: `ttyt-api` iskeleti ve ters vekil
-**Dosyalar:** Oluştur: `ttyt-api/app/main.py`, `ttyt-api/app/llm.py`, `ttyt-api/app/tb_client.py`, `ttyt-api/requirements.txt`, `ttyt-api/tests/test_health.py`, `ops/nginx-ttyt.conf`, `ops/ttyt-api.service`
+**Dosyalar:** Oluştur: `ttyt-api/app/main.py`, `ttyt-api/app/llm.py`, `ttyt-api/app/ttyt_client.py`, `ttyt-api/requirements.txt`, `ttyt-api/tests/test_health.py`, `ops/nginx-ttyt.conf`, `ops/ttyt-api.service`
 - [ ] `llm.py`: `chat(messages, tools) -> LlmReply`. `LLM_PROVIDER=ollama|anthropic` değişkeniyle seçilir. Ollama, OpenAI uyumlu `/v1` uç noktası üzerinden kullanılır. Bulut modeli varsayılan olarak `claude-sonnet-5-5` olur, RQ2 karşılaştırması için.
-- [ ] `tb_client.py`: Kullanıcının `X-Authorization` başlığındaki JWT'yi olduğu gibi ThingsBoard'a iletir. JWT hiçbir zaman modele verilmez.
-- [ ] nginx: `/` ThingsBoard'a (`8080`), `/ai/` ise `ttyt-api`'ye (`8000`) yönlenir. Widget aynı adresten çağırdığı için CORS gerekmez.
+- [ ] `ttyt_client.py`: Kullanıcının `X-Authorization` başlığındaki JWT'yi olduğu gibi taban platform'a iletir. JWT hiçbir zaman modele verilmez.
+- [ ] nginx: `/` taban platform'a (`8080`), `/ai/` ise `ttyt-api`'ye (`8000`) yönlenir. Widget aynı adresten çağırdığı için CORS gerekmez.
 - [ ] **Test:**
   - `GET /ai/health` → `200`, yanıtta `{"llm": "ollama", "tb": "ok"}`.
   - JWT olmadan gelen `/ai/ask` isteği → `401`.
@@ -270,13 +270,13 @@ Yamaların kapsamı:
 **Dosyalar:** Oluştur: `ttyt-api/app/search.py`, `ttyt-api/app/search_schema.json`, `faz3/widgets/ara_widget.js`, `ttyt-api/tests/test_search.py`
 - [ ] Endpoint: `POST /ai/search {query}`. Yanıt: `[{entity_type, id, name, why, link}]`.
 - [ ] Akış:
-  1. LLM, sorguyu ThingsBoard Entity Data Query filtresine çevirir. İzinli alanlar: varlık türü, profil, ad, üst varlık ilişkisi, öznitelik ve telemetri anahtarı karşılaştırması, alarm durumu.
+  1. LLM, sorguyu taban platform Entity Data Query filtresine çevirir. İzinli alanlar: varlık türü, profil, ad, üst varlık ilişkisi, öznitelik ve telemetri anahtarı karşılaştırması, alarm durumu.
   2. Filtre `search_schema.json` ile doğrulanır.
   3. Geçerli filtre `POST /api/entitiesQuery/find` ve gerekirse ilişki sorgusuyla çalıştırılır.
 - [ ] İsteğe bağlı bulanık eşleşme: Ollama gömme (embedding) modeliyle varlık adı ve açıklamalarından bellekte küçük bir dizin kurulur, yazım hatalı ya da eş anlamlı aramalar karşılanır. İlk sürümde kapalıdır, bayrakla açılır.
 - [ ] **Test:**
   - "B Blok'ta son 1 saatte alarmı olan sıcaklık sensörleri" sorgusu beklenen filtre JSON'una dönüşür.
-  - Şemada olmayan bir alan üreten sahte LLM çıktısı ThingsBoard'a gönderilmez ve `422` döner.
+  - Şemada olmayan bir alan üreten sahte LLM çıktısı taban platform'a gönderilmez ve `422` döner.
   - Kullanıcının göremediği müşteri cihazları sonuçta çıkmaz (JWT kapsamı).
 
 ### Görev G3: AI alarm açıklaması
@@ -315,8 +315,8 @@ B ile F, A bittikten sonra paralel yürüyebilir, çünkü dokundukları dosyala
 
 ## Kaynaklar
 
-- ThingsBoard CE ve PE farkı: https://thingsboard.io/ce-vs-pe-diff/
-- "One ThingsBoard" duyurusu (4.4 lisansı, 4.3 destek tarihi): https://thingsboard.io/blog/one-thingsboard-source-available/
+- taban platform ve PE farkı: https://thingsboard.io/ce-vs-pe-diff/
+- "One taban platform" duyurusu (4.4 lisansı, 4.3 destek tarihi): https://thingsboard.io/blog/one-thingsboard-source-available/
 - 4.3 sürüm notları: https://thingsboard.io/blog/thingsboard-4-3-alarm-rules-2-0-enhanced-calculated-fields-api-keys-and-more/
 - 4.4 sürüm notları: https://thingsboard.io/blog/thingsboard-4-4/
 - AI modelleri ve yerel Ollama: https://thingsboard.io/docs/user-guide/ai-models/ , https://thingsboard.io/docs/user-guide/local-ai-ollama/

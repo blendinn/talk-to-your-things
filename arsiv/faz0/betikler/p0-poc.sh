@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Phase 0 (offline PoC, no repo.thingsboard.io needed): compile the official example rule nodes against the
-# jars bundled inside the installed ThingsBoard fat jar (exactly the runtime versions), package, deploy, verify.
+# jars bundled inside the installed taban platform fat jar (exactly the runtime versions), package, deploy, verify.
 set -euo pipefail
 export JAVA_HOME=/usr/lib/jvm/java-25-openjdk-amd64
 export PATH=$JAVA_HOME/bin:$PATH
@@ -58,7 +58,7 @@ for i in $(seq 1 90); do
   sleep 5
 done
 if [ "$code" != "200" ]; then
-  echo "!!! ThingsBoard not up after restart"; tail -40 /var/log/thingsboard/thingsboard.log | cut -c1-240; exit 1
+  echo "!!! taban platform not up after restart"; tail -40 /var/log/thingsboard/thingsboard.log | cut -c1-240; exit 1
 fi
 
 step "6/6 verify"

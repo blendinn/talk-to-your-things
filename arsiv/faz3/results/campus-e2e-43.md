@@ -1,4 +1,4 @@
-# Faz 3 — Kampüs: platformda uçtan uca ölçüm — veri seti `data_s2` (ThingsBoard CE 4.3.1.9)
+# Faz 3 — Kampüs: platformda uçtan uca ölçüm — veri seti `data_s2` (taban platform 4.3.1.9)
 
 Düğüm: `anomaly detection` (hat tabanı, {'seasonalBasis': 'hat', 'hatKnots': 24, 'warmupSamples': 144, 'maxFlagRun': 144, 'flatWindow': 6}), kural zinciri `Campus K1 chain`, veri klasörü `data_s2`. 12 cihaza 4 günlük veri ~60 mesaj/sn ile (4 iş parçacığı) örnek başına bir mesaj olarak gönderildi.
 

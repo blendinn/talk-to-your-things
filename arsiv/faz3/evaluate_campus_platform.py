@@ -17,7 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 FAZ1 = os.path.abspath(os.path.join(HERE, "..", "faz1"))
 sys.path.insert(0, HERE)
 import evaluate_campus_offline as eco  # noqa: E402
-from tb_client import TB, load_env  # noqa: E402
+from ttyt_client import TB, load_env  # noqa: E402
 
 ev, k1, cc = eco.ev, eco.k1, eco.cc
 ALARM_TYPE = {"temperature": "Temperature anomaly (K1)", "power_kw": "Power anomaly (K1)", "flow_lpm": "Water flow anomaly (K1)"}

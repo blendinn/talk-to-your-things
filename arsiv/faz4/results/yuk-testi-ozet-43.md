@@ -1,6 +1,6 @@
-# Faz 4 — Yük ve gecikme testi: özet (ThingsBoard CE 4.3.1.9)
+# Faz 4 — Yük ve gecikme testi: özet (taban platform 4.3.1.9)
 
-Tek makine (WSL2, 16 mantıksal işlemci), **ThingsBoard CE 4.3.1.9** (Apache 2.0, OpenJDK 17, heap `-Xmx1536M`), PostgreSQL aynı makinede, yük üreteci aynı makinede.
+Tek makine (WSL2, 16 mantıksal işlemci), **taban platform 4.3.1.9** (Apache 2.0, OpenJDK 17, heap `-Xmx1536M`), PostgreSQL aynı makinede, yük üreteci aynı makinede.
 Görev A4 kapsamında 4 yolda tek hız merdiveni (20 cihaz, 5 sn ısınma + 30 sn ölçüm) koşuldu: toplam **32 koşu**, ölçülen **2,280,845** ileti. Ham veri: `runs-43.jsonl`.
 
 ## Deney 1 (4.3.1.9): dört yol × hız merdiveni (20 cihaz)

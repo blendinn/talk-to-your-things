@@ -85,7 +85,7 @@ def faz1():
         f"**Parite eşikleri (|Δz| ≤ 1e-11, bayrak farkı 0): {'SAĞLANDI' if ok else 'SAĞLANMADI'}** "
         f"(eşleşen {pn['got']}/{new['n']} örnek üzerinde).",
         "",
-        "> Not (4.3 farkı): ThingsBoard 4.3'te `/reprocessAndWait` ucu bulunmaz ve `TsRollingArgumentEntry` pencere "
+        "> Not (4.3 farkı): taban platform 4.3'te `/reprocessAndWait` ucu bulunmaz ve `TsRollingArgumentEntry` pencere "
         "süresini `System.currentTimeMillis() - timeWindow` ile keser (`setup_platform.py` içinde `timeWindow` geniş "
         "tutularak pencere boyutu `limit=61` ve `limit=10` ile sınırlandı; kapalı döngü yayınla eksiksiz çıktı alındı).",
         "",
@@ -237,9 +237,9 @@ def faz4():
 
     total_sent = sum(r.get("sent_measured", 0) for r in new_runs)
     lines = [
-        "# Faz 4 — Yük ve gecikme testi: özet (ThingsBoard CE 4.3.1.9)",
+        "# Faz 4 — Yük ve gecikme testi: özet (taban platform 4.3.1.9)",
         "",
-        "Tek makine (WSL2, 16 mantıksal işlemci), **ThingsBoard CE 4.3.1.9** (Apache 2.0, OpenJDK 17, heap `-Xmx1536M`), "
+        "Tek makine (WSL2, 16 mantıksal işlemci), **taban platform 4.3.1.9** (Apache 2.0, OpenJDK 17, heap `-Xmx1536M`), "
         "PostgreSQL aynı makinede, yük üreteci aynı makinede.",
         f"Görev A4 kapsamında 4 yolda tek hız merdiveni (20 cihaz, 5 sn ısınma + 30 sn ölçüm) koşuldu: "
         f"toplam **{len(new_runs)} koşu**, ölçülen **{total_sent:,}** ileti. Ham veri: `runs-43.jsonl`.",

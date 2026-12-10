@@ -23,7 +23,7 @@ import httpx
 
 from . import llm
 from .reports import _numbers, tb_login
-from .tb_client import TbClient, TbError, tb_base_url
+from .ttyt_client import TbClient, TbError, tb_base_url
 from .timeparse import iso_local
 from .tools.common import Ent, Scope, ToolContext, ToolError, clean, validate_uuid
 from .tools.semantic import _explain_one

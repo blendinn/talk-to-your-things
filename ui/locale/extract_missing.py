@@ -1,6 +1,6 @@
 """Faz 5 -- Türkçe çeviride eksik anahtarları çıkarır.
 
-Kaynak: kurulu arayüzdeki gerçek dosyalar (WSL: /opt/tbsrc/ui-extract/public/assets/locale/, ThingsBoard jar'ından çıkarıldı).
+Kaynak: kurulu arayüzdeki gerçek dosyalar (WSL: /opt/tbsrc/ui-extract/public/assets/locale/, taban platform jar'ından çıkarıldı).
 Çıktı: missing-en.json  (düz sözlük: "bolum.alt.anahtar" -> İngilizce metin), eksik-ozet.txt
 
 Kullanım (WSL):  python3 extract_missing.py

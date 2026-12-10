@@ -10,7 +10,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 FAZ1 = os.path.abspath(os.path.join(HERE, "..", "faz1"))
 sys.path.insert(0, FAZ1)
-from tb_client import TB, load_env  # noqa: E402
+from ttyt_client import TB, load_env  # noqa: E402
 
 KEYS = ["temperature", "k1_zscore", "k1_anomaly", "k1_rule", "k1_baseline", "k1_sigma"]
 

@@ -134,7 +134,7 @@ def plot(rows, png):
     axes[0].set_title("Uçtan uca gecikme (düz: p50, kesik: p95)\nson anahtar (k1_zscore / zscore / temperature)")
     axes[0].set_ylabel("ms"); axes[0].set_yscale("log")
     axes[1].set_title("Türetilmiş çıktının kaydedilme oranı"); axes[1].set_ylabel("% (gönderilen iletiye göre)"); axes[1].set_ylim(0, 105)
-    axes[2].set_title("ThingsBoard JVM işlemci kullanımı"); axes[2].set_ylabel("çekirdek")
+    axes[2].set_title("taban platform JVM işlemci kullanımı"); axes[2].set_ylabel("çekirdek")
     for ax in axes:
         ax.set_xscale("log"); ax.set_xlabel("hedef ileti/sn (20 cihaz)"); ax.grid(alpha=0.3)
     axes[0].legend(fontsize=8)

@@ -2,7 +2,7 @@
 
 Yollar (aynı cihaz sayısı, aynı veri, aynı MQTT girişi; tek fark verinin platformda izlediği yol):
   min   Asgari kural zinciri: Message Type Switch -> Save Timeseries           (tabana en yakın: yalnızca kaydet)
-  root  Varsayılan profil + kök kural zinciri, calculated field yok            (kutudan çıktığı gibi ThingsBoard)
+  root  Varsayılan profil + kök kural zinciri, calculated field yok            (kutudan çıktığı gibi taban platform)
   k1    K1 kural zinciri: kaydet + anomaly detection düğümü + ikinci kaydet    (Faz 2 düğümü)
   cf    capstone-anomaly profili: kök zincir + K0 calculated field'ları        (Faz 1, koda dokunmadan)
 
@@ -19,7 +19,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 FAZ1 = os.path.abspath(os.path.join(HERE, "..", "faz1"))
 sys.path.insert(0, FAZ1)
-from tb_client import TB, load_env  # noqa: E402
+from ttyt_client import TB, load_env  # noqa: E402
 
 MIN_CHAIN = "Load min chain"
 MIN_PROFILE = "capstone-load-min"

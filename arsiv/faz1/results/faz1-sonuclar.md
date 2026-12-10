@@ -16,11 +16,11 @@
 - Başlangıç zamanı veri aralığı içinde olan alarm: 26 (geri kalanlar alarmın işlendiği an ile zamanlanmış demektir).
 - Tam çıktı serisinde (anomaly=1) ardışık bayrak öbeği sayısı: 44. Her öbek bir alarm üretmeli; alarmlar canlı akıştan geldiği ve canlı akışta bazı çıktılar atlandığı için sayılar birebir eşleşmeyebilir.
 
-## 3. Kademe 0 sonuçları (kaynak: platform (ThingsBoard CF))
+## 3. Kademe 0 sonuçları (kaynak: platform (taban platform CF))
 
 | Yöntem | Kesinlik | Duyarlılık | F1 | Olay tespiti | tür bazında (spike / kayma / sürüklenme / donma) | Medyan gecikme (dk) | Yanlış alarm olayı (günlük) |
 |---|---|---|---|---|---|---|---|
-| K0 z>=3.0 + donma (platform (ThingsBoard CF)) | 0.78 | 0.21 | 0.33 | 14/16 | 6/6 / 4/4 / 1/3 / 3/3 | 0 | 18 (6.1) |
+| K0 z>=3.0 + donma (platform (taban platform CF)) | 0.78 | 0.21 | 0.33 | 14/16 | 6/6 / 4/4 / 1/3 / 3/3 | 0 | 18 (6.1) |
 | yalnızca z-skoru (donma kuralı yok) | 0.37 | 0.03 | 0.06 | 13/16 | 6/6 / 4/4 / 1/3 / 2/3 | 0 | 18 (6.1) |
 | z>=2.5 + donma | 0.59 | 0.25 | 0.35 | 16/16 | 6/6 / 4/4 / 3/3 / 3/3 | 0 | 77 (26.0) |
 | z>=3.5 + donma | 0.89 | 0.19 | 0.32 | 14/16 | 6/6 / 4/4 / 1/3 / 3/3 | 0 | 4 (1.4) |

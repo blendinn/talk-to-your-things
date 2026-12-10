@@ -8,7 +8,7 @@
 #      WOFF2 yazı tiplerini ve 4.3 Türkçe/İngilizce marka çevirilerini (ui/locale/merge_tr.py --43 --rebrand) yerleştirir.
 #   3. Angular üretim derlemesini (ng build --configuration production) ve ön sıkıştırmayı (compress-build.js) çalıştırır.
 #   4. --install verildiğinde çıktıyı /usr/share/thingsboard/conf/public/ klasörüne yazar, nginx /ttyt-docs/ ayarını
-#      günceller ve flock /tmp/ttyt-tb.lock kilidi altında ThingsBoard servisini yeniden başlatıp doğrular.
+#      günceller ve flock /tmp/ttyt-tb.lock kilidi altında TTYT servisini yeniden başlatıp doğrular.
 #
 # Kullanım (WSL, root):
 #   bash ui/build-ui.sh              # yalnızca derler
@@ -35,17 +35,17 @@ wait_tb_http() {
   for _ in $(seq 1 60); do
     code=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/login || true)
     if [ "$code" = "200" ]; then
-      echo "ThingsBoard hazır (HTTP 200)."
+      echo "TTYT hazır (HTTP 200)."
       return 0
     fi
     sleep 3
   done
-  echo "HATA: ThingsBoard /login 180 sn içinde HTTP 200 dönmedi (son kod: $code)" >&2
+  echo "HATA: TTYT /login 180 sn içinde HTTP 200 dönmedi (son kod: $code)" >&2
   return 1
 }
 
 restart_tb_locked() {
-  echo "ThingsBoard yeniden başlatılıyor (flock /tmp/ttyt-tb.lock)..."
+  echo "TTYT yeniden başlatılıyor (flock /tmp/ttyt-tb.lock)..."
   flock /tmp/ttyt-tb.lock bash -c '
     systemctl restart thingsboard
     for _ in $(seq 1 60); do
@@ -55,7 +55,7 @@ restart_tb_locked() {
     done
     exit 1
   '
-  echo "ThingsBoard yeniden başlatıldı ve doğrulandı."
+  echo "TTYT yeniden başlatıldı ve doğrulandı."
 }
 
 if [ "$MODE" = "--uninstall" ]; then

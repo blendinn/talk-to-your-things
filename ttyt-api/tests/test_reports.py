@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from app import reports  # noqa: E402
 from app.reports import DeviceStats, summarize  # noqa: E402
-from app.tb_client import TbClient  # noqa: E402
+from app.ttyt_client import TbClient  # noqa: E402
 
 DATA = Path(__file__).resolve().parent / "data"
 T0, T1 = datetime(2026, 11, 1, tzinfo=timezone.utc), datetime(2026, 11, 8, tzinfo=timezone.utc)

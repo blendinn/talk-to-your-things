@@ -13,7 +13,7 @@ Aşağıdaki 1–3. bölümler WSL içindeki işlemci kurulumunu anlatır ve **a
 - WSL'deki `ollama.service` kapatıldı (`systemctl disable ollama`); aynı portu kullanır.
 - Kullanıcı ortam değişkeni `OLLAMA_KEEP_ALIVE=30m`: model son istekten 30 dakika sonra ekran kartı belleğinden (4,6 GB) çıkar. Bu ayar makinedeki tüm Ollama modellerini etkiler.
 - Ollama Windows açılışında başlar (Başlangıç klasöründeki `Ollama.lnk`).
-- Mirrored kipte ThingsBoard'un 8080 ve 1883 portlarına yerel ağdan erişimi Hyper-V güvenlik duvarının varsayılanı (`DefaultInboundAction: Block`) engeller; bu varsayılanı değiştirmeyin.
+- Mirrored kipte TTYT'nin 8080 ve 1883 portlarına yerel ağdan erişimi Hyper-V güvenlik duvarının varsayılanı (`DefaultInboundAction: Block`) engeller; bu varsayılanı değiştirmeyin.
 - Geri dönüş: `.wslconfig` yedeğini geri koyun, `wsl --shutdown`, ardından WSL'de `systemctl enable --now ollama`.
 
 ---
@@ -24,7 +24,7 @@ Makine donanımı Windows 11 üzerinde **32 GB RAM** (`34.187.644.928` bayt), **
 
 | Ölçüt | Windows Ana Makine (`ollama.exe`) | WSL2 Ubuntu 24.04 (`ollama.service`) — **Seçilen** |
 |---|---|---|
-| `127.0.0.1:11434` erişimi | WSL2 NAT içinden `127.0.0.1` Windows'a ulaşmaz; WSL köprü IP'sine (`172.27.240.1`) bağlamak "yalnızca `127.0.0.1`" kuralını deler. | Hem `ttyt-api` (`127.0.0.1:8000`) hem de ThingsBoard CE 4.3 `AI request` düğümü (`127.0.0.1:8080`) aynı Linux loopback üzerinden doğrudan `127.0.0.1:11434` adresine erişir. |
+| `127.0.0.1:11434` erişimi | WSL2 NAT içinden `127.0.0.1` Windows'a ulaşmaz; WSL köprü IP'sine (`172.27.240.1`) bağlamak "yalnızca `127.0.0.1`" kuralını deler. | Hem `ttyt-api` (`127.0.0.1:8000`) hem de taban platform 4.3 `AI request` düğümü (`127.0.0.1:8080`) aynı Linux loopback üzerinden doğrudan `127.0.0.1:11434` adresine erişir. |
 | Dış ağ izolasyonu | Ek güvenlik duvarı kuralı gerekir. | `OLLAMA_HOST=127.0.0.1:11434` ile yalnızca yerel geri döngü dinlenir; Windows LAN IP'sinden (`192.168.1.124:11434`) bağlantı reddedilir. |
 | Servis yaşam döngüsü | Masaüstü oturumuna bağlıdır. | `systemd` altında `postgresql`, `thingsboard`, `ttyt-api` ve `nginx` ile birlikte otomatik başlar. |
 | Bellek uyumu | Paylaşımlı sanal bellek sınırı belirsiz. | `.wslconfig` ile 22 GB RAM + 8 GB takas alanı ayrılarak tüm bileşenler aynı anda rahatça sığar. |
@@ -47,7 +47,7 @@ localhostForwarding=true
 
 | Bileşen | Beklenen / Ölçülen RSS | Açıklama |
 |---|---:|---|
-| ThingsBoard CE 4.3.1.9 | ~1,1 – 1,6 GiB | OpenJDK 17 (`-Xms512M -Xmx1536M`) |
+| taban platform 4.3.1.9 | ~1,1 – 1,6 GiB | OpenJDK 17 (`-Xms512M -Xmx1536M`) |
 | PostgreSQL 16 + `nginx` + `ttyt-api` | ~0,2 – 0,3 GiB | Veritabanı, ters vekil ve FastAPI |
 | Ollama (`qwen2.5:7b` veya `qwen2.5:3b`) | ~2,3 – 5,3 GiB | Q4_K_M nicemleme + 4096 bağlam KV önbelleği |
 | **Toplam eşzamanlı kullanım** | **~3,6 – 7,2 GiB** | `.wslconfig` ile ayrılan 22 GB (`free -h`: `21Gi` toplam RAM + `8.0Gi` takas) sınırının çok altında |
@@ -70,7 +70,7 @@ Environment="OLLAMA_KEEP_ALIVE=-1"
 
 - **`OLLAMA_HOST=127.0.0.1:11434`:** Kimlik doğrulaması olmayan Ollama sunucusunun `0.0.0.0` veya dış ağ arayüzlerini dinlemesini kesin olarak engeller.
 - **`OLLAMA_NO_CLOUD=true`:** Bulut yönlendirmesini kapatır; tüm çıkarım yerel makinede kalır.
-- **`OLLAMA_MAX_LOADED_MODELS=1`:** Bellekte aynı anda tek model tutarak ThingsBoard ve PostgreSQL ile bellek çekişmesini önler.
+- **`OLLAMA_MAX_LOADED_MODELS=1`:** Bellekte aynı anda tek model tutarak TTYT ve PostgreSQL ile bellek çekişmesini önler.
 - **`OLLAMA_KEEP_ALIVE=-1`:** Model 5 dakika sonra bellekten atılmaz. `ttyt-api` açılışta modeli ısıtır; Ollama tek başına yeniden başlatılırsa `ttyt-api` de yeniden başlatılmalıdır.
 
 ### Kurulumu Tekrar Çalıştırma / Doğrulama (WSL `root`)

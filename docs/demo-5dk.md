@@ -19,7 +19,7 @@ Cümleler 4 Aralık 2026'da yerel `qwen2.5:7b` ile denendi; 9 Aralık'tan beri v
 | 3:30 | "Sor" | `campus-a-101-env cihazını sil.` → reddedilir. "Araçlar salt okunur." |
 | 3:45 | WSL terminali | `cd faz3 && bash ../kampus/wsl-run.sh g3_alarm_e2e.py --no-comment` → K1 alarmı açılır, ~10 sn sonra AI açıklamalı Telegram iletisi (sahte sunucu) yazdırılır. "Açıklama gerçek K1 verisinden; veride olmayan sayı yazarsa atılır." |
 | 4:15 | `http://localhost:9090` | Prometheus: `sum(rate(ruleEngine_Main_total[1m]))` ve `arsiv/faz4/results/yuk-testi-ozet.md` (K1 6.400 ileti/sn, 264 ms). RQ2: anlamsal araç seti 44/48, ince REST sarmalayıcı 4/48. |
-| 4:30 | Kapanış | ThingsBoard CE 4.3 (Apache 2.0) tabanlı; yapay zekâ yerelde çalışır. Yerel model yoksa Gemini yedeği devreye girer ve veri buluta gider. |
+| 4:30 | Kapanış | taban platform 4.3 (Apache 2.0) tabanlı; yapay zekâ yerelde çalışır. Yerel model yoksa Gemini yedeği devreye girer ve veri buluta gider. |
 
 ## Kullanma
 

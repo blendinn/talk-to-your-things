@@ -1,4 +1,4 @@
-"""Faz 4 -- Platform izleme için ThingsBoard tarafını kurar (tekrar çalıştırılabilir):
+"""Faz 4 -- Platform izleme için TTYT tarafını kurar (tekrar çalıştırılabilir):
   * Cihaz profili "capstone-platform-monitor" ve cihaz "tb-platform-monitor"
   * İki ALARM calculated field'ı (kod yazmadan): "Platform heap yüksek" (heap_used_pct > 85) ve
     "Kural motoru yavaş" (re_mean_ms > 1000)
@@ -17,7 +17,7 @@ import uuid
 HERE = os.path.dirname(os.path.abspath(__file__))
 KAMPUS = os.path.abspath(os.path.join(HERE, "..", "kampus"))
 sys.path.insert(0, KAMPUS)
-from tb_client import TB, load_env  # noqa: E402
+from ttyt_client import TB, load_env  # noqa: E402
 
 PROFILE = "capstone-platform-monitor"
 DEVICE = "tb-platform-monitor"
@@ -76,7 +76,7 @@ def main():
     pid = profile["id"]["id"]
     device = tb.find_device(DEVICE)
     if device is None:
-        device = tb.req("POST", "/api/device", {"name": DEVICE, "label": "ThingsBoard platform izleyici",
+        device = tb.req("POST", "/api/device", {"name": DEVICE, "label": "TTYT platform izleyici",
                                                 "deviceProfileId": {"entityType": "DEVICE_PROFILE", "id": pid}})
         print("cihaz oluşturuldu")
     did = device["id"]["id"]
@@ -144,7 +144,7 @@ def main():
 
     ts = get_type(tb, "system.charts.basic_timeseries")
     charts = [
-        ("İşlemci: ThingsBoard JVM ve diğer süreçler (çekirdek)", [("cpu_cores_used", "ThingsBoard JVM", COLORS[0]), ("other_cores", "PostgreSQL ve diğer", COLORS[1])]),
+        ("İşlemci: TTYT JVM ve diğer süreçler (çekirdek)", [("cpu_cores_used", "TTYT JVM", COLORS[0]), ("other_cores", "PostgreSQL ve diğer", COLORS[1])]),
         ("Kural motoru verimi (ileti/sn)", [("re_msgs_per_s", "başarılı", COLORS[2]), ("re_failed_per_s", "başarısız", COLORS[1])]),
         ("Kural motoru ortalama işleme süresi (ms)", [("re_mean_ms", "ms / ileti", COLORS[3])]),
         ("Heap (MB) ve GC duraklaması (ms/sn)", [("heap_used_mb", "heap MB", COLORS[0]), ("gc_pause_ms_per_s", "GC ms/sn", COLORS[1])]),
@@ -165,7 +165,7 @@ def main():
     add("alarm", "system.alarm_widgets.alarms_table", "Platform alarmları", 21, 0, 24, 6, alarm_cfg)
 
     configuration = {
-        "description": "Capstone Faz 4: ThingsBoard'un kendi sağlığı (Prometheus metriklerinden)",
+        "description": "Capstone Faz 4: TTYT'nin kendi sağlığı (Prometheus metriklerinden)",
         "widgets": widgets,
         "states": {"default": {"name": DASHBOARD, "root": True, "layouts": {"main": {
             "widgets": layout,

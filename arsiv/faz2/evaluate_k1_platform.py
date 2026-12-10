@@ -17,7 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 FAZ1 = os.path.abspath(os.path.join(HERE, "..", "faz1"))
 sys.path.insert(0, HERE)
 import compare_offline as co  # noqa: E402  (load, evaluate_region, ev, k1, K0_PARAMS, TYPES)
-from tb_client import TB, load_env  # noqa: E402
+from ttyt_client import TB, load_env  # noqa: E402
 
 ev, k1, TYPES = co.ev, co.k1, co.TYPES
 TARGETS = [("A (tasarım)", "data", "anomaly-sensor-k1-a"), ("B (held-out)", "data_b", "anomaly-sensor-k1-b")]

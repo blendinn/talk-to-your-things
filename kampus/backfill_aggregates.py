@@ -1,6 +1,6 @@
 """Faz 3 -- Geçmiş tarihli (backfill) veride bina ve kampüs toplamlarını sayaç verisinden hesaplayıp yazar.
 
-Neden: aggregation CF'si yalnızca canlı akışta çalışır; geçmiş veriyi yeniden işleme ucu (`reprocess`) ThingsBoard
+Neden: aggregation CF'si yalnızca canlı akışta çalışır; geçmiş veriyi yeniden işleme ucu (`reprocess`) TTYT
 4.4'te var, 4.3'te yok. Bu betik aynı hesabı (SUM, aynı zaman damgasındaki sayaçlar) Python'da yapar:
   bina:   building_power_kw = Σ power_kw (bina enerji sayaçları), building_flow_lpm = Σ flow_lpm (su sayaçları)
   kampüs: campus_power_kw   = Σ building_power_kw
@@ -21,7 +21,7 @@ from collections import defaultdict
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, HERE)
-from tb_client import TB, load_env  # noqa: E402
+from ttyt_client import TB, load_env  # noqa: E402
 import campus_common as cc  # noqa: E402
 
 KEYS = {"energy": ("power_kw", "building_power_kw"), "water": ("flow_lpm", "building_flow_lpm")}
