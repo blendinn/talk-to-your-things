@@ -1,0 +1,98 @@
+[
+  {
+    "name": "campus-a-101-env",
+    "building": "A Blok",
+    "slug": "a",
+    "kind": "env",
+    "profile": "campus-env-sensor",
+    "room": 0
+  },
+  {
+    "name": "campus-a-201-env",
+    "building": "A Blok",
+    "slug": "a",
+    "kind": "env",
+    "profile": "campus-env-sensor",
+    "room": 1
+  },
+  {
+    "name": "campus-a-energy",
+    "building": "A Blok",
+    "slug": "a",
+    "kind": "energy",
+    "profile": "campus-energy-meter",
+    "room": 0
+  },
+  {
+    "name": "campus-a-water",
+    "building": "A Blok",
+    "slug": "a",
+    "kind": "water",
+    "profile": "campus-water-meter",
+    "room": 0
+  },
+  {
+    "name": "campus-b-101-env",
+    "building": "B Blok",
+    "slug": "b",
+    "kind": "env",
+    "profile": "campus-env-sensor",
+    "room": 0
+  },
+  {
+    "name": "campus-b-201-env",
+    "building": "B Blok",
+    "slug": "b",
+    "kind": "env",
+    "profile": "campus-env-sensor",
+    "room": 1
+  },
+  {
+    "name": "campus-b-energy",
+    "building": "B Blok",
+    "slug": "b",
+    "kind": "energy",
+    "profile": "campus-energy-meter",
+    "room": 0
+  },
+  {
+    "name": "campus-b-water",
+    "building": "B Blok",
+    "slug": "b",
+    "kind": "water",
+    "profile": "campus-water-meter",
+    "room": 0
+  },
+  {
+    "name": "campus-yurt-101-env",
+    "building": "Yurt",
+    "slug": "yurt",
+    "kind": "env",
+    "profile": "campus-env-sensor",
+    "room": 0
+  },
+  {
+    "name": "campus-yurt-201-env",
+    "building": "Yurt",
+    "slug": "yurt",
+    "kind": "env",
+    "profile": "campus-env-sensor",
+    "room": 1
+  },
+  {
+    "name": "campus-yurt-energy",
+    "building": "Yurt",
+    "slug": "yurt",
+    "kind": "energy",
+    "profile": "campus-energy-meter",
+    "room": 0
+  },
+  {
+    "name": "campus-yurt-water",
+    "building": "Yurt",
+    "slug": "yurt",
+    "kind": "water",
+    "profile": "campus-water-meter",
+    "room": 0
+  }
+]

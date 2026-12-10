@@ -4,7 +4,7 @@
 # Neden mevcut build-offline.sh betikleri doğrudan alt-süreç olarak çağrılmadı?
 # 1) Her iki build-offline.sh betiği LIBS=/opt/tbsrc/tb-libs/BOOT-INF/lib yolunu sabit kodlar;
 #    kurulu thingsboard.jar'dan geçici klasöre çıkarılan bağımlılıkları kullanamaz.
-# 2) faz2/anomaly-node/build-offline.sh her çalışmada repo1.maven.org'a curl isteği atar
+# 2) anomali-dugumu/build-offline.sh her çalışmada repo1.maven.org'a curl isteği atar
 #    (çevrimdışı çalışma ve internetten JUnit indirmeme kuralıyla çelişir).
 # 3) Mevcut betikler değiştirilmemesi gerektiği için aynı javac + Lombok + JUnit konsol
 #    başlatıcısı adımları burada geçici bağımlılık klasörü ve deterministik sınıf yoluyla koşulur.
@@ -314,8 +314,8 @@ PY
   SUMMARY_LINES+=("$(pad_row "$node_name" "$found" "$passed" "$effective_failed" "$skipped" "$status_text" "$rel_jar")")
 }
 
-build_and_test_node "anomaly-node"  "faz2/anomaly-node"  "$DEPS_CP"    "2/4"
-build_and_test_node "telegram-node" "faz5/telegram-node" "$DEPS_CP"    "3/4"
+build_and_test_node "anomaly-node"  "anomali-dugumu"  "$DEPS_CP"    "2/4"
+build_and_test_node "telegram-node" "telegram-dugumu" "$DEPS_CP"    "3/4"
 
 log_step "4/4 Genel Derleme ve Birim Test Özeti"
 pad_row "Düğüm" "Toplam" "Geçti" "Kaldı" "Atlandı" "Durum" "Üretilen JAR (deploy edilmedi)"

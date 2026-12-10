@@ -5,7 +5,7 @@
 #   1. /opt/tbsrc/thingsboard-4.3/ui-ngx klasörünü geçici çalışma dizinine (/opt/tbsrc/ui-build/work) senkronlar
 #      (node_modules önbelleğini koruyarak kaynağı her çalıştırmada sıfırlar).
 #   2. ui/patches/*.patch altındaki yamaları sırayla uygular, ui/assets/* logolarını, yerel Inter/Manrope
-#      WOFF2 yazı tiplerini ve 4.3 Türkçe/İngilizce marka çevirilerini (faz5/locale/merge_tr.py --43 --rebrand) yerleştirir.
+#      WOFF2 yazı tiplerini ve 4.3 Türkçe/İngilizce marka çevirilerini (ui/locale/merge_tr.py --43 --rebrand) yerleştirir.
 #   3. Angular üretim derlemesini (ng build --configuration production) ve ön sıkıştırmayı (compress-build.js) çalıştırır.
 #   4. --install verildiğinde çıktıyı /usr/share/thingsboard/conf/public/ klasörüne yazar, nginx /ttyt-docs/ ayarını
 #      günceller ve flock /tmp/ttyt-tb.lock kilidi altında ThingsBoard servisini yeniden başlatıp doğrular.
@@ -113,7 +113,7 @@ cp "$FONTS_DL/inter/package/files/inter-latin-wght-normal.woff2" "$WORK/src/asse
 cp "$FONTS_DL/manrope/package/files/manrope-latin-ext-wght-normal.woff2" "$WORK/src/assets/fonts/"
 cp "$FONTS_DL/manrope/package/files/manrope-latin-wght-normal.woff2" "$WORK/src/assets/fonts/"
 
-python3 "$ROOT/faz5/locale/merge_tr.py" --43 --rebrand --out-dir "$WORK/src/assets/locale"
+python3 "$ROOT/ui/locale/merge_tr.py" --43 --rebrand --out-dir "$WORK/src/assets/locale"
 
 echo "[4/5] Angular üretim paketi derleniyor (ng build --configuration production)..."
 T0=$(date +%s)

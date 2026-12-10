@@ -41,8 +41,8 @@ dependency-reduced-pom.xml
 
 # Büyük ve yeniden üretilebilir türev veriler / paketler / model ağırlıkları
 # Not: results/, ciktilar/ ve ekran görüntüleri kanıt niteliğindedir, ASLA ignore edilmez.
-# faz1/data* ve faz3/data* altındaki dondurulmuş veri setleri parite ve AI benchmark doğrulaması için korunur.
-faz5/locale/merged/
+# arsiv/faz1/data* ve arsiv/faz3/data* altındaki dondurulmuş veri setleri parite ve AI benchmark doğrulaması için korunur.
+ui/locale/merged/
 *.deb
 *.gguf
 *.safetensors

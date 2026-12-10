@@ -1,4 +1,4 @@
-"""E1 testleri: sabit kampüs verisinde (faz3/data_s2) bina özetleri ve tek Telegram gönderimi."""
+"""E1 testleri: sabit kampüs verisinde (tests/data) bina özetleri ve tek Telegram gönderimi."""
 from __future__ import annotations
 
 import csv
@@ -17,7 +17,7 @@ from app import reports  # noqa: E402
 from app.reports import DeviceStats, summarize  # noqa: E402
 from app.tb_client import TbClient  # noqa: E402
 
-DATA = Path(__file__).resolve().parents[2] / "faz3" / "data_s2"
+DATA = Path(__file__).resolve().parent / "data"
 T0, T1 = datetime(2026, 11, 1, tzinfo=timezone.utc), datetime(2026, 11, 8, tzinfo=timezone.utc)
 
 

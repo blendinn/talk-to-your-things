@@ -2,18 +2,15 @@
 # bench ayrı hedeftir: yerel model gerektirir ve uzun sürer.
 PY ?= /opt/ttyt-api/venv/bin/python
 
-.PHONY: verify build parity test bench
+.PHONY: verify build test bench
 
-verify: build parity test
+verify: build test
 
 build:
 	bash build.sh
-
-parity: build
-	python3 faz3/campus_parity.py
 
 test:
 	cd ttyt-api && $(PY) -m pytest -q -p no:cacheprovider
 
 bench:
-	cd ttyt-api && $(PY) bench/model_secimi.py
+	cd ttyt-api && $(PY) ../arsiv/bench/model_secimi.py

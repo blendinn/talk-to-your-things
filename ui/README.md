@@ -33,7 +33,7 @@ bash ui/build-ui.sh --install    # Derler, /usr/share/thingsboard/conf/public/ a
 bash ui/build-ui.sh --uninstall  # Katmanı kaldırır ve özgün 4.3 arayüzüne döner
 ```
 
-Derlemesiz yedek (fallback) katman gerektiğinde `bash faz5/branding/install-branding.sh --fallback` kullanılabilir.
+Derlemesiz yedek (fallback) katman gerektiğinde `bash ui/branding/install-branding.sh --fallback` kullanılabilir.
 
 ## Lisans ve Atıf
 

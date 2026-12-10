@@ -1,5 +1,5 @@
 // Giriş sonrası ekranların doğrulaması: başsız Edge/Chrome + DevTools protokolü (ek bağımlılık yok, Node 22+).
-// Oturum, projenin yerel ayarındaki (faz1/config.local.env) test hesabıyla REST üzerinden açılır;
+// Oturum, projenin yerel ayarındaki (arsiv/faz1/config.local.env) test hesabıyla REST üzerinden açılır;
 // parola ve token ekrana ya da dosyaya yazılmaz.
 //   node ui/check-ui.mjs            -> ui/results/*.png + sayfalarda "ThingsBoard" taraması
 //   node ui/check-ui.mjs --ask      -> ayrıca "Ara" kutusunda örnek bir arama yapar
@@ -16,7 +16,7 @@ const browser = process.env.BROWSER_BIN || 'C:/Program Files (x86)/Microsoft/Edg
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const env = Object.fromEntries(
-  readFileSync(join(here, '..', 'faz1', 'config.local.env'), 'utf8')
+  readFileSync(join(here, '..', 'kampus', 'config.local.env'), 'utf8')
     .split(/\r?\n/).filter((l) => /^\s*[A-Z_]+=/.test(l))
     .map((l) => [l.slice(0, l.indexOf('=')).trim(), l.slice(l.indexOf('=') + 1).trim().replace(/^["']|["']$/g, '')]),
 );
