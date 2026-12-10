@@ -162,7 +162,7 @@ def main() -> int:
         sys.stdout.reconfigure(encoding="utf-8")
         print(report())
         return 0
-    os.environ["OLLAMA_MODEL"] = args.model
+    os.environ["OLLAMA_MODEL"] = os.environ["GEMINI_MODEL"] = args.model  # hangisi seçiliyse onu kullanır
     done = set()
     if OUT.exists():
         done = {(r["model"], r["toolset"], r["id"]) for r in map(json.loads, OUT.read_text(encoding="utf-8").splitlines())}
@@ -172,12 +172,17 @@ def main() -> int:
         if (args.model, args.toolset, q["id"]) in done:
             continue
         t0 = time.perf_counter()
-        try:
-            res = ask.run_ask(fake.tb_client(), q["q"], args.toolset, now=NOW)
-            answer, calls = res.answer, [c.name for c in res.tool_calls]
-            ok = correct(q, answer, len(calls))
-        except Exception as exc:  # ölçüm: hata o soruda başarısızlıktır
-            answer, calls, ok = f"HATA: {type(exc).__name__}: {exc}", [], False
+        for attempt in range(6):
+            try:
+                res = ask.run_ask(fake.tb_client(), q["q"], args.toolset, now=NOW)
+                answer, calls = res.answer, [c.name for c in res.tool_calls]
+                ok = correct(q, answer, len(calls))
+            except Exception as exc:  # ölçüm: hata o soruda başarısızlıktır
+                answer, calls, ok = f"HATA: {type(exc).__name__}: {exc}", [], False
+            if " 429" not in answer or attempt == 5:
+                break
+            time.sleep(30)  # bulut kota sınırı: soruyu baştan tekrar sor
+            t0 = time.perf_counter()
         row = {"model": args.model, "toolset": args.toolset, **q, "ok": ok, "seconds": round(time.perf_counter() - t0, 2),
                "tools": calls, "answer": answer[:400]}
         with OUT.open("a", encoding="utf-8") as fh:
