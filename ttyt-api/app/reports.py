@@ -1,7 +1,7 @@
 """E1: haftalık kampüs raporu.
 
 `python -m app.reports [--send]` (ops/ttyt-report.timer haftada bir çalıştırır).
-Veri ThingsBoard'dan salt okunur GET ile alınır; giriş için servis hesabı ortam değişkenlerinden okunur
+Veri TTYT'den salt okunur GET ile alınır; giriş için servis hesabı ortam değişkenlerinden okunur
 (TTYT_TB_USER, TTYT_TB_PASSWORD). Gönderim Telegram'a (TTYT_TELEGRAM_BOT_TOKEN, TTYT_TELEGRAM_CHAT_ID).
 """
 from __future__ import annotations
@@ -134,7 +134,7 @@ def _agg(tb: TbClient, dev_id: str, agg: str, start_ms: int, end_ms: int) -> flo
 
 
 def collect(tb: TbClient, start: datetime, end: datetime) -> dict[str, DeviceStats]:
-    """ThingsBoard'dan kiracı cihazlarının haftalık istatistikleri (yalnızca GET)."""
+    """TTYT'den kiracı cihazlarının haftalık istatistikleri (yalnızca GET)."""
     s, e = int(start.timestamp() * 1000), int(end.timestamp() * 1000)
     out: dict[str, DeviceStats] = {}
     page = tb.get("/api/tenant/devices", {"pageSize": 1000, "page": 0}) or {}
@@ -163,7 +163,7 @@ def tb_login(transport: httpx.BaseTransport | None = None) -> str:
     with httpx.Client(timeout=10, transport=transport) as c:
         resp = c.post(f"{tb_base_url()}/api/auth/login", json={"username": user, "password": pw})
     if resp.status_code != 200:
-        raise SystemExit(f"ThingsBoard girişi başarısız: {resp.status_code}")
+        raise SystemExit(f"TTYT girişi başarısız: {resp.status_code}")
     return resp.json()["token"]
 
 

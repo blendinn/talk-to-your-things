@@ -130,7 +130,7 @@ def resolve_range(
     """Aralığı çözer. Öncelik: `start`/`end` > `period` > varsayılan (son 24 saat).
 
     - Yalnızca `start` (yalnız tarih) verilirse o günün tamamı; (tarih-saat) verilirse start..şimdi.
-    - Gelecekteki bitiş şimdiye kırpılmaz (ThingsBoard kendisi sınırlar); ama başlangıç>=bitiş hatadır.
+    - Gelecekteki bitiş şimdiye kırpılmaz (TTYT kendisi sınırlar); ama başlangıç>=bitiş hatadır.
     """
     n = now_local(now)
     if period and not (start or end):  # model tarihi period alanına da yazıyor: "2026-11-18" ya da "a/b"

@@ -1,4 +1,4 @@
-"""Araçların ortak altyapısı: bağlam (ThingsBoard erişimi), kapsam çözümü, temizleme, kayıt.
+"""Araçların ortak altyapısı: bağlam (TTYT erişimi), kapsam çözümü, temizleme, kayıt.
 
 KURALLAR (yol haritası "Global Kısıtlar"):
 - Araçlar SALT OKUNURDUR. `TbClient` yalnızca GET ve izinli salt okunur sorgu uçlarını çağırır.
@@ -77,7 +77,7 @@ class ToolResult:
 
 
 class ToolContext:
-    """Bir isteğin ömrü boyunca ThingsBoard okuma yardımcıları (hiyerarşi önbellekli)."""
+    """Bir isteğin ömrü boyunca TTYT okuma yardımcıları (hiyerarşi önbellekli)."""
 
     def __init__(self, tb: TbClient, now: datetime | None = None):
         self.tb = tb
@@ -291,7 +291,7 @@ class ToolContext:
     ) -> list[dict[str, Any]]:
         """Varlığın alarmlarını zaman aralığına (`startTs`, yoksa `createdTime`) göre getirir.
 
-        Not: ThingsBoard `/api/v2/alarm` uç noktasının `startTime`/`endTime` parametreleri `startTs`
+        Not: TTYT `/api/v2/alarm` uç noktasının `startTime`/`endTime` parametreleri `startTs`
         (veri zamanı) yerine `createdTime` (veritabanı yazım zamanı) üzerinde süzgeç uygular; geçmişe
         dönük (backfill) yüklenen kampüs verilerinde `createdTime > startTs` olduğu için zaman süzgeci
         Python tarafında `startTs` üzerinden deterministik olarak uygulanır.

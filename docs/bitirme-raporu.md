@@ -76,6 +76,8 @@ flowchart TB
 3. **Güvenilmeyen veri:** Cihaz adları, öznitelikler ve alarm metinleri denetim karakterlerinden ve sahte sınır işaretlerinden arındırılıp "güvenilmeyen veri" olarak etiketlenir.
 4. **Süzgeç doğrulama:** "Ara" özelliğinde model yalnızca kısıtlı bir JSON süzgeci üretir. Süzgeç şemayla doğrulanmazsa platforma hiçbir sorgu gönderilmez ve HTTP 422 döner.
 
+**Bulut yedeği:** Ollama kapalıysa ya da model kurulu değilse ve `GEMINI_API_KEY` tanımlıysa istek Gemini'ye gider; bu durumda soru ve sorgulanan veri makineden çıkar. `LLM_FALLBACK=off` yedeği kapatır.
+
 "Sor" için iki araç seti vardır. Anlamsal set `resolve_scope_devices`, `rank_alarms`, `aggregate_telemetry`, `explain_anomaly_alarms`, `compare_entities` ve `get_timeseries` araçlarından oluşur. İnce set (`list_entities`, `list_relations`, `list_alarms`, `get_timeseries`) karşılaştırma tabanıdır (Kaynak: `PLAN-AI-PANEL.md` Bölüm 2).
 
 **AI alarm açıklaması:** K1 alarmı bir ALARM calculated field'ından `ALARM_CREATED` mesajıyla kampüs zincirine gelir. Zincir, alarm K1 türündeyse `ttyt-api`'yi çağırır. Servis alarmın K1 çıktılarını (tepe z-skoru, tetiklenen kural, taban çizgisi) okur ve en çok üç cümlelik Türkçe açıklama yazar. Açıklamada veride olmayan bir sayı geçerse açıklama atılır ve Telegram iletisi açıklamasız gider. Servis hesabı tanımlıysa açıklama alarma yorum olarak da eklenir (Kaynak: `NOTLAR.md` 10 Aralık maddesi, `ttyt-api/app/explain.py`).

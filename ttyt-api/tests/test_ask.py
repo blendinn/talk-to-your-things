@@ -1,6 +1,6 @@
-"""G1 testleri: 'Sor' doğal dil sorgu motoru (sahte LLM + sahte ThingsBoard).
+"""G1 testleri: 'Sor' doğal dil sorgu motoru (sahte LLM + sahte TTYT).
 
-Gerçek model ve gerçek ThingsBoard gerekmez. Sahte ThingsBoard (`FakeTB`) küçük bir kampüs
+Gerçek model ve gerçek TTYT gerekmez. Sahte TTYT (`FakeTB`) küçük bir kampüs
 hiyerarşisi ve zaman serisi/alarm verisi sunar; beklenen cevaplar bu veriden Python ile hesaplanır.
 Sahte LLM (`Script`) önceden yazılmış bir araç çağrısı akışını izler, tur sonunda araç çıktısından
 cevap kurar.
@@ -37,9 +37,9 @@ def ms(day: int, hour: int, minute: int = 0, month: int = 12) -> int:
     return to_ms(datetime(2026, month, day, hour, minute, tzinfo=TZ))
 
 
-# ----------------------------------------------------------------------------- sahte ThingsBoard
+# ----------------------------------------------------------------------------- sahte TTYT
 class FakeTB:
-    """Salt okunur istekleri yanıtlayan, tüm istekleri kaydeden sahte ThingsBoard."""
+    """Salt okunur istekleri yanıtlayan, tüm istekleri kaydeden sahte TTYT."""
 
     def __init__(self) -> None:
         self.requests: list[tuple[str, str]] = []

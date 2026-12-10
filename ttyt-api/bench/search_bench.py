@@ -82,6 +82,7 @@ def run(model: str) -> dict:
 
 
 def main() -> int:
+    os.environ["LLM_FALLBACK"] = "off"  # ölçüm sessizce buluta geçmesin
     out = Path(__file__).with_name("arama-sonuclari.json")
     results = {r["model"]: r for r in (json.loads(out.read_text(encoding="utf-8")) if out.exists() else [])}
     for model in sys.argv[1:] or [llm.model_name("ollama")]:

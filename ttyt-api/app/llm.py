@@ -8,6 +8,9 @@ Sağlayıcı `LLM_PROVIDER` ile seçilir:
 - `gemini`: bulut modeli, Google'ın OpenAI uyumlu ucu (`GEMINI_BASE_URL`), model `GEMINI_MODEL`.
   Anahtar yalnızca `GEMINI_API_KEY` ortam değişkeninden okunur.
 
+Yedek: sağlayıcı `ollama` iken Ollama'ya bağlanılamazsa ya da model kurulu değilse (404) ve
+`GEMINI_API_KEY` tanımlıysa istek Gemini'ye gider (veri buluta çıkar). `LLM_FALLBACK=off` kapatır.
+
 `messages` ve `tools` OpenAI biçimindedir; sağlayıcıya göre burada çevrilir.
 """
 from __future__ import annotations
@@ -51,6 +54,10 @@ class LlmReply:
 
 class LlmError(Exception):
     """Model çağrısı başarısız (erişilemez, hatalı yanıt, yapılandırma)."""
+
+
+class LlmUnavailable(LlmError):
+    """Ollama kapalı ya da model kurulu değil: yedek sağlayıcıya geçilebilir."""
 
 
 def provider_name() -> str:
@@ -112,10 +119,13 @@ def _chat_openai(
         body["reasoning_effort"] = effort
     try:
         resp = client.post(f"{base}/chat/completions", json=body, headers=headers)
+    except (httpx.ConnectError, httpx.ConnectTimeout) as exc:
+        raise LlmUnavailable(f"{label} erişilemedi: {type(exc).__name__}") from None
     except httpx.HTTPError as exc:
         raise LlmError(f"{label} erişilemedi: {type(exc).__name__}") from None
     if resp.status_code != 200:
-        raise LlmError(f"{label} {resp.status_code}: {resp.text[:200]}")
+        error = LlmUnavailable if resp.status_code == 404 else LlmError
+        raise error(f"{label} {resp.status_code}: {resp.text[:200]}")
     try:
         msg = resp.json()["choices"][0]["message"]
     except (KeyError, IndexError, ValueError):
@@ -219,6 +229,7 @@ def chat(
     *,
     client: httpx.Client | None = None,
     temperature: float = 0.0,
+    fallback: bool = True,
 ) -> LlmReply:
     """Seçili sağlayıcıya sohbet isteği gönderir.
 
@@ -227,9 +238,17 @@ def chat(
     provider = provider_name()
     timeout = float(os.environ.get("LLM_TIMEOUT", "120"))
     owns = client is None
-    client = client or httpx.Client(timeout=timeout)
+    client = client or httpx.Client(timeout=httpx.Timeout(timeout, connect=5.0))
     try:
-        if provider in ("ollama", "gemini"):
+        if provider == "ollama":
+            try:
+                return _chat_openai(messages, tools, client, temperature, provider)
+            except LlmUnavailable:
+                off = os.environ.get("LLM_FALLBACK", "").strip().lower() == "off"
+                if not fallback or off or not os.environ.get("GEMINI_API_KEY"):
+                    raise
+                return _chat_openai(messages, tools, client, temperature, "gemini")
+        if provider == "gemini":
             return _chat_openai(messages, tools, client, temperature, provider)
         return _chat_anthropic(messages, tools, client, temperature)
     finally:

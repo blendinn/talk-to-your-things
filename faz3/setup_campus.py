@@ -9,7 +9,7 @@ Kurulanlar:
   * 12 cihaz (+ bina ilişkileri), erişim anahtarları faz3/data/device_tokens.local.json içine
   * Calculated field'lar: K1 anomalisi ve yüksek CO2 için ALARM CF'leri; bina ve kampüs toplamları için aggregation CF'leri
 
-Önkoşul: güncel anomaly-node.jar kurulu ve ThingsBoard yeniden başlatılmış (faz2/anomaly-node/deploy-k1.sh).
+Önkoşul: güncel anomaly-node.jar kurulu ve TTYT yeniden başlatılmış (faz2/anomaly-node/deploy-k1.sh).
 Kullanım (WSL):  bash ../faz1/wsl-run.sh setup_campus.py
                  bash ../faz1/wsl-run.sh setup_campus.py --chain-only [--telegram-chat CHAT_ID]   # yalnızca zinciri güncelle
 """
@@ -163,7 +163,7 @@ def apply_chain(tb, telegram_chat=None, api_base="https://api.telegram.org", tok
     if telegram_chat:
         tg, tg_ver = default_config(tb, TELEGRAM_CLASS)
         base = {**tg, "botToken": token, "chatId": telegram_chat, "apiBaseUrl": api_base,
-                "timeoutMs": 5000, "maxMessagesPerMinute": 10}  # boş anahtar: TTYT_TELEGRAM_BOT_TOKEN (ThingsBoard ortamı)
+                "timeoutMs": 5000, "maxMessagesPerMinute": 10}  # boş anahtar: TTYT_TELEGRAM_BOT_TOKEN (TTYT ortamı)
         nodes.append(node(TELEGRAM_CLASS, "alarm explained", {**base, "messageTemplate": ALERT + "\nAI açıklaması: $[aciklama]"}, 1300, 570, tg_ver))
         nodes.append(node(TELEGRAM_CLASS, "alarm plain", {**base, "messageTemplate": ALERT}, 1300, 690, tg_ver))
         connections += [{"fromIndex": k1_filter + 1, "toIndex": k1_filter + 2, "type": "Success"},

@@ -8,6 +8,7 @@ from __future__ import annotations
 import threading
 import time
 from contextlib import asynccontextmanager
+from functools import partial
 from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, Depends, FastAPI, Header, HTTPException
@@ -82,7 +83,7 @@ def health() -> HealthResponse:
 def ask(jwt: JwtDep, body: AskRequest) -> AskResponse:
     """Doğal dil sorusu (`POST /ai/ask {question, toolset}`).
 
-    JWT eksikse veya ThingsBoard tarafından reddedilirse 401 döner.
+    JWT eksikse veya TTYT tarafından reddedilirse 401 döner.
     JWT hiçbir zaman modele veya hata yanıtına verilmez.
     """
     with get_tb(jwt) as tb:
@@ -161,11 +162,12 @@ def warm_up(attempts: int = 6, wait: float = 10.0) -> None:
         try:
             if llm.provider_name() != "ollama":
                 return  # bulut modeli: ısıtma gereksiz ve ücretli
-            llm.chat(
+            local = partial(llm.chat, fallback=False)  # ısıtma yalnız yerel modele; buluta ücretli istek gitmesin
+            local(
                 [{"role": "system", "content": ask_service.build_system_prompt("semantic", now_local())}, {"role": "user", "content": "Merhaba"}],
                 [t.schema() for t in ask_service.get_tools("semantic")],
             )
-            search_service.build_filter("cihazlar")
+            search_service.build_filter("cihazlar", local)
             return
         except search_service.FilterError:
             return  # süzgeç geçersiz olsa da komut okunmuştur

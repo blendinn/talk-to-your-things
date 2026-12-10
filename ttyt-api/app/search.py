@@ -1,7 +1,7 @@
 """G2: AI arama (`POST /ai/search {query}`).
 
-Model yalnızca kısıtlı bir süzgeç üretir (ham ThingsBoard sorgusu yazmaz). Süzgeç `search_schema.json`
-ile aynı Pydantic modelinden doğrulanır; geçersizse ThingsBoard'a hiçbir sorgu gönderilmez.
+Model yalnızca kısıtlı bir süzgeç üretir (ham TTYT sorgusu yazmaz). Süzgeç `search_schema.json`
+ile aynı Pydantic modelinden doğrulanır; geçersizse TTYT'ye hiçbir sorgu gönderilmez.
 Süzgeç, kullanıcının JWT'siyle salt okunur çalıştırılır; görünmeyen varlıklar sonuçta çıkmaz.
 
 Bulanık eşleşme (isteğe bağlı, `TTYT_SEARCH_FUZZY=1`): `parent` ya da `name_contains` hiçbir varlığa uymazsa

@@ -1,7 +1,7 @@
-"""ThingsBoard istemcisi: yalnızca OKUMA (GET), kullanıcının JWT'siyle.
+"""TTYT istemcisi: yalnızca OKUMA (GET), kullanıcının JWT'siyle.
 
 Güvenlik kuralları (yol haritası, Global Kısıtlar):
-- Kullanıcının `X-Authorization` başlığındaki JWT olduğu gibi ThingsBoard'a iletilir.
+- Kullanıcının `X-Authorization` başlığındaki JWT olduğu gibi TTYT'ye iletilir.
 - JWT hiçbir zaman modele (LLM istemine, araç sonucuna, günlüğe) verilmez.
 - Yapay zekâ araçları salt okunurdur; bu sınıfta bilerek yazma (POST/PUT/DELETE) yöntemi yoktur.
 """
@@ -20,16 +20,16 @@ def tb_base_url() -> str:
 
 
 class TbError(Exception):
-    """ThingsBoard'dan beklenmeyen yanıt ya da erişim hatası."""
+    """TTYT'den beklenmeyen yanıt ya da erişim hatası."""
 
     def __init__(self, status: int, message: str):
-        super().__init__(f"ThingsBoard {status}: {message}")
+        super().__init__(f"TTYT {status}: {message}")
         self.status = status
         self.message = message
 
 
 class TbClient:
-    """Tek bir kullanıcı JWT'si adına salt okunur ThingsBoard çağrıları."""
+    """Tek bir kullanıcı JWT'si adına salt okunur TTYT çağrıları."""
 
     def __init__(
         self,

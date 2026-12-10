@@ -1,7 +1,7 @@
 # Faz 4 -- Prometheus / Grafana sorguları (ThingsBoard 4.4.0.2'de bu kurulumda görülen metrik adlarıyla)
 
 Metrik adları `/actuator/prometheus` çıktısından alındı. Sorguların kendisi bir Prometheus sunucusunda çalıştırılmadı;
-aynı büyüklükler `platform_monitor.py` ile ThingsBoard'un kendi panosuna yazılıyor ve orada doğrulandı.
+aynı büyüklükler `platform_monitor.py` ile TTYT'nin kendi panosuna yazılıyor ve orada doğrulandı.
 
 | Ne | PromQL |
 |---|---|

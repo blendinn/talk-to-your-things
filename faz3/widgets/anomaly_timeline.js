@@ -1,4 +1,4 @@
-// Capstone Faz 3 -- ThingsBoard özel widget: "Anomali zaman çizgisi" (tür: timeseries)
+// Capstone Faz 3 -- TTYT özel widget: "Anomali zaman çizgisi" (tür: timeseries)
 // Veri anahtarları SIRAYLA: 1) ölçüm, 2) taban çizgisi (baseline), 3) anomali bayrağı (0/1).
 // Ölçümü ve taban çizgisini çizer, bayrak 1 olan ardışık aralıkları kırmızı bantla, o noktaları daire ile işaretler.
 // Yalnızca saf DOM/SVG kullanır (dış bağımlılık yok).

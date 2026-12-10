@@ -8,7 +8,7 @@ zincir "Failure" dalından açıklamasız uyarıyı gönderir.
 İki giriş biçimi:
 - Telemetri mesajı (faz5/explain_chain.py): açıklama yalnızca gelen alanlardan yazılır.
 - Alarm (kampüs zincirindeki "Alarm Created" dalı, faz3/setup_campus.py): servis hesabı
-  (TTYT_TB_USER, TTYT_TB_PASSWORD) varsa K1 çıktıları (z-skor, kural, taban çizgisi) ThingsBoard'dan
+  (TTYT_TB_USER, TTYT_TB_PASSWORD) varsa K1 çıktıları (z-skor, kural, taban çizgisi) TTYT'den
   okunur ve açıklama alarma yorum olarak yazılır. Hesap yoksa yalnızca alarm alanlarından açıklanır.
 """
 from __future__ import annotations

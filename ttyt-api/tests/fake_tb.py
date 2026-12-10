@@ -1,6 +1,6 @@
-"""Sahte ThingsBoard + sentetik kampüs (G1 testleri için, ağ ve veritabanı gerektirmez).
+"""Sahte TTYT + sentetik kampüs (G1 testleri için, ağ ve veritabanı gerektirmez).
 
-`FakeTB`, `httpx.MockTransport` işleyicisi olarak çalışır ve ThingsBoard 4.3 REST uçlarının
+`FakeTB`, `httpx.MockTransport` işleyicisi olarak çalışır ve TTYT 4.3 REST uçlarının
 G1 araçlarının kullandığı alt kümesini taklit eder:
 
 - GET  /api/auth/user

@@ -1,11 +1,11 @@
-"""Faz 4 -- Platform izleyici: ThingsBoard'un kendi Prometheus metriklerini ThingsBoard'a telemetri olarak geri yazar.
+"""Faz 4 -- Platform izleyici: TTYT'nin kendi Prometheus metriklerini TTYT'ye telemetri olarak geri yazar.
 
-Neden? "Platformu izleyen platform": ThingsBoard kendi sağlığını kendi panosunda gösterir ve kendi alarm kurallarıyla
+Neden? "Platformu izleyen platform": TTYT kendi sağlığını kendi panosunda gösterir ve kendi alarm kurallarıyla
 uyarır (Grafana/Prometheus sunucusu kurmadan). Yine de /actuator/prometheus standart biçimde açıktır, istenirse
 gerçek Prometheus da aynı uçtan çeker (bkz. observability/prometheus.yml).
 
 Her aralıkta (varsayılan 5 sn) şu anahtarları "tb-platform-monitor" cihazına yazar:
-  cpu_cores_used     ThingsBoard JVM'in kullandığı çekirdek sayısı (process_cpu_usage x mantıksal işlemci)
+  cpu_cores_used     TTYT JVM'in kullandığı çekirdek sayısı (process_cpu_usage x mantıksal işlemci)
   other_cores        makinenin kullandığı çekirdek - JVM (çoğunlukla PostgreSQL ve yük üreteci) [aynı makinede çalışırsa, /proc]
   heap_used_mb / heap_used_pct   JVM heap kullanımı ve Xmx'e oranı
   gc_pause_ms_per_s  GC duraklamasının saniyeye düşen ms'si

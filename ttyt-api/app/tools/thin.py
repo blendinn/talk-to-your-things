@@ -1,4 +1,4 @@
-"""İnce araç seti: ThingsBoard REST uçlarını neredeyse olduğu gibi sarar (RQ2'nin ablasyon tabanı).
+"""İnce araç seti: TTYT REST uçlarını neredeyse olduğu gibi sarar (RQ2'nin ablasyon tabanı).
 
 Dört araç: `list_entities`, `list_relations`, `list_alarms`, `get_timeseries`. Toplama, bina-cihaz
 hiyerarşisini gezme ve karşılaştırma modele bırakılır; bu yüzden anlamsal araç setinden daha fazla

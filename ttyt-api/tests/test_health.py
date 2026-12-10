@@ -18,7 +18,7 @@ SECRET_JWT = "eyJhbGciOiJIUzUxMiJ9.GIZLI-JWT-DEGERI.imza"
 
 
 def fake_tb(handler):
-    """main.get_tb'yi sahte ThingsBoard taşıyıcısıyla değiştirir."""
+    """main.get_tb'yi sahte TTYT taşıyıcısıyla değiştirir."""
     transport = httpx.MockTransport(handler)
     return lambda jwt=None: TbClient(jwt, base_url="http://tb.test", transport=transport)
 
@@ -289,3 +289,26 @@ def test_llm_gemini_anahtarsiz_hata(monkeypatch):
     monkeypatch.setenv("LLM_PROVIDER", "gemini")
     with pytest.raises(llm.LlmError):
         llm.chat([{"role": "user", "content": "x"}], client=httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(200))))
+
+
+@pytest.mark.parametrize("broken", ["connect", "404"])
+def test_ollama_yoksa_gemini(monkeypatch, broken):
+    monkeypatch.delenv("LLM_PROVIDER", raising=False)
+    monkeypatch.delenv("LLM_FALLBACK", raising=False)
+    monkeypatch.setenv("GEMINI_API_KEY", "k")
+
+    def handler(request):
+        if request.url.host == "127.0.0.1":
+            if broken == "connect":
+                raise httpx.ConnectError("kapalı")
+            return httpx.Response(404, text="model not found")
+        return httpx.Response(200, json={"choices": [{"message": {"content": "ok"}}]})
+
+    client = httpx.Client(transport=httpx.MockTransport(handler))
+    msgs = [{"role": "user", "content": "x"}]
+    assert llm.chat(msgs, client=client).provider == "gemini"
+    with pytest.raises(llm.LlmError):
+        llm.chat(msgs, client=client, fallback=False)
+    monkeypatch.delenv("GEMINI_API_KEY")
+    with pytest.raises(llm.LlmError):
+        llm.chat(msgs, client=client)

@@ -41,7 +41,7 @@ R = TypeVar("R")
 
 
 def pmap(fn: Callable[[T], R], items: list[T], workers: int = 6) -> list[R]:
-    """Sırayı koruyan küçük paralel eşleme (ThingsBoard çağrıları G/Ç bağımlıdır)."""
+    """Sırayı koruyan küçük paralel eşleme (TTYT çağrıları G/Ç bağımlıdır)."""
     if len(items) <= 1:
         return [fn(i) for i in items]
     with ThreadPoolExecutor(max_workers=min(workers, len(items))) as pool:

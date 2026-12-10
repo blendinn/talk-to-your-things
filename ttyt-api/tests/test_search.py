@@ -1,4 +1,4 @@
-"""G2 testleri: AI arama (sahte LLM + sahte ThingsBoard)."""
+"""G2 testleri: AI arama (sahte LLM + sahte TTYT)."""
 from __future__ import annotations
 
 import json

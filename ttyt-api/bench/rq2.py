@@ -147,6 +147,7 @@ def correct(q: dict, answer: str, tool_calls: int) -> bool:
 
 
 def main() -> int:
+    os.environ["LLM_FALLBACK"] = "off"  # ölçüm sessizce buluta geçmesin
     global OUT
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default=os.environ.get("OLLAMA_MODEL", "qwen2.5:7b"))

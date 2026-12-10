@@ -531,6 +531,7 @@ def write_markdown(summaries: list[ModelSummary], winner: ModelSummary, out_path
 
 
 def main() -> int:
+    os.environ["LLM_FALLBACK"] = "off"  # ölçüm sessizce buluta geçmesin
     parser = argparse.ArgumentParser(description="F1 yerel model seçimi benchmark betiği")
     parser.add_argument("--models", nargs="+", default=DEFAULT_MODELS, help="Denenecek Ollama modelleri")
     parser.add_argument("--json-out", type=Path, default=BENCH_DIR / "sonuclar.json")
